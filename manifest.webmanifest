@@ -1,7 +1,7 @@
 {
-  "name": "Dizi Atlası",
-  "short_name": "Dizi Atlası",
-  "description": "Kişisel dizi arşivin, canlı öneri motorun ve zevk haritan.",
+  "name": "Outlier — Dizi & Zevk Pusulası",
+  "short_name": "Outlier",
+  "description": "Sürüye değil kendi zevkine göre dizi seçkisi, ikili kıyas ve zevk haritası.",
   "lang": "tr",
   "start_url": "./index.html",
   "display": "standalone",

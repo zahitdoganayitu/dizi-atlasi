@@ -1,4 +1,4 @@
-// Otomatik üretilmiş ve çapraz doğrulanmış dizi veri tabanı (78 kişisel dizi + 57 öneri/keşfet dizisi)
+// Outlier — Çapraz doğrulanmış dizi kataloğu (78 kişisel dizi + 57 öneri/keşfet dizisi)
 window.DIZI_DATA = {
   watchedShows: [
   {
@@ -6,7 +6,7 @@ window.DIZI_DATA = {
     "title": "Vikings",
     "origTitle": "Vikings",
     "tvmazeQuery": "Vikings",
-    "rating": 5.0,
+    "rating": 5,
     "year": 2013,
     "platform": "Netflix / History",
     "genres": [
@@ -22,14 +22,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.5,
     "seasons": 6,
-    "summary": "Ragnar Lothbrok'un küçük bir çiftçiden efsanevi bir Kuzey kralına dönüşen fetih ve inanç destanı."
+    "summary": "Ragnar Lothbrok'un küçük bir çiftçiden efsanevi bir Kuzey kralına dönüşen fetih ve inanç destanı.",
+    "runtime": 45,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "sherlock",
     "title": "Sherlock",
     "origTitle": "Sherlock",
     "tvmazeQuery": "Sherlock",
-    "rating": 5.0,
+    "rating": 5,
     "year": 2010,
     "platform": "BBC / Prime Video",
     "genres": [
@@ -45,14 +50,20 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 9.1,
     "seasons": 4,
-    "summary": "Modern Londra'da Sherlock Holmes ve Dr. Watson'ın Moriarty ile yürüttüğü yüksek tempolu akıl düellosu."
+    "summary": "Modern Londra'da Sherlock Holmes ve Dr. Watson'ın Moriarty ile yürüttüğü yüksek tempolu akıl düellosu.",
+    "runtime": 88,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video",
+      "BBC"
+    ]
   },
   {
     "id": "dexter",
     "title": "Dexter",
     "origTitle": "Dexter",
     "tvmazeQuery": "Dexter",
-    "rating": 5.0,
+    "rating": 5,
     "year": 2006,
     "platform": "Showtime / Netflix",
     "genres": [
@@ -68,14 +79,20 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.6,
     "seasons": 8,
-    "summary": "Miami polisindeki kan sıçrama uzmanı Dexter Morgan'ın geceleri kendi kurallarıyla suçluları avladığı ikili hayatı."
+    "summary": "Miami polisindeki kan sıçrama uzmanı Dexter Morgan'ın geceleri kendi kurallarıyla suçluları avladığı ikili hayatı.",
+    "runtime": 53,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix",
+      "Paramount+"
+    ]
   },
   {
     "id": "dexter-resurrection",
     "title": "Dexter: Resurrection",
     "origTitle": "Dexter: Resurrection",
     "tvmazeQuery": "Dexter Resurrection",
-    "rating": 5.0,
+    "rating": 5,
     "year": 2025,
     "platform": "Showtime / Paramount+",
     "genres": [
@@ -91,7 +108,13 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.8,
     "seasons": 1,
-    "summary": "Ölümden dönen Dexter Morgan'ın oğlu Harrison'ın izinde karanlık geçmişiyle yeniden hesaplaşması."
+    "summary": "Ölümden dönen Dexter Morgan'ın oğlu Harrison'ın izinde karanlık geçmişiyle yeniden hesaplaşması.",
+    "runtime": 55,
+    "ended": false,
+    "trPlatforms": [
+      "TOD",
+      "Paramount+"
+    ]
   },
   {
     "id": "shogun",
@@ -114,7 +137,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.6,
     "seasons": 1,
-    "summary": "1600 Japonya'sında Lord Toranaga'nın rakiplerine karşı kurduğu sabırlı ve ölümcül iktidar satrancı."
+    "summary": "1600 Japonya'sında Lord Toranaga'nın rakiplerine karşı kurduğu sabırlı ve ölümcül iktidar satrancı.",
+    "runtime": 60,
+    "ended": false,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "dark",
@@ -136,7 +164,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.7,
     "seasons": 3,
-    "summary": "Winden kasabasında kaybolan bir çocukla açılan, dört ailenin üç kuşağını birbirine düğümleyen zaman döngüsü."
+    "summary": "Winden kasabasında kaybolan bir çocukla açılan, dört ailenin üç kuşağını birbirine düğümleyen zaman döngüsü.",
+    "runtime": 56,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "game-of-thrones",
@@ -160,7 +193,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 9.2,
     "seasons": 8,
-    "summary": "Yedi Krallık'ın Demir Taht'ı için hanedanlar arasında dönen ihanet, savaş ve yaklaşan kış tehdidi."
+    "summary": "Yedi Krallık'ın Demir Taht'ı için hanedanlar arasında dönen ihanet, savaş ve yaklaşan kış tehdidi.",
+    "runtime": 57,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "arcane",
@@ -181,9 +219,14 @@ window.DIZI_DATA = {
       "intikam-adalet"
     ],
     "pace": "hizli",
-    "imdb": 9.0,
+    "imdb": 9,
     "seasons": 2,
-    "summary": "Zengin Piltover ile yeraltı şehri Zaun arasındaki uçurumda iki kız kardeş Vi ve Jinx'in trajik kopuşu."
+    "summary": "Zengin Piltover ile yeraltı şehri Zaun arasındaki uçurumda iki kız kardeş Vi ve Jinx'in trajik kopuşu.",
+    "runtime": 41,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-queens-gambit",
@@ -203,7 +246,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.5,
     "seasons": 1,
-    "summary": "Yetimhanede satranç dehası keşfedilen Beth Harmon'ın bağımlılıklarına rağmen dünya zirvesine yürüyüşü."
+    "summary": "Yetimhanede satranç dehası keşfedilen Beth Harmon'ın bağımlılıklarına rağmen dünya zirvesine yürüyüşü.",
+    "runtime": 56,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "friends",
@@ -223,7 +271,13 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.9,
     "seasons": 10,
-    "summary": "Manhattan'da aynı apartman ve kahve dükkanı etrafında büyüyen altı yakın arkadaşın on yıllık hikayesi."
+    "summary": "Manhattan'da aynı apartman ve kahve dükkanı etrafında büyüyen altı yakın arkadaşın on yıllık hikayesi.",
+    "runtime": 22,
+    "ended": true,
+    "trPlatforms": [
+      "Max",
+      "Netflix"
+    ]
   },
   {
     "id": "how-i-met-your-mother",
@@ -243,7 +297,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.3,
     "seasons": 9,
-    "summary": "Ted Mosby'nin New York'taki dört ayrılmaz dostuyla yaşadığı maceralar üzerinden çocuklarına anlattığı tanışma öyküsü."
+    "summary": "Ted Mosby'nin New York'taki dört ayrılmaz dostuyla yaşadığı maceralar üzerinden çocuklarına anlattığı tanışma öyküsü.",
+    "runtime": 22,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "the-last-of-us",
@@ -265,7 +324,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.7,
     "seasons": 2,
-    "summary": "Mantar salgınıyla yıkılan Amerika'da katılaşmış kaçakçı Joel ile bağışıklığı olan Ellie'nin tehlikeli yolculuğu."
+    "summary": "Mantar salgınıyla yıkılan Amerika'da katılaşmış kaçakçı Joel ile bağışıklığı olan Ellie'nin tehlikeli yolculuğu.",
+    "runtime": 58,
+    "ended": false,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "stranger-things",
@@ -288,7 +352,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.7,
     "seasons": 4,
-    "summary": "1980'ler Hawkins kasabasında gizli deneylerle açılan Baş Aşağı Dünya'ya karşı bir grup çocuğun mücadelesi."
+    "summary": "1980'ler Hawkins kasabasında gizli deneylerle açılan Baş Aşağı Dünya'ya karşı bir grup çocuğun mücadelesi.",
+    "runtime": 60,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "3-body-problem",
@@ -311,7 +380,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.5,
     "seasons": 1,
-    "summary": "1960'lar Çin'inde alınan kader kararının günümüz bilim insanlarını yaklaşan uzaylı istilasıyla yüzleştirmesi."
+    "summary": "1960'lar Çin'inde alınan kader kararının günümüz bilim insanlarını yaklaşan uzaylı istilasıyla yüzleştirmesi.",
+    "runtime": 55,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "wednesday",
@@ -334,7 +408,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.1,
     "seasons": 1,
-    "summary": "Nevermore Akademisi'ne gönderilen Wednesday Addams'ın keskin zekasıyla kasabadaki canavar cinayetlerini çözmesi."
+    "summary": "Nevermore Akademisi'ne gönderilen Wednesday Addams'ın keskin zekasıyla kasabadaki canavar cinayetlerini çözmesi.",
+    "runtime": 48,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "lost-in-space",
@@ -357,7 +436,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.3,
     "seasons": 3,
-    "summary": "Koloni gemisinden kopup yabancı bir gezegene düşen Robinson ailesinin ve gizemli Robot'un hayatta kalma serüveni."
+    "summary": "Koloni gemisinden kopup yabancı bir gezegene düşen Robinson ailesinin ve gizemli Robot'un hayatta kalma serüveni.",
+    "runtime": 48,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "a-knight-of-the-seven-kingdoms",
@@ -380,7 +464,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.5,
     "seasons": 1,
-    "summary": "Gezgin şövalye Sör Duncan ile küçük yaveri Egg'in Westeros turnuvaları ve hanedan sırları arasındaki onur yolculuğu."
+    "summary": "Gezgin şövalye Sör Duncan ile küçük yaveri Egg'in Westeros turnuvaları ve hanedan sırları arasındaki onur yolculuğu.",
+    "runtime": 50,
+    "ended": false,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "spartacus",
@@ -403,7 +492,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.5,
     "seasons": 4,
-    "summary": "Köleleştirilip gladyatör arenasına atılan Trakyalı savaşçı Spartacus'ün Roma Cumhuriyeti'ni sarsan büyük isyanı."
+    "summary": "Köleleştirilip gladyatör arenasına atılan Trakyalı savaşçı Spartacus'ün Roma Cumhuriyeti'ni sarsan büyük isyanı.",
+    "runtime": 54,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-mentalist",
@@ -426,14 +520,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.2,
     "seasons": 7,
-    "summary": "İnsan davranışlarını kitap gibi okuyan Patrick Jane'in ailesini öldüren Red John'un izini sürerken çözdüğü cinayetler."
+    "summary": "İnsan davranışlarını kitap gibi okuyan Patrick Jane'in ailesini öldüren Red John'un izini sürerken çözdüğü cinayetler.",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "fallout",
     "title": "Fallout",
     "origTitle": "Fallout",
     "tvmazeQuery": "Fallout",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2024,
     "platform": "Prime Video",
     "genres": [
@@ -449,14 +548,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.3,
     "seasons": 1,
-    "summary": "Nükleer kıyametten 200 yıl sonra yeraltı sığınağından çıkan Lucy'nin vahşi ve tuhaf çorak topraklarla tanışması."
+    "summary": "Nükleer kıyametten 200 yıl sonra yeraltı sığınağından çıkan Lucy'nin vahşi ve tuhaf çorak topraklarla tanışması.",
+    "runtime": 58,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "the-wheel-of-time",
     "title": "Zaman Çarkı",
     "origTitle": "The Wheel of Time",
     "tvmazeQuery": "The Wheel of Time",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2021,
     "platform": "Prime Video",
     "genres": [
@@ -471,14 +575,19 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 7.2,
     "seasons": 3,
-    "summary": "Aes Sedai büyücüsü Moiraine'in dünyayı kurtaracak ya da yıkacak Yeniden Doğan Ejder'i bulmak için çıktığı yolculuk."
+    "summary": "Aes Sedai büyücüsü Moiraine'in dünyayı kurtaracak ya da yıkacak Yeniden Doğan Ejder'i bulmak için çıktığı yolculuk.",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "the-sandman",
     "title": "The Sandman",
     "origTitle": "The Sandman",
     "tvmazeQuery": "The Sandman",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2022,
     "platform": "Netflix",
     "genres": [
@@ -492,14 +601,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 7.7,
     "seasons": 2,
-    "summary": "Yüzyıllık esaretten kurtulan Düşler Kralı Morpheus'un dağılan krallığını ve çalınan tılsımlarını geri toplama çabası."
+    "summary": "Yüzyıllık esaretten kurtulan Düşler Kralı Morpheus'un dağılan krallığını ve çalınan tılsımlarını geri toplama çabası.",
+    "runtime": 48,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-witcher",
     "title": "The Witcher",
     "origTitle": "The Witcher",
     "tvmazeQuery": "The Witcher",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2019,
     "platform": "Netflix",
     "genres": [
@@ -513,16 +627,21 @@ window.DIZI_DATA = {
       "anti-kahraman"
     ],
     "pace": "hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 3,
-    "summary": "Mutant canavar avcısı Rivyalı Geralt, büyücü Yennefer ve Prenses Ciri'nin Kıta'daki savaşlarla kesişen kaderi."
+    "summary": "Mutant canavar avcısı Rivyalı Geralt, büyücü Yennefer ve Prenses Ciri'nin Kıta'daki savaşlarla kesişen kaderi.",
+    "runtime": 58,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "ragnarok",
     "title": "Ragnarok",
     "origTitle": "Ragnarok",
     "tvmazeQuery": "Ragnarok",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2020,
     "platform": "Netflix",
     "genres": [
@@ -537,14 +656,19 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 7.4,
     "seasons": 3,
-    "summary": "Modern bir Norveç kasabasında Thor'un güçlerini uyandıran genç Magne'nin kasabayı sömüren kadim dev ailesiyle savaşı."
+    "summary": "Modern bir Norveç kasabasında Thor'un güçlerini uyandıran genç Magne'nin kasabayı sömüren kadim dev ailesiyle savaşı.",
+    "runtime": 45,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "black-mirror",
     "title": "Black Mirror",
     "origTitle": "Black Mirror",
     "tvmazeQuery": "Black Mirror",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2011,
     "platform": "Netflix",
     "genres": [
@@ -559,14 +683,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.7,
     "seasons": 6,
-    "summary": "Her bölümde yakın geleceğin teknolojilerini insan doğasının karanlık köşeleriyle çarpıştıran bağımsız hikayeler."
+    "summary": "Her bölümde yakın geleceğin teknolojilerini insan doğasının karanlık köşeleriyle çarpıştıran bağımsız hikayeler.",
+    "runtime": 55,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "marco-polo",
     "title": "Marco Polo",
     "origTitle": "Marco Polo",
     "tvmazeQuery": "Marco Polo",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2014,
     "platform": "Netflix",
     "genres": [
@@ -580,16 +709,21 @@ window.DIZI_DATA = {
       "savas-strateji"
     ],
     "pace": "orta-hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 2,
-    "summary": "13. yüzyılda Kubilay Han'ın sarayında rehin bırakılan genç Venedikli gezginin Moğol entrikaları içindeki yükselişi."
+    "summary": "13. yüzyılda Kubilay Han'ın sarayında rehin bırakılan genç Venedikli gezginin Moğol entrikaları içindeki yükselişi.",
+    "runtime": 55,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "see",
     "title": "See",
     "origTitle": "See",
     "tvmazeQuery": "See",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2019,
     "platform": "Apple TV+",
     "genres": [
@@ -605,14 +739,19 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 7.6,
     "seasons": 3,
-    "summary": "İnsanlığın görme yetisini kaybettiği uzak gelecekte, görebilen ikiz çocukları korumak için savaşan kabile şefi Baba Voss."
+    "summary": "İnsanlığın görme yetisini kaybettiği uzak gelecekte, görebilen ikiz çocukları korumak için savaşan kabile şefi Baba Voss.",
+    "runtime": 55,
+    "ended": true,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "love-death-and-robots",
     "title": "Love, Death & Robots",
     "origTitle": "Love, Death & Robots",
     "tvmazeQuery": "Love Death Robots",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2019,
     "platform": "Netflix",
     "genres": [
@@ -627,14 +766,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.4,
     "seasons": 3,
-    "summary": "Farklı animasyon stüdyolarından çıkan; robotlar, uzay korkusu ve kara mizah dolu kısa bilimkurgu seçkisi."
+    "summary": "Farklı animasyon stüdyolarından çıkan; robotlar, uzay korkusu ve kara mizah dolu kısa bilimkurgu seçkisi.",
+    "runtime": 16,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "narcos",
     "title": "Narcos",
     "origTitle": "Narcos",
     "tvmazeQuery": "Narcos",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2015,
     "platform": "Netflix",
     "genres": [
@@ -650,14 +794,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.8,
     "seasons": 3,
-    "summary": "Kolombiya'da Pablo Escobar ve Medellín kartelinin yükselişiyle DEA ajanlarının amansız takibi."
+    "summary": "Kolombiya'da Pablo Escobar ve Medellín kartelinin yükselişiyle DEA ajanlarının amansız takibi.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "squid-game",
     "title": "Squid Game",
     "origTitle": "Squid Game",
     "tvmazeQuery": "Squid Game",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2021,
     "platform": "Netflix",
     "genres": [
@@ -670,16 +819,21 @@ window.DIZI_DATA = {
       "zeka-oyunu"
     ],
     "pace": "hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 2,
-    "summary": "Ağır borç batağındaki yüzlerce insanın dev para ödülü uğruna ölümcül çocuk oyunlarına katılması."
+    "summary": "Ağır borç batağındaki yüzlerce insanın dev para ödülü uğruna ölümcül çocuk oyunlarına katılması.",
+    "runtime": 56,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "berlin",
     "title": "Berlin",
     "origTitle": "Berlin",
     "tvmazeQuery": "Berlin",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2023,
     "platform": "Netflix",
     "genres": [
@@ -693,16 +847,21 @@ window.DIZI_DATA = {
       "siki-dostluk-ekip"
     ],
     "pace": "hizli",
-    "imdb": 7.0,
+    "imdb": 7,
     "seasons": 1,
-    "summary": "La Casa de Papel öncesinde Berlin ve ekibinin Paris'te tek gecede 44 milyon avroluk mücevher çalma planı."
+    "summary": "La Casa de Papel öncesinde Berlin ve ekibinin Paris'te tek gecede 44 milyon avroluk mücevher çalma planı.",
+    "runtime": 48,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "la-casa-de-papel",
     "title": "La Casa de Papel",
     "origTitle": "La casa de papel",
     "tvmazeQuery": "Money Heist",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2017,
     "platform": "Netflix",
     "genres": [
@@ -718,14 +877,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.2,
     "seasons": 5,
-    "summary": "Gizemli Profesör'ün topladığı sekiz kişilik ekibin İspanya Kraliyet Darphanesi'nde kurduğu kuşatma ve akıl oyunu."
+    "summary": "Gizemli Profesör'ün topladığı sekiz kişilik ekibin İspanya Kraliyet Darphanesi'nde kurduğu kuşatma ve akıl oyunu.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "moon-knight",
     "title": "Moon Knight",
     "origTitle": "Moon Knight",
     "tvmazeQuery": "Moon Knight",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2022,
     "platform": "Disney+",
     "genres": [
@@ -742,14 +906,19 @@ window.DIZI_DATA = {
     "imdb": 7.3,
     "seasons": 1,
     "summary": "Çoklu kişilik bozukluğu yaşayan Steven Grant'in Mısır ay tanrısı Khonshu'nun savaşçısı olduğunu keşfetmesi.",
-    "userNote": "Marvel · Antik Mısır"
+    "userNote": "Marvel · Antik Mısır",
+    "runtime": 47,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "parasyte-the-grey",
     "title": "Parasyte: The Grey",
     "origTitle": "Parasyte: The Grey",
     "tvmazeQuery": "Parasyte The Grey",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2024,
     "platform": "Netflix",
     "genres": [
@@ -764,14 +933,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.1,
     "seasons": 1,
-    "summary": "İnsan beyinlerini ele geçiren uzaylı parazitlerin ortasında kendi parazitiyle ortak yaşamak zorunda kalan Su-in'in savaşı."
+    "summary": "İnsan beyinlerini ele geçiren uzaylı parazitlerin ortasında kendi parazitiyle ortak yaşamak zorunda kalan Su-in'in savaşı.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "fleabag",
     "title": "Fleabag",
     "origTitle": "Fleabag",
     "tvmazeQuery": "Fleabag",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2016,
     "platform": "Prime Video / BBC",
     "genres": [
@@ -785,14 +959,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.7,
     "seasons": 2,
-    "summary": "Londra'da yas ve yalnızlıkla boğuşan keskin dilli genç bir kadının kameraya dönüp tüm filtreleri yıktığı hikayesi."
+    "summary": "Londra'da yas ve yalnızlıkla boğuşan keskin dilli genç bir kadının kameraya dönüp tüm filtreleri yıktığı hikayesi.",
+    "runtime": 26,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "loki",
     "title": "Loki",
     "origTitle": "Loki",
     "tvmazeQuery": "Loki",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2021,
     "platform": "Disney+",
     "genres": [
@@ -808,14 +987,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.2,
     "seasons": 2,
-    "summary": "Zaman çizgisini bozan Fesatlık Tanrısı Loki'nin Zaman Varyans Otoritesi ile çoklu evrenin çöküşünü durdurma çabası."
+    "summary": "Zaman çizgisini bozan Fesatlık Tanrısı Loki'nin Zaman Varyans Otoritesi ile çoklu evrenin çöküşünü durdurma çabası.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "dexter-new-blood",
     "title": "Dexter: New Blood",
     "origTitle": "Dexter: New Blood",
     "tvmazeQuery": "Dexter New Blood",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2021,
     "platform": "Showtime / Paramount+",
     "genres": [
@@ -829,16 +1013,22 @@ window.DIZI_DATA = {
       "zeka-oyunu"
     ],
     "pace": "orta-hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 1,
-    "summary": "Sahte kimlikle karlı bir kasabada on yıl gizlenen Dexter'ın oğlu Harrison'ın gelişiyle yeniden uyanan karanlık dürtüsü."
+    "summary": "Sahte kimlikle karlı bir kasabada on yıl gizlenen Dexter'ın oğlu Harrison'ın gelişiyle yeniden uyanan karanlık dürtüsü.",
+    "runtime": 55,
+    "ended": true,
+    "trPlatforms": [
+      "TOD",
+      "Paramount+"
+    ]
   },
   {
     "id": "true-detective",
     "title": "True Detective",
     "origTitle": "True Detective",
     "tvmazeQuery": "True Detective",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2014,
     "platform": "HBO / Max",
     "genres": [
@@ -853,14 +1043,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 8.9,
     "seasons": 4,
-    "summary": "Louisiana bataklıklarında 17 yıla yayılan ritüel cinayet soruşturması ve iki zıt dedektifin karanlık yolculuğu."
+    "summary": "Louisiana bataklıklarında 17 yıla yayılan ritüel cinayet soruşturması ve iki zıt dedektifin karanlık yolculuğu.",
+    "runtime": 58,
+    "ended": false,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "the-penguin",
     "title": "The Penguin",
     "origTitle": "The Penguin",
     "tvmazeQuery": "The Penguin",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2024,
     "platform": "HBO / Max",
     "genres": [
@@ -876,14 +1071,19 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.6,
     "seasons": 1,
-    "summary": "Gotham yeraltı dünyasında oluşan güç boşluğunu acımasız manevralarla doldurmaya çalışan Oz Cobb'un yükselişi."
+    "summary": "Gotham yeraltı dünyasında oluşan güç boşluğunu acımasız manevralarla doldurmaya çalışan Oz Cobb'un yükselişi.",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "gibi",
     "title": "Gibi",
     "origTitle": "Gibi",
     "tvmazeQuery": "Gibi",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2021,
     "platform": "Exxen",
     "genres": [
@@ -894,16 +1094,21 @@ window.DIZI_DATA = {
       "siki-dostluk-ekip"
     ],
     "pace": "hizli",
-    "imdb": 9.0,
+    "imdb": 9,
     "seasons": 5,
-    "summary": "Yılmaz, İlkkan ve Ersoy'un en sıradan gündelik pürüzleri bile geri dönülmez absürt felaketlere çevirmesi."
+    "summary": "Yılmaz, İlkkan ve Ersoy'un en sıradan gündelik pürüzleri bile geri dönülmez absürt felaketlere çevirmesi.",
+    "runtime": 32,
+    "ended": false,
+    "trPlatforms": [
+      "Exxen"
+    ]
   },
   {
     "id": "demon-slayer",
     "title": "Demon Slayer",
     "origTitle": "Kimetsu no Yaiba",
     "tvmazeQuery": "Demon Slayer",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2019,
     "platform": "Netflix / Crunchyroll",
     "genres": [
@@ -919,14 +1124,20 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.6,
     "seasons": 4,
-    "summary": "Ailesi katledilen ve kız kardeşi iblise dönüşen Tanjiro'nun onu iyileştirmek için İblis Avcısı Birliği'ne katılması."
+    "summary": "Ailesi katledilen ve kız kardeşi iblise dönüşen Tanjiro'nun onu iyileştirmek için İblis Avcısı Birliği'ne katılması.",
+    "runtime": 24,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix",
+      "Crunchyroll"
+    ]
   },
   {
     "id": "spider-noir",
     "title": "Spider-Noir",
     "origTitle": "Spider-Noir",
     "tvmazeQuery": "Spider-Noir",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2026,
     "platform": "Prime Video / MGM+",
     "genres": [
@@ -942,7 +1153,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.1,
     "seasons": 1,
-    "summary": "1930'lar Büyük Buhran New York'unda yaşlanan özel dedektifin şehrin tek süper kahramanı geçmişiyle yüzleşmesi."
+    "summary": "1930'lar Büyük Buhran New York'unda yaşlanan özel dedektifin şehrin tek süper kahramanı geçmişiyle yüzleşmesi.",
+    "runtime": 48,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "rings-of-power",
@@ -950,7 +1166,7 @@ window.DIZI_DATA = {
     "origTitle": "The Lord of the Rings: The Rings of Power",
     "tvmazeQuery": "The Rings of Power",
     "rating": 3.5,
-    "altRating": 4.0,
+    "altRating": 4,
     "year": 2022,
     "platform": "Prime Video",
     "genres": [
@@ -966,7 +1182,12 @@ window.DIZI_DATA = {
     "imdb": 6.9,
     "seasons": 2,
     "summary": "Orta Dünya'nın İkinci Çağı'nda Güç Yüzükleri'nin dövülüşü ve Sauron'un karanlığının yeniden yükselişi.",
-    "userNote": "Listede iki ayrı puan vardı: ilk 4.0, son 3.5"
+    "userNote": "Listede iki ayrı puan vardı: ilk 4.0, son 3.5",
+    "runtime": 62,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "reacher",
@@ -986,9 +1207,14 @@ window.DIZI_DATA = {
       "zeka-oyunu"
     ],
     "pace": "hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 3,
-    "summary": "Emekli askeri polis Jack Reacher'ın uğradığı küçük kasabadaki derin yolsuzluk ve cinayet ağını tek başına sökmesi."
+    "summary": "Emekli askeri polis Jack Reacher'ın uğradığı küçük kasabadaki derin yolsuzluk ve cinayet ağını tek başına sökmesi.",
+    "runtime": 49,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "breaking-bad",
@@ -1010,7 +1236,12 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 9.5,
     "seasons": 5,
-    "summary": "Kanser teşhisi alan kimya öğretmeni Walter White'ın eski öğrencisi Jesse ile kurduğu uyuşturucu imparatorluğu."
+    "summary": "Kanser teşhisi alan kimya öğretmeni Walter White'ın eski öğrencisi Jesse ile kurduğu uyuşturucu imparatorluğu.",
+    "runtime": 47,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-walking-dead",
@@ -1032,7 +1263,13 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 8.1,
     "seasons": 11,
-    "summary": "Komadan uyanan şerif yardımcısı Rick Grimes'ın zombi kıyametinde hem aylaklara hem acımasız gruplara karşı liderliği."
+    "summary": "Komadan uyanan şerif yardımcısı Rick Grimes'ın zombi kıyametinde hem aylaklara hem acımasız gruplara karşı liderliği.",
+    "runtime": 45,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+",
+      "Netflix"
+    ]
   },
   {
     "id": "skins",
@@ -1053,7 +1290,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.2,
     "seasons": 7,
-    "summary": "Bristol'de yaşayan bir grup gencin büyüme sancıları, dostlukları ve sınırları zorlayan çalkantılı hayatları."
+    "summary": "Bristol'de yaşayan bir grup gencin büyüme sancıları, dostlukları ve sınırları zorlayan çalkantılı hayatları.",
+    "runtime": 46,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "bridgerton",
@@ -1074,7 +1316,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.4,
     "seasons": 3,
-    "summary": "1800'ler Londra sosyetesinde güçlü Bridgerton ailesi kardeşlerinin aşk arayışı ve gizemli dedikodu yazarının skandalları."
+    "summary": "1800'ler Londra sosyetesinde güçlü Bridgerton ailesi kardeşlerinin aşk arayışı ve gizemli dedikodu yazarının skandalları.",
+    "runtime": 58,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "sex-education",
@@ -1095,7 +1342,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.2,
     "seasons": 4,
-    "summary": "Terapist bir annenin çekingen oğlu Otis'in asi sınıf arkadaşı Maeve ile okulda gizli danışmanlık kliniği kurması."
+    "summary": "Terapist bir annenin çekingen oğlu Otis'in asi sınıf arkadaşı Maeve ile okulda gizli danışmanlık kliniği kurması.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "you",
@@ -1117,7 +1369,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.7,
     "seasons": 4,
-    "summary": "Zeki ve nazik görünen kitapçı müdürü Joe Goldberg'ün aşık olduğu kadınlara duyduğu ölümcül saplantı."
+    "summary": "Zeki ve nazik görünen kitapçı müdürü Joe Goldberg'ün aşık olduğu kadınlara duyduğu ölümcül saplantı.",
+    "runtime": 48,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "one-piece",
@@ -1139,7 +1396,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.3,
     "seasons": 1,
-    "summary": "Hasır şapkalı genç korsan Luffy'nin efsanevi hazineyi bulmak için topladığı tayfasıyla açık denizlere açılması."
+    "summary": "Hasır şapkalı genç korsan Luffy'nin efsanevi hazineyi bulmak için topladığı tayfasıyla açık denizlere açılması.",
+    "runtime": 55,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-umbrella-academy",
@@ -1161,7 +1423,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.8,
     "seasons": 4,
-    "summary": "Eksantrik bir milyarderin evlat edindiği süper güçlü kardeşlerin yaklaşan kıyameti durdurmak için yeniden toplanması."
+    "summary": "Eksantrik bir milyarderin evlat edindiği süper güçlü kardeşlerin yaklaşan kıyameti durdurmak için yeniden toplanması.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "better-call-saul",
@@ -1180,9 +1447,14 @@ window.DIZI_DATA = {
       "agir-suc-dramasi"
     ],
     "pace": "orta",
-    "imdb": 9.0,
+    "imdb": 9,
     "seasons": 6,
-    "summary": "İyi niyetli ama kurnaz avukat Jimmy McGill'in adım adım yeraltı dünyasının avukatı Saul Goodman'a dönüşümü."
+    "summary": "İyi niyetli ama kurnaz avukat Jimmy McGill'in adım adım yeraltı dünyasının avukatı Saul Goodman'a dönüşümü.",
+    "runtime": 48,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "willow",
@@ -1203,7 +1475,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 5.7,
     "seasons": 1,
-    "summary": "Büyücü Willow Ufgood ve genç kahraman ekibinin kaçırılan prensi kurtarmak için tehlikeli diyarlara açılması."
+    "summary": "Büyücü Willow Ufgood ve genç kahraman ekibinin kaçırılan prensi kurtarmak için tehlikeli diyarlara açılması.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "dune-prophecy",
@@ -1226,7 +1503,12 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 7.3,
     "seasons": 1,
-    "summary": "Paul Atreides'ten on bin yıl önce iki Harkonnen kız kardeşin Bene Gesserit tarikatının temellerini atması."
+    "summary": "Paul Atreides'ten on bin yıl önce iki Harkonnen kız kardeşin Bene Gesserit tarikatının temellerini atması.",
+    "runtime": 60,
+    "ended": false,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "house-of-the-dragon",
@@ -1249,14 +1531,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 8.3,
     "seasons": 2,
-    "summary": "Targaryen hanedanını ikiye bölen ve ejderhaları birbirine düşüren kanlı veraset iç savaşı."
+    "summary": "Targaryen hanedanını ikiye bölen ve ejderhaları birbirine düşüren kanlı veraset iç savaşı.",
+    "runtime": 62,
+    "ended": false,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "shadow-and-bone",
     "title": "Gölge ve Kemik",
     "origTitle": "Shadow and Bone",
     "tvmazeQuery": "Shadow and Bone",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2021,
     "platform": "Netflix",
     "genres": [
@@ -1270,14 +1557,19 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 7.5,
     "seasons": 2,
-    "summary": "Karanlık Diyar'la bölünmüş dünyada haritacı Alina Starkov'un efsanevi Güneş Elçisi gücünü uyandırması."
+    "summary": "Karanlık Diyar'la bölünmüş dünyada haritacı Alina Starkov'un efsanevi Güneş Elçisi gücünü uyandırması.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "avatar-the-last-airbender",
     "title": "Avatar: Son Hava Bükücü",
     "origTitle": "Avatar: The Last Airbender",
     "tvmazeQuery": "Avatar The Last Airbender",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2024,
     "platform": "Netflix",
     "genres": [
@@ -1292,14 +1584,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.2,
     "seasons": 1,
-    "summary": "Ateş Ulusu'nun başlattığı savaşı durdurmak için dört elemente hükmetmeyi öğrenmesi gereken genç Avatar Aang."
+    "summary": "Ateş Ulusu'nun başlattığı savaşı durdurmak için dört elemente hükmetmeyi öğrenmesi gereken genç Avatar Aang.",
+    "runtime": 52,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "carnival-row",
     "title": "Karnaval Sokağı",
     "origTitle": "Carnival Row",
     "tvmazeQuery": "Carnival Row",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2019,
     "platform": "Prime Video",
     "genres": [
@@ -1314,14 +1611,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 7.7,
     "seasons": 2,
-    "summary": "Viktorya dönemi havasındaki şehirde mülteci perileri hedef alan cinayetleri araştıran dedektif Philo ve peri Vignette."
+    "summary": "Viktorya dönemi havasındaki şehirde mülteci perileri hedef alan cinayetleri araştıran dedektif Philo ve peri Vignette.",
+    "runtime": 54,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "lost",
     "title": "Lost",
     "origTitle": "Lost",
     "tvmazeQuery": "Lost",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2004,
     "platform": "Disney+ / Netflix",
     "genres": [
@@ -1336,14 +1638,20 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.3,
     "seasons": 6,
-    "summary": "Okyanus ortasında düşen uçaktan sağ kurtulan yolcuların gizemli adadaki doğaüstü sırlarla mücadelesi."
+    "summary": "Okyanus ortasında düşen uçaktan sağ kurtulan yolcuların gizemli adadaki doğaüstü sırlarla mücadelesi.",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+",
+      "Netflix"
+    ]
   },
   {
     "id": "the-peripheral",
     "title": "The Peripheral",
     "origTitle": "The Peripheral",
     "tvmazeQuery": "The Peripheral",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2022,
     "platform": "Prime Video",
     "genres": [
@@ -1356,14 +1664,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 7.5,
     "seasons": 1,
-    "summary": "Sanal gerçeklik başlığı denerken kendini 70 yıl sonrasının Londra'sında gerçek bir suikast komplosunda bulan Flynne."
+    "summary": "Sanal gerçeklik başlığı denerken kendini 70 yıl sonrasının Londra'sında gerçek bir suikast komplosunda bulan Flynne.",
+    "runtime": 56,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "young-sheldon",
     "title": "Young Sheldon",
     "origTitle": "Young Sheldon",
     "tvmazeQuery": "Young Sheldon",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2017,
     "platform": "Netflix / CBS",
     "genres": [
@@ -1375,14 +1688,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.7,
     "seasons": 7,
-    "summary": "Dokuz yaşında liseye başlayan çocuk dahi Sheldon Cooper'ın Doğu Teksas'taki ailesi ve okulla imtihanı."
+    "summary": "Dokuz yaşında liseye başlayan çocuk dahi Sheldon Cooper'ın Doğu Teksas'taki ailesi ve okulla imtihanı.",
+    "runtime": 20,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "elite",
     "title": "Élite",
     "origTitle": "Elite",
     "tvmazeQuery": "Elite",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2018,
     "platform": "Netflix",
     "genres": [
@@ -1397,14 +1715,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.2,
     "seasons": 8,
-    "summary": "İspanya'nın en seçkin özel lisesine bursla gelen üç işçi sınıfı gencin zengin öğrencilerle çatışması ve işlenen cinayet."
+    "summary": "İspanya'nın en seçkin özel lisesine bursla gelen üç işçi sınıfı gencin zengin öğrencilerle çatışması ve işlenen cinayet.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-boys",
     "title": "The Boys",
     "origTitle": "The Boys",
     "tvmazeQuery": "The Boys",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2019,
     "platform": "Prime Video",
     "genres": [
@@ -1419,14 +1742,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.7,
     "seasons": 4,
-    "summary": "Şöhret ve güçle yozlaşmış süper kahraman şirketine karşı sıradan insanlardan kurulu intikam ekibinin savaşı."
+    "summary": "Şöhret ve güçle yozlaşmış süper kahraman şirketine karşı sıradan insanlardan kurulu intikam ekibinin savaşı.",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "house-md",
     "title": "House M.D.",
     "origTitle": "House",
     "tvmazeQuery": "House",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2004,
     "platform": "Prime Video / Netflix",
     "genres": [
@@ -1440,14 +1768,20 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 8.7,
     "seasons": 8,
-    "summary": "İnsanlardan nefret eden ama teşhis konusunda dahi olan Dr. Gregory House'un çözülmez tıbbi vakaları."
+    "summary": "İnsanlardan nefret eden ama teşhis konusunda dahi olan Dr. Gregory House'un çözülmez tıbbi vakaları.",
+    "runtime": 44,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video",
+      "Netflix"
+    ]
   },
   {
     "id": "house-of-cards",
     "title": "House of Cards",
     "origTitle": "House of Cards",
     "tvmazeQuery": "House of Cards",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2013,
     "platform": "Netflix",
     "genres": [
@@ -1462,14 +1796,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 8.6,
     "seasons": 6,
-    "summary": "Washington'da kendisine vaat edilen koltuk verilmeyince acımasız bir intikam planı kuran politikacı Frank Underwood."
+    "summary": "Washington'da kendisine vaat edilen koltuk verilmeyince acımasız bir intikam planı kuran politikacı Frank Underwood.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-rain",
     "title": "The Rain",
     "origTitle": "The Rain",
     "tvmazeQuery": "The Rain",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2018,
     "platform": "Netflix",
     "genres": [
@@ -1483,14 +1822,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 6.3,
     "seasons": 3,
-    "summary": "Yağmurla taşınan ölümcül virüsten altı yıl sığınakta korunan iki Danimarkalı kardeşin güvenli bölge arayışı."
+    "summary": "Yağmurla taşınan ölümcül virüsten altı yıl sığınakta korunan iki Danimarkalı kardeşin güvenli bölge arayışı.",
+    "runtime": 42,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "obliterated",
     "title": "Obliterated",
     "origTitle": "Obliterated",
     "tvmazeQuery": "Obliterated",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2023,
     "platform": "Netflix",
     "genres": [
@@ -1504,7 +1848,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 6.6,
     "seasons": 1,
-    "summary": "Las Vegas'ı kurtardığını sanıp sabaha kadar kutlama yapan özel kuvvetler ekibinin gerçek bombayı bulma telaşı."
+    "summary": "Las Vegas'ı kurtardığını sanıp sabaha kadar kutlama yapan özel kuvvetler ekibinin gerçek bombayı bulma telaşı.",
+    "runtime": 46,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "rise-of-empires-ottoman",
@@ -1526,7 +1875,12 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 7.9,
     "seasons": 2,
-    "summary": "Fatih Sultan Mehmet'in İstanbul kuşatmasını ve Kazıklı Voyvoda seferini tarihçi yorumlarıyla anlatan belgesel-drama."
+    "summary": "Fatih Sultan Mehmet'in İstanbul kuşatmasını ve Kazıklı Voyvoda seferini tarihçi yorumlarıyla anlatan belgesel-drama.",
+    "runtime": 45,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "prens",
@@ -1535,7 +1889,7 @@ window.DIZI_DATA = {
     "tvmazeQuery": "Prens",
     "rating": 2.5,
     "year": 2023,
-    "platform": "BluTV / Max",
+    "platform": "Max",
     "genres": [
       "Komedi",
       "Tarih"
@@ -1546,14 +1900,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.4,
     "seasons": 3,
-    "summary": "Kimsenin ciddiye almadığı hayali Bongomia krallığında ortanca prensin tahta geçmesiyle yaşanan absürt saray parodisi."
+    "summary": "Kimsenin ciddiye almadığı hayali Bongomia krallığında ortanca prensin tahta geçmesiyle yaşanan absürt saray parodisi.",
+    "runtime": 32,
+    "ended": false,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "the-gentlemen",
     "title": "The Gentlemen",
     "origTitle": "The Gentlemen",
     "tvmazeQuery": "The Gentlemen",
-    "rating": 2.0,
+    "rating": 2,
     "year": 2024,
     "platform": "Netflix",
     "genres": [
@@ -1566,16 +1925,21 @@ window.DIZI_DATA = {
       "anti-kahraman"
     ],
     "pace": "hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 1,
-    "summary": "Babasından miras kalan malikanenin altında dev bir esrar imparatorluğu olduğunu öğrenen aristokrat Eddie'nin yeraltı sınavı."
+    "summary": "Babasından miras kalan malikanenin altında dev bir esrar imparatorluğu olduğunu öğrenen aristokrat Eddie'nin yeraltı sınavı.",
+    "runtime": 50,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "new-legends-of-monkey",
     "title": "Maymunlar Kralı'nın Yeni Efsaneleri",
     "origTitle": "The New Legends of Monkey",
     "tvmazeQuery": "The New Legends of Monkey",
-    "rating": 2.0,
+    "rating": 2,
     "year": 2018,
     "platform": "Netflix",
     "genres": [
@@ -1590,14 +1954,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 6.2,
     "seasons": 2,
-    "summary": "Genç bir keşişin taş uykusundan uyandırdığı Maymun Kral ile kutsal parşömenleri aradığı fantastik gençlik macerası."
+    "summary": "Genç bir keşişin taş uykusundan uyandırdığı Maymun Kral ile kutsal parşömenleri aradığı fantastik gençlik macerası.",
+    "runtime": 26,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "brooklyn-nine-nine",
     "title": "Brooklyn Nine-Nine",
     "origTitle": "Brooklyn Nine-Nine",
     "tvmazeQuery": "Brooklyn Nine-Nine",
-    "rating": 2.0,
+    "rating": 2,
     "year": 2013,
     "platform": "Netflix",
     "genres": [
@@ -1611,14 +1980,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.4,
     "seasons": 8,
-    "summary": "Brooklyn 99. bölge karakolundaki çocuksu dedektif Jake Peralta ve kuralcı yüzbaşı Holt'un polis komedisi."
+    "summary": "Brooklyn 99. bölge karakolundaki çocuksu dedektif Jake Peralta ve kuralcı yüzbaşı Holt'un polis komedisi.",
+    "runtime": 22,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "good-omens",
     "title": "Good Omens",
     "origTitle": "Good Omens",
     "tvmazeQuery": "Good Omens",
-    "rating": 2.0,
+    "rating": 2,
     "year": 2019,
     "platform": "Prime Video",
     "genres": [
@@ -1629,16 +2003,21 @@ window.DIZI_DATA = {
       "sulu-karikatur-parodi"
     ],
     "pace": "orta-hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 2,
-    "summary": "Dünyadaki rahat düzenlerini kaybetmek istemeyen bir melek ile bir iblisin yaklaşan kıyameti durdurma ortaklığı."
+    "summary": "Dünyadaki rahat düzenlerini kaybetmek istemeyen bir melek ile bir iblisin yaklaşan kıyameti durdurma ortaklığı.",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "bodies",
     "title": "Bodies (The Body)",
     "origTitle": "Bodies",
     "tvmazeQuery": "Bodies",
-    "rating": 2.0,
+    "rating": 2,
     "year": 2023,
     "platform": "Netflix",
     "genres": [
@@ -1654,14 +2033,19 @@ window.DIZI_DATA = {
     "imdb": 7.3,
     "seasons": 1,
     "summary": "Londra'nın aynı sokağında dört farklı tarihte bulunan aynı cesedi araştıran dört dedektifin kesişen soruşturması.",
-    "userNote": "Listede 'the body 2' olarak kayıtlı"
+    "userNote": "Listede 'the body 2' olarak kayıtlı",
+    "runtime": 55,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "ask-101",
     "title": "Aşk 101",
     "origTitle": "Love 101",
     "tvmazeQuery": "Love 101",
-    "rating": 1.0,
+    "rating": 1,
     "year": 2020,
     "platform": "Netflix",
     "genres": [
@@ -1676,14 +2060,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 7.3,
     "seasons": 2,
-    "summary": "1998 İstanbul'unda okuldan atılmamak için sevdikleri öğretmenlerini yeni basketbol koçuyla evlendirmeye çalışan liseliler."
+    "summary": "1998 İstanbul'unda okuldan atılmamak için sevdikleri öğretmenlerini yeni basketbol koçuyla evlendirmeye çalışan liseliler.",
+    "runtime": 42,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "chernobyl",
     "title": "Chernobyl",
     "origTitle": "Chernobyl",
     "tvmazeQuery": "Chernobyl",
-    "rating": 1.0,
+    "rating": 1,
     "year": 2019,
     "platform": "HBO / Max",
     "genres": [
@@ -1697,7 +2086,12 @@ window.DIZI_DATA = {
     "pace": "agir-atmosferik",
     "imdb": 9.3,
     "seasons": 1,
-    "summary": "1986 Çernobil nükleer felaketinin ardından yaşanan radyasyon yıkımı ve Sovyet bürokrasisinin örtbas çabası."
+    "summary": "1986 Çernobil nükleer felaketinin ardından yaşanan radyasyon yıkımı ve Sovyet bürokrasisinin örtbas çabası.",
+    "runtime": 65,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "the-terminal-list",
@@ -1720,7 +2114,12 @@ window.DIZI_DATA = {
     "imdb": 7.9,
     "seasons": 1,
     "summary": "Pusuya düşürülen birliğinden tek sağ çıkan Donanma Komandosu James Reece'in karanlık komploya karşı intikam listesi.",
-    "userNote": "Listende puansız bekleyen tek dizi"
+    "userNote": "Listende puansız bekleyen tek dizi",
+    "runtime": 54,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   }
 ],
   tasteAxes: [
@@ -1826,7 +2225,12 @@ window.DIZI_DATA = {
       "Spartaküs"
     ],
     "whyMatch": "Vikings (5) ve Shōgun (4.5) ruhunu hiç düşmeyen bir savaş ve strateji temposuyla birleştiriyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 56,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "death-note",
@@ -1856,7 +2260,12 @@ window.DIZI_DATA = {
       "Arcane"
     ],
     "whyMatch": "Dexter'ın gizli adalet ikilemi ile Sherlock'un dahi dedektif düellosunun birebir kesişimi",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 24,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "severance",
@@ -1885,7 +2294,12 @@ window.DIZI_DATA = {
       "3 Cisim Problemi"
     ],
     "whyMatch": "En iyi Black Mirror bölümlerinin gerilimini Dark düzeyinde kusursuz kurgulanmış bir gizeme dönüştürüyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 52,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "hannibal",
@@ -1914,7 +2328,12 @@ window.DIZI_DATA = {
       "The Mentalist"
     ],
     "whyMatch": "Dexter ve Sherlock'taki avcı-av yakınlığını görsel bir psikolojik düello olarak kuruyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "blue-eye-samurai",
@@ -1944,7 +2363,12 @@ window.DIZI_DATA = {
       "Spartaküs"
     ],
     "whyMatch": "Shōgun'un Edo atmosferini Arcane kalitesinde görsel işçilik ve kılıç koreografisiyle sunuyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 48,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "black-sails",
@@ -1952,7 +2376,7 @@ window.DIZI_DATA = {
     "origTitle": "Black Sails",
     "tvmazeQuery": "Black Sails",
     "year": 2014,
-    "platform": "BluTV / Apple TV",
+    "platform": "Max / Apple TV",
     "genres": [
       "Tarih",
       "Macera",
@@ -1974,7 +2398,13 @@ window.DIZI_DATA = {
       "Spartaküs"
     ],
     "whyMatch": "Spartaküs yapımcılarından; Vikings sertliğini Shōgun düzeyinde politik satrançla harmanlıyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 56,
+    "ended": true,
+    "trPlatforms": [
+      "Max",
+      "Apple TV+"
+    ]
   },
   {
     "id": "rome",
@@ -1982,7 +2412,7 @@ window.DIZI_DATA = {
     "origTitle": "Rome",
     "tvmazeQuery": "Rome",
     "year": 2005,
-    "platform": "Max / BluTV",
+    "platform": "Max",
     "genres": [
       "Tarih",
       "Dram",
@@ -2004,7 +2434,12 @@ window.DIZI_DATA = {
       "Shōgun"
     ],
     "whyMatch": "Game of Thrones ve Spartaküs'ün doğrudan atası; sıfır belgesel kuruluğu, saf tarihsel entrika",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "silo",
@@ -2033,7 +2468,12 @@ window.DIZI_DATA = {
       "The Last of Us"
     ],
     "whyMatch": "Fallout'un sığınak gizemini Dark tarzı katmanlı sırlarla ve güçlü bir ana karakterle işliyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 50,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "sahsiyet",
@@ -2063,7 +2503,12 @@ window.DIZI_DATA = {
       "Sherlock"
     ],
     "whyMatch": "Yerli melodram klişelerinden tamamen uzak; Dexter'daki gizli adalet fikrinin Türkiye'deki zirvesi",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 55,
+    "ended": true,
+    "trPlatforms": [
+      "GAİN"
+    ]
   },
   {
     "id": "prison-break",
@@ -2092,7 +2537,13 @@ window.DIZI_DATA = {
       "Dexter"
     ],
     "whyMatch": "Kusursuz plan yapan dahi karakter ve her bölüm sonunda koltuğa çivileyen yüksek tempo",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+",
+      "Netflix"
+    ]
   },
   {
     "id": "vinland-saga",
@@ -2122,7 +2573,13 @@ window.DIZI_DATA = {
       "Shōgun"
     ],
     "whyMatch": "Vikings evrenine doğrudan bağlı tarihsel derinlik, unutulmaz bir anti-kahraman ve sert aksiyon",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 24,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix",
+      "Crunchyroll"
+    ]
   },
   {
     "id": "person-of-interest",
@@ -2130,7 +2587,7 @@ window.DIZI_DATA = {
     "origTitle": "Person of Interest",
     "tvmazeQuery": "Person of Interest",
     "year": 2011,
-    "platform": "BluTV / Prime Video",
+    "platform": "Max / Prime Video",
     "genres": [
       "Bilimkurgu",
       "Aksiyon",
@@ -2152,7 +2609,13 @@ window.DIZI_DATA = {
       "3 Cisim Problemi"
     ],
     "whyMatch": "Mentalist gibi akıcı vaka yapısıyla başlayıp yapay zeka savaşıyla dev bir bilimkurgu destanına dönüşüyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Max",
+      "Prime Video"
+    ]
   },
   {
     "id": "mindhunter",
@@ -2180,7 +2643,12 @@ window.DIZI_DATA = {
       "The Mentalist"
     ],
     "whyMatch": "Seri katil zihninin nasıl çalıştığını sorgulayan diyalog düellolarıyla Dexter ve True Detective damarına tam oturuyor",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "luther",
@@ -2209,7 +2677,13 @@ window.DIZI_DATA = {
       "The Mentalist"
     ],
     "whyMatch": "Sherlock ile aynı BBC dönem ruhunu taşıyan gri ahlaklı dedektif ve zeki sosyopat dinamiği",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video",
+      "BBC"
+    ]
   },
   {
     "id": "white-collar",
@@ -2238,7 +2712,13 @@ window.DIZI_DATA = {
       "Sherlock"
     ],
     "whyMatch": "Patrick Jane (The Mentalist) karizmasını ve şeytan tüyünü sevenler için en keyifli zeka-soygun dizisi",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+",
+      "Netflix"
+    ]
   },
   {
     "id": "lie-to-me",
@@ -2256,7 +2736,7 @@ window.DIZI_DATA = {
       "zeka-oyunu"
     ],
     "pace": "hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 3,
     "summary": "Mikro ifadeleri ve beden dilini okuyarak yalanları saniyesinde yakalayan Dr. Cal Lightman ve ekibinin vakaları.",
     "becauseOf": [
@@ -2264,7 +2744,12 @@ window.DIZI_DATA = {
       "Sherlock"
     ],
     "whyMatch": "Sherlock ve Mentalist'teki 'küçük detaydan gerçeği okuma' hazzını doğrudan merkeze koyuyor",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "the-day-of-the-jackal",
@@ -2292,7 +2777,12 @@ window.DIZI_DATA = {
       "La Casa de Papel"
     ],
     "whyMatch": "Dexter gibi yakalanmamak için soğukkanlı hamleler yapan bir profesyonel ve durmayan takip temposu",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 54,
+    "ended": false,
+    "trPlatforms": [
+      "TOD"
+    ]
   },
   {
     "id": "lupin",
@@ -2321,7 +2811,12 @@ window.DIZI_DATA = {
       "Sherlock"
     ],
     "whyMatch": "La Casa de Papel ve Berlin'deki şık soygun zekasını akıcı bir intikam öyküsüyle veriyor",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 47,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "slow-horses",
@@ -2350,7 +2845,12 @@ window.DIZI_DATA = {
       "Fleabag"
     ],
     "whyMatch": "Sulu parodiye kaçmadan keskin kuru mizah ve altı bölümlük sıkı casusluk zekası sunuyor",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 48,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "mr-robot",
@@ -2379,7 +2879,12 @@ window.DIZI_DATA = {
       "Black Mirror"
     ],
     "whyMatch": "Dexter tarzı iç ses anlatımını Dark seviyesinde ters köşeler ve teknolojik gerilimle birleştiriyor",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 49,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "the-night-manager",
@@ -2399,7 +2904,7 @@ window.DIZI_DATA = {
       "anti-kahraman"
     ],
     "pace": "orta-hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 1,
     "summary": "Eski bir İngiliz askeri olan otel gece müdürünün acımasız bir silah tüccarının yakın çevresine sızması.",
     "becauseOf": [
@@ -2408,7 +2913,12 @@ window.DIZI_DATA = {
       "Narcos"
     ],
     "whyMatch": "Tom Hiddleston (Loki) ve Hugh Laurie'den tek oturuşta biten şık casusluk düellosu",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 58,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "mouse",
@@ -2438,7 +2948,12 @@ window.DIZI_DATA = {
       "Parasyte: The Grey"
     ],
     "whyMatch": "Dexter severleri şoke edecek ters köşelere sahip avcı-katil bulmacası",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 70,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "masum",
@@ -2446,7 +2961,7 @@ window.DIZI_DATA = {
     "origTitle": "Masum",
     "tvmazeQuery": "Masum",
     "year": 2017,
-    "platform": "BluTV / Netflix",
+    "platform": "Max / Netflix",
     "genres": [
       "Gizem",
       "Suç",
@@ -2465,7 +2980,13 @@ window.DIZI_DATA = {
       "Dark"
     ],
     "whyMatch": "8 bölümlük sıkı kurgusuyla True Detective gizemini sağlam bir yerli senaryoya taşıyor",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Max",
+      "Netflix"
+    ]
   },
   {
     "id": "peaky-blinders",
@@ -2495,7 +3016,12 @@ window.DIZI_DATA = {
       "Sherlock"
     ],
     "whyMatch": "The Gentlemen'daki cıvık komedinin aksine Ragnar Lothbrok ağırlığında keskin bir stratejist lider sunuyor",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "attack-on-titan",
@@ -2525,7 +3051,13 @@ window.DIZI_DATA = {
       "Arcane"
     ],
     "whyMatch": "Game of Thrones'un acımasız savaş ölçeği ile Dark'ın beyin yakan kurgusunu tek evrende buluşturuyor",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 24,
+    "ended": true,
+    "trPlatforms": [
+      "Crunchyroll",
+      "Netflix"
+    ]
   },
   {
     "id": "warrior",
@@ -2554,7 +3086,13 @@ window.DIZI_DATA = {
       "Shōgun"
     ],
     "whyMatch": "Spartaküs'ün dövüş enerjisini tarihsel klan politikaları ve sinematik koreografiyle sunuyor",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix",
+      "Max"
+    ]
   },
   {
     "id": "kingdom",
@@ -2584,7 +3122,12 @@ window.DIZI_DATA = {
       "Shōgun"
     ],
     "whyMatch": "Shōgun saray entrikası ile The Last of Us'ın salgın gerilimini birleştiren çok hızlı bir destan",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "fullmetal-alchemist-brotherhood",
@@ -2614,7 +3157,13 @@ window.DIZI_DATA = {
       "Stranger Things"
     ],
     "whyMatch": "Sıfır dolgu bölüm, kuralları sağlam fantastik evren, derin kardeşlik bağı ve tatmin edici final",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 24,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix",
+      "Crunchyroll"
+    ]
   },
   {
     "id": "castlevania",
@@ -2644,7 +3193,12 @@ window.DIZI_DATA = {
       "Demon Slayer"
     ],
     "whyMatch": "Witcher'ın karanlık canavar avcısı atmosferini Arcane tarzı akıcı dövüş sahneleriyle veriyor",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 25,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "taboo",
@@ -2652,7 +3206,7 @@ window.DIZI_DATA = {
     "origTitle": "Taboo",
     "tvmazeQuery": "Taboo",
     "year": 2017,
-    "platform": "BluTV / Prime Video",
+    "platform": "Max / Prime Video",
     "genres": [
       "Tarih",
       "Gizem",
@@ -2674,7 +3228,13 @@ window.DIZI_DATA = {
       "Shōgun"
     ],
     "whyMatch": "Tom Hardy'nin tekinsiz anti-kahraman karizması ve dev imparatorluğa kafa tutan strateji",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Max",
+      "Prime Video"
+    ]
   },
   {
     "id": "medici",
@@ -2703,7 +3263,13 @@ window.DIZI_DATA = {
       "Marco Polo"
     ],
     "whyMatch": "Kılıçtan çok zeka ve diplomasiyle kazanılan tarihsel güç mücadelesi",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix",
+      "Prime Video"
+    ]
   },
   {
     "id": "banshee",
@@ -2711,7 +3277,7 @@ window.DIZI_DATA = {
     "origTitle": "Banshee",
     "tvmazeQuery": "Banshee",
     "year": 2013,
-    "platform": "Max / BluTV",
+    "platform": "Max",
     "genres": [
       "Aksiyon",
       "Suç",
@@ -2732,7 +3298,12 @@ window.DIZI_DATA = {
       "Reacher"
     ],
     "whyMatch": "Spartaküs sertliğinde yakın dövüş enerjisi ve sahte kimlikle yaşayan anti-kahraman gerilimi",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 54,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "fringe",
@@ -2740,7 +3311,7 @@ window.DIZI_DATA = {
     "origTitle": "Fringe",
     "tvmazeQuery": "Fringe",
     "year": 2008,
-    "platform": "Max / BluTV",
+    "platform": "Max",
     "genres": [
       "Bilimkurgu",
       "Gizem",
@@ -2762,7 +3333,12 @@ window.DIZI_DATA = {
       "The Mentalist"
     ],
     "whyMatch": "Mentalist'in ekip sıcaklığıyla başlayıp Dark'ın paralel evren bilmecesine ulaşan kült bilimkurgu",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 44,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "the-expanse",
@@ -2792,7 +3368,12 @@ window.DIZI_DATA = {
       "Lost in Space"
     ],
     "whyMatch": "Uzayda geçen Game of Thrones; politik fraksiyonlar ve aile gibi kenetlenen bir mürettebat",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 48,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "westworld",
@@ -2800,7 +3381,7 @@ window.DIZI_DATA = {
     "origTitle": "Westworld",
     "tvmazeQuery": "Westworld",
     "year": 2016,
-    "platform": "Max / BluTV",
+    "platform": "Max",
     "genres": [
       "Bilimkurgu",
       "Gizem",
@@ -2821,7 +3402,12 @@ window.DIZI_DATA = {
       "Fallout"
     ],
     "whyMatch": "Özellikle 1. sezonu televizyon tarihinin en iyi kurgulanmış bilimkurgu bulmacalarından biri",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "andor",
@@ -2851,7 +3437,12 @@ window.DIZI_DATA = {
       "3 Cisim Problemi"
     ],
     "whyMatch": "Soygun, hapishane kaçışı ve istihbarat stratejisiyle örülmüş olgun bilimkurgu gerilimi",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 48,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "travelers",
@@ -2871,7 +3462,7 @@ window.DIZI_DATA = {
       "zeka-oyunu"
     ],
     "pace": "hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 3,
     "summary": "Çökmüş gelecekten gelen ajanların insanlığın sonunu önlemek için günümüz insanlarının bedenlerine bilinç aktarması.",
     "becauseOf": [
@@ -2880,7 +3471,12 @@ window.DIZI_DATA = {
       "3 Cisim Problemi"
     ],
     "whyMatch": "Zaman yolculuğunu güçlü ekip bağı, net görevler ve yüksek tempoyla anlatıyor",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 45,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "dark-matter",
@@ -2908,7 +3504,12 @@ window.DIZI_DATA = {
       "Stranger Things"
     ],
     "whyMatch": "Kuantum fiziği konseptini duygusal aile ve hayatta kalma gerilimiyle birleştiriyor",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 52,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "cyberpunk-edgerunners",
@@ -2937,7 +3538,12 @@ window.DIZI_DATA = {
       "Fallout"
     ],
     "whyMatch": "Arcane'den sonra en yüksek duygusal darbe ve görsel adrenalin veren 10 bölümlük siberpunk hikayesi",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 25,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "daredevil",
@@ -2966,7 +3572,12 @@ window.DIZI_DATA = {
       "Moon Knight"
     ],
     "whyMatch": "The Boys'un alaycılığı yerine The Penguin ve Dexter ciddiyetinde sokak düzeyi suç ve koridor dövüşleri",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 54,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "1899",
@@ -2994,7 +3605,12 @@ window.DIZI_DATA = {
       "Black Mirror"
     ],
     "whyMatch": "Dark'ın yaratıcılarından aynı atmosferik bulmaca dili ve gerçeklik sorgusu",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "foundation",
@@ -3022,7 +3638,12 @@ window.DIZI_DATA = {
       "Lost in Space"
     ],
     "whyMatch": "3 Cisim Problemi'nin kozmik ölçeğini hanedan entrikasıyla buluşturuyor",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 56,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "coupling",
@@ -3049,7 +3670,12 @@ window.DIZI_DATA = {
       "Sherlock"
     ],
     "whyMatch": "Sherlock'un yazarı Steven Moffat'tan; Friends/HIMYM ekip sıcaklığını kusursuz senaryo matematiğiyle birleştiriyor",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 29,
+    "ended": true,
+    "trPlatforms": [
+      "BBC"
+    ]
   },
   {
     "id": "modern-family",
@@ -3074,7 +3700,12 @@ window.DIZI_DATA = {
       "How I Met Your Mother"
     ],
     "whyMatch": "Brooklyn 99 tarzı sulu parodiye düşmeden Friends ve HIMYM sıcaklığında konfor komedisi",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 22,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "ted-lasso",
@@ -3100,7 +3731,12 @@ window.DIZI_DATA = {
       "How I Met Your Mother"
     ],
     "whyMatch": "İyi hissettiren ekip enerjisi ve karakter bağıyla ağır dizilerin arasında en sıcak mola",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 32,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "scrubs",
@@ -3125,7 +3761,12 @@ window.DIZI_DATA = {
       "Friends"
     ],
     "whyMatch": "House MD'nin soğuk sinizmi yerine HIMYM tarzı efsanevi dostluk kimyası",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 22,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "shrinking",
@@ -3152,7 +3793,12 @@ window.DIZI_DATA = {
       "Friends"
     ],
     "whyMatch": "Jason Segel (HIMYM Marshall) sıcaklığı ile Harrison Ford'un huysuz kuru mizahı müthiş uyumlu",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 32,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "seinfeld",
@@ -3178,7 +3824,12 @@ window.DIZI_DATA = {
       "Fleabag"
     ],
     "whyMatch": "Gibi'deki 'küçük bir gündelik detaya takılıp büyütme' mizahının dünyadaki kurucu klasiği",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 22,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "ayak-isleri",
@@ -3204,7 +3855,12 @@ window.DIZI_DATA = {
       "Fleabag"
     ],
     "whyMatch": "Prens tarzı kostümlü parodi yerine Gibi sevenlerin bayıldığı kuru ve zeki ikili komedisi",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 26,
+    "ended": false,
+    "trPlatforms": [
+      "GAİN"
+    ]
   },
   {
     "id": "fargo",
@@ -3212,7 +3868,7 @@ window.DIZI_DATA = {
     "origTitle": "Fargo",
     "tvmazeQuery": "Fargo",
     "year": 2014,
-    "platform": "BluTV / MGM+",
+    "platform": "Max / MGM+",
     "genres": [
       "Suç",
       "Gerilim",
@@ -3233,7 +3889,13 @@ window.DIZI_DATA = {
       "Gibi"
     ],
     "whyMatch": "Lorne Malvo karakteri Dexter ve Sherlock tarzı unutulmaz bir avcı; her sezon taze hikaye",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 53,
+    "ended": true,
+    "trPlatforms": [
+      "Max",
+      "MGM+"
+    ]
   },
   {
     "id": "ozark",
@@ -3262,7 +3924,12 @@ window.DIZI_DATA = {
       "La Casa de Papel"
     ],
     "whyMatch": "Breaking Bad'den daha hızlı başlayan, ilk bölümden itibaren hesap-kitap gerilimiyle akan suç draması",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "invincible",
@@ -3291,7 +3958,12 @@ window.DIZI_DATA = {
       "Moon Knight"
     ],
     "whyMatch": "The Boys gibi sinik taşlama değil; duygusal omurgası sağlam, kozmik ölçekli sert animasyon destanı",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 46,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "alice-in-borderland",
@@ -3321,7 +3993,12 @@ window.DIZI_DATA = {
       "Dark"
     ],
     "whyMatch": "Squid Game'den çok daha fazla zeka bulmacası ve paralel dünya gizemi barındıran hayatta kalma serisi",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 50,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-bear",
@@ -3346,7 +4023,12 @@ window.DIZI_DATA = {
       "Fleabag"
     ],
     "whyMatch": "Queen's Gambit'teki ustalık takıntısı ve nefes kesmeyen mutfak temposuyla farklı bir keşif",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 31,
+    "ended": false,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "succession",
@@ -3354,7 +4036,7 @@ window.DIZI_DATA = {
     "origTitle": "Succession",
     "tvmazeQuery": "Succession",
     "year": 2018,
-    "platform": "Max / BluTV",
+    "platform": "Max",
     "genres": [
       "Dram",
       "Komedi"
@@ -3373,7 +4055,12 @@ window.DIZI_DATA = {
       "Fleabag"
     ],
     "whyMatch": "Modern iş dünyasında geçen keskin dilli bir Game of Thrones",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 60,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "scavengers-reign",
@@ -3402,7 +4089,13 @@ window.DIZI_DATA = {
       "Arcane"
     ],
     "whyMatch": "Uzun metraj bir Love, Death & Robots bölümü gibi yabancı gezegen tasarımı",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 26,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix",
+      "Max"
+    ]
   },
   {
     "id": "solo-leveling",
@@ -3431,7 +4124,12 @@ window.DIZI_DATA = {
       "The Witcher"
     ],
     "whyMatch": "Demon Slayer temposunda saf güçlenme, zindan gizemi ve yükselen adrenalin",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 24,
+    "ended": false,
+    "trPlatforms": [
+      "Crunchyroll"
+    ]
   }
 ]
 };

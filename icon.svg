@@ -1,25 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FAFBF9"/>
-      <stop offset="100%" stop-color="#EAECE8"/>
-    </linearGradient>
-    <linearGradient id="cobalt" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2563EB"/>
-      <stop offset="100%" stop-color="#1B4FD8"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
-  <rect x="20" y="20" width="472" height="472" rx="98" fill="none" stroke="#E2E5DF" stroke-width="6"/>
-  <!-- Editorial film/atlas card stack -->
-  <rect x="148" y="108" width="240" height="308" rx="28" transform="rotate(6 268 262)" fill="#EBF0FC" stroke="#C7D7FE" stroke-width="4"/>
-  <rect x="124" y="102" width="244" height="312" rx="28" fill="#FFFFFF" stroke="#14181F" stroke-width="10"/>
-  <rect x="150" y="130" width="192" height="172" rx="16" fill="url(#cobalt)"/>
-  <!-- Star emblem inside screen -->
-  <path d="M246 168l16.8 34.1 37.7 5.5-27.3 26.6 6.4 37.5L246 254l-33.6 17.7 6.4-37.5-27.3-26.6 37.7-5.5L246 168z" fill="#FEF3C7"/>
-  <!-- Editorial lines & gold seal -->
-  <rect x="150" y="328" width="124" height="16" rx="8" fill="#14181F"/>
-  <rect x="150" y="358" width="84" height="12" rx="6" fill="#8A93A2"/>
-  <circle cx="322" cy="348" r="22" fill="#FEF3C7" stroke="#D97706" stroke-width="5"/>
-  <circle cx="322" cy="348" r="7" fill="#D97706"/>
+  <rect width="512" height="512" rx="116" fill="#F5F6F3"/>
+  <rect x="44" y="44" width="424" height="424" rx="96" fill="#1B4FD8"/>
+  <line x1="156" y1="296" x2="356" y2="216" stroke="#93B4FF" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="156" cy="296" r="34" fill="#1B4FD8" stroke="#DCE7FF" stroke-width="18"/>
+  <circle cx="356" cy="216" r="48" fill="#F59E0B" stroke="#FFFFFF" stroke-width="16"/>
 </svg>

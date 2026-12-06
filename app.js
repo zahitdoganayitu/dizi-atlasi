@@ -71,6 +71,18 @@
     { id: 'sicak-mola', label: 'Sıcak Mola' }
   ];
 
+  const TR_PLATFORMS = ['Netflix', 'Max', 'Prime Video', 'Disney+', 'Apple TV+', 'GAİN', 'Exxen', 'TOD'];
+
+  const COMMITMENT_FILTERS = [
+    { id: 'all', label: 'Tüm Modlar' },
+    { id: 'ended', label: '✓ Finali Belli (Bitmiş)' },
+    { id: 'short', label: '☕ Çerezlik (≤35 dk)' },
+    { id: 'mini', label: '🎯 Tek Oturuş (1 Sezon)' },
+    { id: 'fast', label: '⚡ Hızlı Tempo' }
+  ];
+
+  const DNF_REASONS = ['S1 sarmadı', 'Sonradan bozdu', 'Ağır ilerledi', 'Ton uymadı'];
+
   // --- Yardımcılar ---
   function safeReadJSON(key, fallback) {
     try {
@@ -157,10 +169,23 @@
   // --- Durum Yönetimi ---
   const rawData = window.DIZI_DATA || { watchedShows: [], tasteAxes: [], discoverShows: [] };
 
-  let userState = safeReadJSON(STORAGE_USER, { overrides: {}, customShows: [] });
-  if (!userState || typeof userState !== 'object') userState = { overrides: {}, customShows: [] };
+  let userState = safeReadJSON(STORAGE_USER, {
+    overrides: {},
+    customShows: [],
+    duelElo: {},
+    duelCount: 0,
+    myPlatforms: [],
+    onlyMyPlatforms: false,
+    theme: 'light'
+  });
+  if (!userState || typeof userState !== 'object') userState = {};
   if (!userState.overrides) userState.overrides = {};
   if (!Array.isArray(userState.customShows)) userState.customShows = [];
+  if (!userState.duelElo || typeof userState.duelElo !== 'object') userState.duelElo = {};
+  if (typeof userState.duelCount !== 'number') userState.duelCount = 0;
+  if (!Array.isArray(userState.myPlatforms)) userState.myPlatforms = [];
+  if (typeof userState.onlyMyPlatforms !== 'boolean') userState.onlyMyPlatforms = false;
+  if (!userState.theme) userState.theme = 'light';
 
   const posterCache = safeReadJSON(STORAGE_POSTERS, {});
   const posterFailed = new Set();
@@ -173,6 +198,7 @@
     archiveTier: 'all',  // 'all' | '5' | '4' | '3' | '1' | 'unrated'
     archiveGenre: 'all',
     forYouCat: 'all',
+    forYouCommit: 'all',
     discoverQuery: '',
     discoverRemoteResults: [],
     discoverLoading: false,
@@ -241,9 +267,14 @@
     let status = rating !== null ? 'watched' : (base.status || (base.inInitialArchive ? 'watchlist' : 'none'));
     let hasDual = Boolean(base.altRating && base.id === 'rings-of-power');
 
+    let dnfReason = base.dnfReason || null;
     if (ov) {
       if (ov.rating !== undefined) rating = ov.rating;
-      if (rating !== null && rating > 0) {
+      if (ov.status === 'dnf') {
+        status = 'dnf';
+        rating = null;
+        dnfReason = ov.dnfReason || 'Yarım bırakıldı';
+      } else if (rating !== null && rating > 0) {
         status = 'watched';
       } else if (ov.status) {
         status = ov.status;
@@ -253,12 +284,22 @@
       }
     }
 
-    const inArchive = rating !== null || status === 'watchlist' || (base.inInitialArchive && status !== 'none');
+    const duelElo = userState.duelElo[base.id] || 1500;
+    const inArchive = rating !== null || status === 'watchlist' || status === 'dnf' || (base.inInitialArchive && status !== 'none');
+
+    // Normalize trPlatforms if external/custom show
+    let trPlatforms = Array.isArray(base.trPlatforms) ? base.trPlatforms : [];
+    if (!trPlatforms.length && base.platform) {
+      trPlatforms = TR_PLATFORMS.filter((p) => base.platform.toLowerCase().includes(p.toLowerCase()));
+    }
 
     return {
       ...base,
       rating,
       status,
+      dnfReason,
+      duelElo,
+      trPlatforms,
       hasDual,
       inArchive
     };
@@ -306,8 +347,34 @@
         genreCount.set(g, (genreCount.get(g) || 0) + 1);
       }
 
+      // İkili Kıyas (Duel Elo) kazananlarına ekstra ağırlık çarpanı
+      if (s.duelElo && s.duelElo !== 1500) {
+        const eloBoost = (s.duelElo - 1500) / 220;
+        for (const v of s.vibes || []) {
+          vibeWeight.set(v, (vibeWeight.get(v) || 0) + eloBoost * 0.55);
+        }
+      }
+
       if (s.pace) {
         paceWeight.set(s.pace, (paceWeight.get(s.pace) || 0) + w * 0.35);
+      }
+    }
+
+    // Yarım bırakılan (DNF) dizilerden güçlü negatif sinyal üret
+    const dnfShows = shows.filter((s) => s.status === 'dnf');
+    for (const s of dnfShows) {
+      const pen = -1.65;
+      for (const v of s.vibes || []) {
+        vibeWeight.set(v, (vibeWeight.get(v) || 0) + pen);
+        vibeCount.set(v, (vibeCount.get(v) || 0) + 1);
+      }
+      for (const g of s.genres || []) {
+        genreWeight.set(g, (genreWeight.get(g) || 0) + pen * 0.45);
+        genreCount.set(g, (genreCount.get(g) || 0) + 1);
+      }
+      if (s.dnfReason === 'Ağır ilerledi') {
+        paceWeight.set('orta', (paceWeight.get('orta') || 0) - 0.9);
+        paceWeight.set('agir-atmosferik', (paceWeight.get('agir-atmosferik') || 0) - 1.6);
       }
     }
 
@@ -530,6 +597,163 @@
     showToast(nextStatus === 'watchlist' ? 'İzleneceklere atıldı' : 'Listeden çıkarıldı');
   }
 
+
+  function setShowDNF(showId, reason = 'S1 sarmadı') {
+    let show = showById.get(showId) || ephemeralShows.get(showId);
+    if (!show) return;
+    if (!showById.has(showId)) {
+      ephemeralShows.delete(showId);
+      show = ensureExternalShowRegistered(show);
+    }
+    const prev = userState.overrides[showId] || {};
+    const isToggleOff = show.status === 'dnf' && !reason;
+    userState.overrides[showId] = {
+      ...prev,
+      rating: null,
+      status: isToggleOff ? 'none' : 'dnf',
+      dnfReason: isToggleOff ? null : (reason || prev.dnfReason || 'S1 sarmadı'),
+      updatedAt: Date.now()
+    };
+    persistUserState();
+    rebuildCatalogAndScores();
+    refreshCurrentTabPreservingScroll();
+    if (ui.openShowId === showId) renderSheetContent(showById.get(showId));
+    showToast(isToggleOff ? `${show.title} yarım bırakılanlardan çıkarıldı` : `${show.title}: Yarım bırakıldı (${reason})`);
+  }
+
+  function applyTheme() {
+    const isDark = userState.theme === 'warm-dark';
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'warm-dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    const iconEl = document.getElementById('themeToggleIcon');
+    if (iconEl) iconEl.textContent = isDark ? '☀' : '☾';
+    const metaTheme = document.getElementById('metaThemeColor');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#15171C' : '#F5F6F3');
+  }
+
+  function toggleTheme() {
+    userState.theme = userState.theme === 'warm-dark' ? 'light' : 'warm-dark';
+    persistUserState();
+    applyTheme();
+    showToast(userState.theme === 'warm-dark' ? 'Sıcak gece teması açıldı' : 'Studio Alabaster aydınlık tema');
+  }
+
+  // =========================================================================
+  // İKİLİ KIYAS (HEAD-TO-HEAD DUEL) MOTORU — Puan Yığılmasını Çözen Elo Kalibrasyonu
+  // =========================================================================
+  let lastDuelPairKey = '';
+
+  function pickDuelPair() {
+    const pool = allShows.filter((s) => s.rating !== null && s.rating >= 3.0);
+    if (pool.length < 2) return null;
+
+    // %75 olasılıkla aynı veya çok yakın yıldız puanlı iki diziyi eşleştir (4.5 vs 4.5 gibi)
+    for (let attempt = 0; attempt < 18; attempt++) {
+      const a = pool[Math.floor(Math.random() * pool.length)];
+      const sameBand = pool.filter((b) => b.id !== a.id && Math.abs(b.rating - a.rating) <= (attempt < 12 ? 0.01 : 0.5));
+      const candidates = sameBand.length ? sameBand : pool.filter((b) => b.id !== a.id);
+      const b = candidates[Math.floor(Math.random() * candidates.length)];
+      const pairKey = [a.id, b.id].sort().join('::');
+      if (pairKey !== lastDuelPairKey || pool.length <= 2) {
+        lastDuelPairKey = pairKey;
+        return [a, b];
+      }
+    }
+    return [pool[0], pool[1]];
+  }
+
+  function recordDuelResult(winnerId, loserId) {
+    const rA = userState.duelElo[winnerId] || 1500;
+    const rB = userState.duelElo[loserId] || 1500;
+    const expA = 1 / (1 + Math.pow(10, (rB - rA) / 400));
+    const K = 28;
+    userState.duelElo[winnerId] = Math.round(rA + K * (1 - expA));
+    userState.duelElo[loserId] = Math.round(rB + K * (0 - (1 - expA)));
+    userState.duelCount = (userState.duelCount || 0) + 1;
+    persistUserState();
+    rebuildCatalogAndScores();
+    refreshCurrentTabPreservingScroll();
+  }
+
+  function openDuelSheet() {
+    ui.openShowId = '__duel__';
+    const backdrop = document.getElementById('sheetBackdrop');
+    const sheet = document.getElementById('detailSheet');
+    const body = document.getElementById('sheetBody');
+    if (!backdrop || !sheet || !body) return;
+
+    backdrop.hidden = false;
+    sheet.hidden = false;
+
+    const renderNextDuel = () => {
+      const pair = pickDuelPair();
+      if (!pair) {
+        body.innerHTML = `<p class="section-sub">Kıyas için en az 2 puanlı dizi gerekiyor.</p>`;
+        return;
+      }
+      const [a, b] = pair;
+      body.innerHTML = `
+        <div class="sheet-close-row" style="margin-bottom:6px">
+          <h2 class="sheet-title" id="sheetTitle">⚔ Hangisi Daha İyiydi?</h2>
+          <button type="button" class="sheet-close-btn" id="sheetCloseBtn" aria-label="Kapat">✕</button>
+        </div>
+        <p class="section-sub" style="margin:0 0 8px">Aynı puan bandındaki dizilerini yarıştırarak gerçek zirve sıralamanı ve öneri hassasiyetini keskinleştir (${userState.duelCount || 0} kıyas yapıldı).</p>
+        <div class="duel-grid">
+          <button type="button" class="duel-card" id="duelPickA">
+            <div class="duel-poster">${renderPosterHTML(a, renderScoreBadge(a))}</div>
+            <h3 class="duel-card-title">${esc(a.title)}</h3>
+            <p class="duel-card-meta">${esc(a.year || '')} · ${(a.genres || []).slice(0, 2).map(esc).join(', ')}</p>
+            <span class="duel-pick-pill">Bunu Seç</span>
+          </button>
+          <button type="button" class="duel-card" id="duelPickB">
+            <div class="duel-poster">${renderPosterHTML(b, renderScoreBadge(b))}</div>
+            <h3 class="duel-card-title">${esc(b.title)}</h3>
+            <p class="duel-card-meta">${esc(b.year || '')} · ${(b.genres || []).slice(0, 2).map(esc).join(', ')}</p>
+            <span class="duel-pick-pill">Bunu Seç</span>
+          </button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn-secondary" id="duelSkipBtn" style="flex:1">Kararsızım · Başka İkili</button>
+          <button type="button" class="btn-secondary" id="duelSeeTopBtn" style="flex:1">Zirve Sıralamamı Gör</button>
+        </div>
+      `;
+
+      observePostersIn(body);
+      body.querySelectorAll('.poster-box[data-poster-key]').forEach((box) => {
+        const k = box.getAttribute('data-poster-key');
+        const pq = box.getAttribute('data-poster-query');
+        if (k && pq && !posterCache[k] && !posterFailed.has(k)) enqueuePosterFetch(k, pq);
+      });
+
+      document.getElementById('sheetCloseBtn')?.addEventListener('click', closeShowSheet);
+      document.getElementById('duelSkipBtn')?.addEventListener('click', renderNextDuel);
+      document.getElementById('duelSeeTopBtn')?.addEventListener('click', () => {
+        closeShowSheet();
+        switchTab('taste');
+      });
+      document.getElementById('duelPickA')?.addEventListener('click', () => {
+        recordDuelResult(a.id, b.id);
+        showToast(`${a.title} öne geçti (#${userState.duelCount})`);
+        renderNextDuel();
+      });
+      document.getElementById('duelPickB')?.addEventListener('click', () => {
+        recordDuelResult(b.id, a.id);
+        showToast(`${b.title} öne geçti (#${userState.duelCount})`);
+        renderNextDuel();
+      });
+    };
+
+    renderNextDuel();
+    body.scrollTop = 0;
+    requestAnimationFrame(() => {
+      backdrop.classList.add('is-open');
+      sheet.classList.add('is-open');
+    });
+  }
+
   function ensureExternalShowRegistered(extShow) {
     if (showById.has(extShow.id)) return showById.get(extShow.id);
     userState.customShows.push(extShow);
@@ -679,6 +903,9 @@
     if (show.hasDual) {
       return `<span class="tier-pill tier-4" title="İki ayrı not: 4.0 ve 3.5">4.0 ⇄ 3.5</span>`;
     }
+    if (show.status === 'dnf') {
+      return `<span class="tier-pill tier-dnf">✕ Yarım</span>`;
+    }
     if (show.rating === null || show.rating === undefined) {
       if (show.status === 'watchlist') {
         return `<span class="tier-pill tier-unrated">İzlenecek</span>`;
@@ -693,7 +920,8 @@
   function updateHeaderSubtitle() {
     const archiveShows = allShows.filter((s) => s.inArchive);
     const rated = archiveShows.filter((s) => s.rating !== null);
-    const waiting = archiveShows.filter((s) => s.rating === null);
+    const waiting = archiveShows.filter((s) => s.rating === null && s.status === 'watchlist');
+    const dnfList = archiveShows.filter((s) => s.status === 'dnf');
     const avg = rated.length
       ? (rated.reduce((acc, s) => acc + s.rating, 0) / rated.length).toFixed(2)
       : '0.00';
@@ -745,6 +973,7 @@
       renderDiscoverTab(host);
     } else if (ui.activeTab === 'taste') {
       renderTasteTab(host);
+      document.getElementById('tasteDuelBtn')?.addEventListener('click', openDuelSheet);
     }
 
     observePostersIn(host);
@@ -861,6 +1090,13 @@
         <span>Ortalama <strong>★ ${avg}</strong></span>
       </div>
       ${spotlightsHTML}
+      <button type="button" class="duel-banner-btn" id="archiveDuelBtn">
+        <div class="duel-banner-left">
+          <strong>⚔ İkili Kıyas ile Kalibre Et</strong>
+          <span>Aynı puanlı dizilerinden hangisi gerçek favorin? (${userState.duelCount || 0} düello)</span>
+        </div>
+        <span class="mini-action-btn">Başla</span>
+      </button>
     `;
 
     // Kademe sayıları
@@ -879,7 +1115,8 @@
       { id: '4', label: '4–4.5 Çok İyi', count: counts['4'] },
       { id: '3', label: '3–3.5 İdare Eder', count: counts['3'] },
       { id: '1', label: '1–2.5 Bana Göre Değil', count: counts['1'] },
-      { id: 'unrated', label: 'Puansız / İzlenecek', count: counts.unrated }
+      { id: 'unrated', label: 'Puansız / İzlenecek', count: counts.unrated },
+      ...(dnfList.length > 0 ? [{ id: 'dnf', label: '✕ Yarım Bırakılan', count: dnfList.length }] : [])
     ];
 
     // Tür kapsülleri
@@ -901,7 +1138,8 @@
       if (ui.archiveTier === '4' && !((s.rating !== null && s.rating >= 4.0 && s.rating < 5.0) || (s.hasDual && s.altRating >= 4.0))) return false;
       if (ui.archiveTier === '3' && !(s.rating !== null && s.rating >= 3.0 && s.rating < 4.0)) return false;
       if (ui.archiveTier === '1' && !(s.rating !== null && s.rating < 3.0)) return false;
-      if (ui.archiveTier === 'unrated' && s.rating !== null) return false;
+      if (ui.archiveTier === 'unrated' && !(s.rating === null && s.status === 'watchlist')) return false;
+      if (ui.archiveTier === 'dnf' && s.status !== 'dnf') return false;
       if (ui.archiveGenre !== 'all' && !(s.genres || []).includes(ui.archiveGenre)) return false;
       if (q) {
         const hay = trNorm(`${s.title} ${s.origTitle || ''} ${(s.genres || []).join(' ')} ${s.platform || ''} ${s.userNote || ''}`);
@@ -913,9 +1151,10 @@
     // Sıralama
     filtered.sort((a, b) => {
       if (ui.archiveSort === 'rating-desc') {
-        const ra = a.rating ?? -1;
-        const rb = b.rating ?? -1;
+        const ra = a.rating ?? (a.status === 'watchlist' ? -0.5 : -2);
+        const rb = b.rating ?? (b.status === 'watchlist' ? -0.5 : -2);
         if (rb !== ra) return rb - ra;
+        if ((b.duelElo || 1500) !== (a.duelElo || 1500)) return (b.duelElo || 1500) - (a.duelElo || 1500);
         return (b.imdb || 0) - (a.imdb || 0);
       }
       if (ui.archiveSort === 'rating-asc') {
@@ -1013,6 +1252,7 @@
         }
       }, 80);
     });
+    document.getElementById('archiveDuelBtn')?.addEventListener('click', openDuelSheet);
     observePostersIn(dynZone);
   }
 
@@ -1020,18 +1260,65 @@
   // 2. SEKME: SANA ÖZEL
   // =========================================================================
   function renderForYouTab(host) {
-    const candidates = allShows
-      .filter((s) => s.rating === null && s.status !== 'watchlist')
+    const allUnwatched = allShows.filter((s) => s.rating === null && s.status !== 'watchlist' && s.status !== 'dnf');
+
+    // Abonelik verimliliği özeti
+    const myPlats = new Set(userState.myPlatforms || []);
+    const highOnMyPlats = myPlats.size > 0
+      ? allUnwatched.filter((s) => s.matchScore >= 82 && (s.trPlatforms || []).some((p) => myPlats.has(p)))
+      : [];
+
+    const candidates = allUnwatched
       .filter((s) => ui.forYouCat === 'all' || s.category === ui.forYouCat)
+      .filter((s) => {
+        if (userState.onlyMyPlatforms && myPlats.size > 0) {
+          if (!(s.trPlatforms || []).some((p) => myPlats.has(p))) return false;
+        }
+        if (ui.forYouCommit === 'ended' && !s.ended) return false;
+        if (ui.forYouCommit === 'short' && !(s.runtime && s.runtime <= 35)) return false;
+        if (ui.forYouCommit === 'mini' && s.seasons !== 1) return false;
+        if (ui.forYouCommit === 'fast' && s.pace !== 'hizli') return false;
+        return true;
+      })
       .sort((a, b) => (b.matchScore - a.matchScore) || ((b.imdb || 0) - (a.imdb || 0)));
 
     const topRatedCount = allShows.filter((s) => s.rating !== null && s.rating >= 4.5).length;
+    const dnfCount = allShows.filter((s) => s.status === 'dnf').length;
 
     host.innerHTML = `
       <div class="hero-note">
-        <div class="hero-note-kicker">CANLI ZEVK MOTORU</div>
-        <h2 class="hero-note-title">Puanlarına göre anlık sıralanan seçki</h2>
-        <p class="hero-note-desc">4.5 ve üstü verdiğin <strong>${topRatedCount}</strong> favori dizinin ortak damarından beslenir; her yeni puanda uyum yüzdeleri yeniden hesaplanır.</p>
+        <div class="hero-note-kicker">OUTLIER ZEVK MOTORU</div>
+        <h2 class="hero-note-title">Sürüye değil, senin terazindeki sapmalara göre</h2>
+        <p class="hero-note-desc"><strong>${topRatedCount}</strong> zirve favorini ödüllendirir; düşük puanlarını${dnfCount ? ` ve yarım bıraktığın <strong>${dnfCount}</strong> diziyi` : ''} negatif sinyal olarak düşer.</p>
+      </div>
+
+      <!-- Türkiye Platform Radarı -->
+      <section class="radar-panel" aria-label="Türkiye Platform Radarı">
+        <div class="radar-head">
+          <h3 class="radar-title">Türkiye Aboneliklerin</h3>
+          ${myPlats.size > 0 ? `
+            <button type="button" class="radar-only-toggle ${userState.onlyMyPlatforms ? 'is-active' : ''}" id="toggleOnlyMyPlats">
+              ${userState.onlyMyPlatforms ? '✓ Yalnızca Aboneliklerim' : 'Yalnızca Aboneliklerimde Göster'}
+            </button>
+          ` : `<span class="section-sub">Seç, filtrele</span>`}
+        </div>
+        <div class="plat-chips">
+          ${TR_PLATFORMS.map((p) => `
+            <button type="button" class="plat-chip ${myPlats.has(p) ? 'is-selected' : ''}" data-plat="${esc(p)}">${esc(p)}</button>
+          `).join('')}
+        </div>
+        ${myPlats.size > 0 ? `
+          <p class="radar-insight">Seçtiğin aboneliklerde zevkine yüksek uyumlu <strong>${highOnMyPlats.length}</strong> hazır dizi var.</p>
+        ` : ''}
+      </section>
+
+      <!-- Akşam Modu, Süre & Finali Belli Filtresi -->
+      <div class="chip-rail" aria-label="Süre ve bitmişlik filtresi" style="margin-bottom:4px">
+        ${COMMITMENT_FILTERS.map((f) => `
+          <button type="button" class="filter-chip ${ui.forYouCommit === f.id ? 'is-active' : ''}" data-foryou-commit="${f.id}">
+            ${esc(f.label)}
+          </button>
+        `).join('')}
       </div>
 
       <div class="chip-rail" aria-label="Öneri kategorileri">
@@ -1043,7 +1330,12 @@
       </div>
 
       <div class="rec-stack">
-        ${candidates.map((s) => {
+        ${candidates.length === 0 ? `
+          <div class="empty-state">
+            <h3>Bu dar filtrede öneri kalmadı</h3>
+            <p>Süre/bitmişlik filtresini veya abonelik kısıtını gevşetebilirsin.</p>
+          </div>
+        ` : candidates.map((s) => {
           const isSaved = s.status === 'watchlist';
           return `
             <article class="rec-card">
@@ -1053,6 +1345,10 @@
                   <span class="match-pill ${s.matchScore >= 90 ? 'is-high' : ''}">%${s.matchScore} senin kalemin</span>
                   <h3 class="rec-title">${esc(s.title)}</h3>
                   <p class="rec-meta">${esc(s.year || '')} · ${esc(s.platform || 'Platform')} · ${s.seasons ? `${s.seasons} sezon · ` : ''}IMDb ${esc(s.imdb || '—')}</p>
+                  <div class="commit-badges">
+                    ${s.ended !== undefined ? `<span class="commit-pill ${s.ended ? 'is-ended' : ''}">${s.ended ? '✓ Final Yaptı' : 'Devam Ediyor'}</span>` : ''}
+                    ${s.runtime ? `<span class="commit-pill">~${s.runtime} dk/blm</span>` : ''}
+                  </div>
                   <p class="rec-summary">${esc(s.summary || '')}</p>
                 </div>
               </div>
@@ -1072,6 +1368,35 @@
         }).join('')}
       </div>
     `;
+
+    host.querySelectorAll('[data-plat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = btn.getAttribute('data-plat');
+        const set = new Set(userState.myPlatforms || []);
+        if (set.has(p)) set.delete(p); else set.add(p);
+        userState.myPlatforms = [...set];
+        if (userState.myPlatforms.length === 0) userState.onlyMyPlatforms = false;
+        else userState.onlyMyPlatforms = true;
+        persistUserState();
+        renderForYouTab(host);
+        observePostersIn(host);
+      });
+    });
+
+    document.getElementById('toggleOnlyMyPlats')?.addEventListener('click', () => {
+      userState.onlyMyPlatforms = !userState.onlyMyPlatforms;
+      persistUserState();
+      renderForYouTab(host);
+      observePostersIn(host);
+    });
+
+    host.querySelectorAll('[data-foryou-commit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.forYouCommit = btn.getAttribute('data-foryou-commit');
+        renderForYouTab(host);
+        observePostersIn(host);
+      });
+    });
 
     host.querySelectorAll('[data-foryou-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1308,7 +1633,7 @@
           const idx = Number(row.getAttribute('data-ext-idx'));
           const ext = externalUnique[idx];
           if (!ext) return;
-          const scoredExt = { ...ext, ...scoreShowForUser(ext, userTasteModel) };
+          const scoredExt = { ...ext, ...scoreShowForUser(ext, tasteModel) };
           ephemeralShows.set(scoredExt.id, scoredExt);
           openShowSheet(scoredExt.id);
           e.stopPropagation();
@@ -1470,6 +1795,52 @@
       .slice(0, 6);
 
     host.innerHTML = `
+      <!-- Kişisel Zirve Sıralaman (Yıldız + İkili Kıyas Elo) -->
+      <section class="taste-card">
+        <div class="section-head">
+          <h2 class="section-title">Kişisel Zirve Sıralaman</h2>
+          <button type="button" class="mini-action-btn" id="tasteDuelBtn">⚔ Kıyasla</button>
+        </div>
+        <p class="section-sub" style="margin:0 0 10px">Aynı puanlı diziler arasındaki eşitliği yaptığın ikili kıyaslar (${userState.duelCount || 0} düello) bozar.</p>
+        <div>
+          ${[...rated]
+            .sort((a, b) => (b.rating - a.rating) || ((b.duelElo || 1500) - (a.duelElo || 1500)) || ((b.imdb || 0) - (a.imdb || 0)))
+            .slice(0, 8)
+            .map((s, idx) => `
+              <button type="button" class="top10-row" data-open-show="${esc(s.id)}">
+                <span class="top10-rank">#${idx + 1}</span>
+                <div style="flex:1;min-width:0">
+                  <div class="outlier-title">${esc(s.title)}</div>
+                  <div class="outlier-sub">${esc(s.year || '')} · ${(s.genres || []).slice(0, 2).map(esc).join(', ')}${s.duelElo && s.duelElo !== 1500 ? ` · Kıyas ${s.duelElo}` : ''}</div>
+                </div>
+                ${renderScoreBadge(s)}
+              </button>
+            `).join('')}
+        </div>
+      </section>
+
+      <!-- Abonelik Verimliliği Radarı -->
+      <section class="taste-card">
+        <div class="section-head">
+          <h2 class="section-title">Abonelik Hasat Radarı</h2>
+          <span class="section-sub">%82+ uyumlu bekleyenler</span>
+        </div>
+        <div class="outlier-list">
+          ${TR_PLATFORMS.map((p) => {
+            const matches = allShows.filter((s) => s.rating === null && s.status !== 'dnf' && s.matchScore >= 82 && (s.trPlatforms || []).includes(p));
+            return { p, count: matches.length, best: matches.sort((a, b) => b.matchScore - a.matchScore)[0] };
+          }).filter((x) => x.count > 0).sort((a, b) => b.count - a.count).map((item) => `
+            <div class="outlier-row" style="cursor:default">
+              <div>
+                <div class="outlier-title">${esc(item.p)}</div>
+                <div class="outlier-sub">En güçlü aday: <strong>${esc(item.best ? item.best.title : '—')}</strong> (%${item.best ? item.best.matchScore : 0})</div>
+              </div>
+              <span class="tier-pill tier-4">${item.count} dizi</span>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
       <!-- Puan Dağılım Histogramı -->
       <section class="taste-card">
         <div class="section-head">
@@ -1719,8 +2090,13 @@
           </div>
           ${showOrig ? `<p class="sheet-orig">${esc(show.origTitle)}</p>` : `<div style="height:4px"></div>`}
           <div class="sheet-meta-line">
-            ${esc(show.year || '—')} · ${esc(show.platform || 'Platform')}${show.seasons ? ` · ${show.seasons} sezon` : ''}${show.imdb ? ` · IMDb ${show.imdb}` : ''}
+            ${esc(show.year || '—')} · ${esc(show.platform || 'Platform')}${show.seasons ? ` · ${show.seasons} sezon` : ''}${show.runtime ? ` · ~${show.runtime} dk` : ''}${show.imdb ? ` · IMDb ${show.imdb}` : ''}
           </div>
+          ${show.ended !== undefined ? `
+            <div class="commit-badges" style="margin-top:5px">
+              <span class="commit-pill ${show.ended ? 'is-ended' : ''}">${show.ended ? '✓ Final Yaptı (Hikaye Tamam)' : 'Devam Ediyor'}</span>
+            </div>
+          ` : ''}
           <div class="genre-tags">
             ${(show.genres || []).map((g) => `<span class="genre-tag">${esc(g)}</span>`).join('')}
             ${show.rating === null ? `<span class="tier-pill tier-4">%${show.matchScore} uyum</span>` : ''}
@@ -1771,6 +2147,26 @@
         </div>
       </div>
 
+      <!-- Yarım Bıraktım (DNF) Sinyali -->
+      <div class="dnf-box">
+        <div class="dnf-row-head">
+          <div>
+            <strong style="font-size:13px;color:var(--ink-primary)">Yarım mı bıraktın?</strong>
+            <div style="font-size:11.5px;color:var(--ink-muted)">Öneri motoru bıraktığın dizilerin tonundan kaçınır</div>
+          </div>
+          <button type="button" class="dnf-toggle-btn ${show.status === 'dnf' ? 'is-dnf' : ''}" id="sheetDnfToggleBtn">
+            ${show.status === 'dnf' ? '✕ Yarım Bırakıldı · Geri Al' : '✕ Yarım Bıraktım'}
+          </button>
+        </div>
+        ${show.status === 'dnf' ? `
+          <div class="dnf-reasons">
+            ${DNF_REASONS.map((rsn) => `
+              <button type="button" class="dnf-reason-chip ${show.dnfReason === rsn ? 'is-active' : ''}" data-dnf-reason="${esc(rsn)}">${esc(rsn)}</button>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+
       <!-- Aykırılık Cetveli -->
       <div id="sheetRulerMount">${buildRulerHTML(show)}</div>
 
@@ -1807,6 +2203,13 @@
 
     document.getElementById('sheetCloseBtn')?.addEventListener('click', closeShowSheet);
     document.getElementById('sheetWatchlistBtn')?.addEventListener('click', () => toggleWatchlist(show.id));
+    document.getElementById('sheetDnfToggleBtn')?.addEventListener('click', () => {
+      if (show.status === 'dnf') setShowDNF(show.id, null);
+      else setShowDNF(show.id, 'S1 sarmadı');
+    });
+    body.querySelectorAll('[data-dnf-reason]').forEach((chip) => {
+      chip.addEventListener('click', () => setShowDNF(show.id, chip.getAttribute('data-dnf-reason')));
+    });
 
     document.getElementById('nudgeDownBtn')?.addEventListener('click', () => {
       const base = show.rating !== null ? show.rating : 3.5;
@@ -1952,7 +2355,7 @@
             <h2 class="sheet-title" id="sheetTitle">Telefonda Tam Ekran Kullan</h2>
             <button type="button" class="sheet-close-btn" id="sheetCloseBtn" aria-label="Kapat">✕</button>
           </div>
-          <p class="sheet-summary" style="margin-bottom:14px">Dizi Atlası telefonunda gerçek bir uygulama gibi tam ekran ve çevrimdışı çalışır:</p>
+          <p class="sheet-summary" style="margin-bottom:14px">Outlier telefonunda gerçek bir uygulama gibi tam ekran ve çevrimdışı çalışır:</p>
           <div class="why-box" style="margin-bottom:10px">
             <strong>1. En Hızlı Yol (AirDrop / iCloud / WhatsApp):</strong><br>
             Klasördeki tek dosyalık <code>Dizi-Atlasi-Mobil.html</code> dosyasını AirDrop veya WhatsApp ile telefonuna gönderip dokunarak anında açabilirsin.
@@ -1987,7 +2390,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `dizi-atlasi-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `outlier-yedek-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -2005,8 +2408,12 @@
           const parsed = JSON.parse(String(reader.result || '{}'));
           if (parsed && parsed.userState && typeof parsed.userState === 'object') {
             userState = {
+              ...userState,
               overrides: parsed.userState.overrides || {},
-              customShows: Array.isArray(parsed.userState.customShows) ? parsed.userState.customShows : []
+              customShows: Array.isArray(parsed.userState.customShows) ? parsed.userState.customShows : [],
+              duelElo: parsed.userState.duelElo || {},
+              duelCount: parsed.userState.duelCount || 0,
+              myPlatforms: Array.isArray(parsed.userState.myPlatforms) ? parsed.userState.myPlatforms : []
             };
             persistUserState();
             rebuildCatalogAndScores();
@@ -2032,7 +2439,7 @@
         resetLabel.textContent = 'Emin misin? Tekrar dokun';
         return;
       }
-      userState = { overrides: {}, customShows: [] };
+      userState = { overrides: {}, customShows: [], duelElo: {}, duelCount: 0, myPlatforms: userState.myPlatforms || [], onlyMyPlatforms: false, theme: userState.theme || 'light' };
       persistUserState();
       rebuildCatalogAndScores();
       closeMenu();
@@ -2180,7 +2587,7 @@
             btn.addEventListener('click', () => {
               const ext = extFiltered[Number(btn.getAttribute('data-pick-ext'))];
               if (!ext) return;
-              const scoredExt = { ...ext, ...scoreShowForUser(ext, userTasteModel) };
+              const scoredExt = { ...ext, ...scoreShowForUser(ext, tasteModel) };
               ephemeralShows.set(scoredExt.id, scoredExt);
               openShowSheet(scoredExt.id);
             });
@@ -2243,34 +2650,34 @@
       } else {
         body.innerHTML = `
           <div class="sheet-close-row" style="margin-bottom:10px">
-            <h2 class="sheet-title" id="sheetTitle">Notlardan Toplu Yapıştır</h2>
+            <h2 class="sheet-title" id="sheetTitle">Akıllı Not Yapıştırıcı</h2>
             <button type="button" class="sheet-close-btn" id="sheetCloseBtn" aria-label="Kapat">✕</button>
           </div>
           <div class="add-mode-tabs" role="tablist">
             <button type="button" class="add-mode-tab" id="tabModeSearch">Ara & Puanla</button>
             <button type="button" class="add-mode-tab is-active" id="tabModePaste">Notlardan Yapıştır</button>
           </div>
-          <p class="section-sub" style="margin:0 0 8px">Telefon notlarındaki gibi her satıra <strong>Dizi Adı Puan</strong> (1–5 arası, ör. <code>Peaky Blinders 4.5</code>) veya puansız <code>Andor</code> yaz:</p>
-          <textarea id="bulkPasteInput" class="paste-textarea" placeholder="Peaky Blinders 4.5&#10;Severance 5&#10;Şahsiyet 4.5&#10;Andor"></textarea>
-          <button type="button" class="btn-primary" id="runBulkImportBtn" style="width:100%;min-height:46px">Listeyi Arşivime Ekle</button>
+          <p class="section-sub" style="margin:0 0 8px">Apple Notlar / WhatsApp listeni olduğu gibi yapıştır. <strong>5'lik</strong> (<code>Shogun 4.5</code>), <strong>10'luk</strong> (<code>Sopranos 9/10</code>), <strong>yarım bırakılan</strong> (<code>Westworld yarım</code>) ve <strong>izlenecek</strong> satırları otomatik ayırır:</p>
+          <textarea id="bulkPasteInput" class="paste-textarea" placeholder="Peaky Blinders 4.5&#10;The Sopranos 9/10&#10;Westworld (2. sezonda bıraktım)&#10;Andor - izlenecek"></textarea>
+          <div id="pasteLivePreview" class="paste-preview-box" hidden></div>
+          <button type="button" class="btn-primary" id="runBulkImportBtn" style="width:100%;min-height:46px">Listeyi Arşivime İşle</button>
         `;
 
-        document.getElementById('sheetCloseBtn')?.addEventListener('click', closeShowSheet);
-        document.getElementById('tabModeSearch')?.addEventListener('click', () => renderMode('search'));
-        document.getElementById('runBulkImportBtn')?.addEventListener('click', () => {
-          const rawText = document.getElementById('bulkPasteInput')?.value || '';
-          const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-          if (!lines.length) {
-            showToast('En az bir dizi satırı yaz');
-            return;
-          }
-          let added = 0;
-          let updated = 0;
+        const parseNoteLines = (rawText) => {
+          const lines = (rawText || '').split(/\r?\n/).map((l) => l.replace(/^[•\-*☑️✅\d.)\s]+/, '').trim()).filter(Boolean);
+          const parsed = [];
           for (const line of lines) {
-            const m = line.match(/^(.*?)\s+([0-9]+(?:[.,][0-9]+)?)\s*(?:\/\s*(5|10))?\s*$/);
-            let namePart = line;
+            const lower = trNorm(line);
+            const isDnf = /\b(biraktim|yarim|dnf|sarmadi)\b/.test(lower);
+            const cleaned = line
+              .replace(/\((?:[^)]*(?:bıraktım|biraktim|yarım|yarim|izlenecek)[^)]*)\)/gi, '')
+              .replace(/[-–—:]?\s*(?:yarım bıraktım|bıraktım|izlenecek|listem)\s*$/gi, '')
+              .trim();
+
+            const m = cleaned.match(/^(.*?)\s+([0-9]+(?:[.,][0-9]+)?)\s*(?:\/\s*(5|10))?\s*$/);
+            let namePart = cleaned || line;
             let ratingVal = null;
-            if (m && m[1].trim()) {
+            if (!isDnf && m && m[1].trim()) {
               const num = parseFloat(m[2].replace(',', '.'));
               const scale = m[3] === '10' || (num > 5 && num <= 10) ? 2 : 1;
               const scaled = num / scale;
@@ -2279,28 +2686,72 @@
                 ratingVal = Math.max(1.0, Math.min(5.0, Math.round(scaled * 2) / 2));
               }
             }
-            const normName = trNorm(namePart);
-            if (!normName) continue;
+            if (!trNorm(namePart)) continue;
+            parsed.push({
+              title: namePart,
+              rating: ratingVal,
+              status: isDnf ? 'dnf' : (ratingVal !== null ? 'watched' : 'watchlist'),
+              dnfReason: isDnf ? 'Notlardan yarım bırakıldı' : null
+            });
+          }
+          return parsed;
+        };
 
+        const txtEl = document.getElementById('bulkPasteInput');
+        const prevEl = document.getElementById('pasteLivePreview');
+
+        txtEl?.addEventListener('input', () => {
+          const items = parseNoteLines(txtEl.value);
+          if (!items.length) {
+            prevEl.hidden = true;
+            return;
+          }
+          const rCnt = items.filter((x) => x.status === 'watched').length;
+          const dCnt = items.filter((x) => x.status === 'dnf').length;
+          const wCnt = items.filter((x) => x.status === 'watchlist').length;
+          prevEl.hidden = false;
+          prevEl.innerHTML = `
+            <div style="font-weight:700;color:var(--ink-primary);margin-bottom:4px">Algılanan: ${items.length} dizi (${rCnt} puanlı · ${dCnt} yarım · ${wCnt} izlenecek)</div>
+            ${items.slice(0, 8).map((it) => `
+              <div>• <strong>${esc(it.title)}</strong> — ${it.status === 'dnf' ? '✕ Yarım Bırakıldı' : (it.rating !== null ? `★ ${formatRating(it.rating)}` : 'İzlenecek')}</div>
+            `).join('')}
+            ${items.length > 8 ? `<div>...ve ${items.length - 8} satır daha</div>` : ''}
+          `;
+        });
+
+        document.getElementById('sheetCloseBtn')?.addEventListener('click', closeShowSheet);
+        document.getElementById('tabModeSearch')?.addEventListener('click', () => renderMode('search'));
+        document.getElementById('runBulkImportBtn')?.addEventListener('click', () => {
+          const items = parseNoteLines(txtEl?.value || '');
+          if (!items.length) {
+            showToast('En az bir dizi satırı yaz');
+            return;
+          }
+          let added = 0;
+          let updated = 0;
+          for (const it of items) {
+            const normName = trNorm(it.title);
             const existing = allShows.find((s) => trNorm(s.title) === normName || trNorm(s.origTitle || '') === normName);
             if (existing) {
               const prev = userState.overrides[existing.id] || {};
               userState.overrides[existing.id] = {
                 ...prev,
-                rating: ratingVal !== null ? ratingVal : existing.rating,
-                status: ratingVal !== null ? 'watched' : 'watchlist',
+                rating: it.status === 'dnf' ? null : (it.rating !== null ? it.rating : existing.rating),
+                status: it.status,
+                dnfReason: it.dnfReason || prev.dnfReason || null,
                 updatedAt: Date.now()
               };
               updated++;
             } else {
-              const newId = slugifyId(namePart);
+              const newId = slugifyId(it.title);
               userState.customShows.push({
                 id: newId,
-                title: namePart,
-                origTitle: namePart,
-                tvmazeQuery: namePart,
-                rating: ratingVal,
-                status: ratingVal !== null ? 'watched' : 'watchlist',
+                title: it.title,
+                origTitle: it.title,
+                tvmazeQuery: it.title,
+                rating: it.rating,
+                status: it.status,
+                dnfReason: it.dnfReason,
                 year: null,
                 platform: 'Notlardan Eklendi',
                 genres: ['Dram'],
@@ -2311,8 +2762,9 @@
                 summary: ''
               });
               userState.overrides[newId] = {
-                rating: ratingVal,
-                status: ratingVal !== null ? 'watched' : 'watchlist',
+                rating: it.rating,
+                status: it.status,
+                dnfReason: it.dnfReason,
                 updatedAt: Date.now()
               };
               added++;
@@ -2322,7 +2774,7 @@
           rebuildCatalogAndScores();
           closeShowSheet();
           switchTab('archive');
-          showToast(`${added + updated} dizi eklendi`);
+          showToast(`${added + updated} dizi arşive işlendi`);
         });
       }
     };
@@ -2337,6 +2789,11 @@
 
   function initGlobalEvents() {
     document.getElementById('openAddShowBtn')?.addEventListener('click', () => openAddShowSheet('search'));
+    document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
+    document.getElementById('menuDuelBtn')?.addEventListener('click', () => {
+      document.getElementById('backupMenu').hidden = true;
+      openDuelSheet();
+    });
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
@@ -2385,6 +2842,7 @@
 
   // --- Başlat ---
   function boot() {
+    applyTheme();
     initPosterObserver();
     rebuildCatalogAndScores();
     initBackupMenu();

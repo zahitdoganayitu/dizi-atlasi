@@ -1796,3 +1796,312 @@ input, select, textarea {
   background: var(--accent-soft);
   color: var(--accent-primary);
 }
+
+
+/* =========================================================================
+   OUTLIER V2 — İsteğe Bağlı Sıcak Gece Modu, İkili Kıyas, DNF & Platform Radarı
+   ========================================================================= */
+html[data-theme="warm-dark"] {
+  --bg-canvas: #15171C;
+  --bg-card: #1E2128;
+  --bg-subtle: #282C35;
+  --border: #2F3440;
+  --ink-primary: #F3F4F6;
+  --ink-secondary: #B4BCC8;
+  --ink-muted: #8E97A6;
+  --accent-primary: #4F7BFF;
+  --accent-soft: rgba(79, 123, 255, 0.16);
+}
+html[data-theme="warm-dark"] body {
+  background: #0F1115;
+  color: var(--ink-primary);
+}
+html[data-theme="warm-dark"] .top-bar,
+html[data-theme="warm-dark"] .tab-bar {
+  background: rgba(21, 23, 28, 0.90);
+}
+html[data-theme="warm-dark"] .tier-5 { background: rgba(245, 158, 11, 0.18); color: #FBBF24; }
+html[data-theme="warm-dark"] .tier-4 { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+html[data-theme="warm-dark"] .tier-3 { background: rgba(96, 165, 250, 0.18); color: #93C5FD; }
+html[data-theme="warm-dark"] .tier-1 { background: rgba(244, 63, 94, 0.18); color: #FDA4AF; }
+html[data-theme="warm-dark"] .tier-unrated { background: rgba(79, 123, 255, 0.18); color: #93B4FF; }
+html[data-theme="warm-dark"] .why-box,
+html[data-theme="warm-dark"] .verdict-callout,
+html[data-theme="warm-dark"] .hero-note {
+  background: #232730;
+  border-color: #323846;
+}
+
+.icon-only-btn {
+  width: 42px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+  display: inline-grid;
+  place-items: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+.icon-only-btn:active {
+  background: var(--bg-subtle);
+}
+
+/* Yarım Bıraktım (DNF) Rozet & Panel */
+.tier-dnf {
+  background: #FBE9EC;
+  color: #9F1239;
+  border: 1px solid #F4C7D0;
+}
+html[data-theme="warm-dark"] .tier-dnf {
+  background: rgba(244, 63, 94, 0.18);
+  color: #FDA4AF;
+  border-color: rgba(244, 63, 94, 0.32);
+}
+.dnf-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-canvas);
+  border: 1px dashed var(--border);
+}
+.dnf-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dnf-toggle-btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+}
+.dnf-toggle-btn.is-dnf {
+  background: #FBE9EC;
+  color: #9F1239;
+  border-color: #F4C7D0;
+}
+.dnf-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.dnf-reason-chip {
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+}
+.dnf-reason-chip.is-active {
+  background: #9F1239;
+  color: #FFFFFF;
+  border-color: #9F1239;
+}
+
+/* İkili Kıyas (Head-to-Head Duel) Arenası */
+.duel-banner-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(27, 79, 216, 0.18);
+  color: var(--ink-primary);
+  text-align: left;
+}
+.duel-banner-left strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--accent-primary);
+}
+.duel-banner-left span {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.duel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.duel-card {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--bg-canvas);
+  border: 2px solid var(--border);
+  text-align: center;
+  transition: transform 0.14s ease, border-color 0.15s ease;
+}
+.duel-card:active {
+  transform: scale(0.97);
+  border-color: var(--accent-primary);
+}
+.duel-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 11px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.duel-card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.duel-card-meta {
+  margin: 3px 0 8px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.duel-pick-pill {
+  margin-top: auto;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* Türkiye Platform Radarı & Süre/Bitmişlik Rozetleri */
+.radar-panel {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.radar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.radar-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.radar-only-toggle {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--bg-canvas);
+  color: var(--ink-secondary);
+}
+.radar-only-toggle.is-active {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
+}
+.plat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.plat-chip {
+  min-height: 36px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-canvas);
+  color: var(--ink-secondary);
+}
+.plat-chip.is-selected {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  font-weight: 700;
+}
+.radar-insight {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+.commit-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 5px 0 6px;
+}
+.commit-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+.commit-pill.is-ended {
+  background: #E1F5EE;
+  color: #0D6852;
+}
+html[data-theme="warm-dark"] .commit-pill.is-ended {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34D399;
+}
+.paste-preview-box {
+  margin: 6px 0 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  max-height: 150px;
+  overflow-y: auto;
+}
+.top10-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  text-align: left;
+  margin-bottom: 6px;
+}
+.top10-rank {
+  width: 24px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--accent-primary);
+  text-align: center;
+  flex-shrink: 0;
+}

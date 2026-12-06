@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F5F6F3">
-  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#F5F6F3" id="metaThemeColor">
+  <meta name="color-scheme" content="light">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Dizi Atlası">
-  <meta name="description" content="Kişisel dizi arşivin, canlı öneri motorun ve zevk haritan.">
-  <title>Dizi Atlası</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADE0lEQVR42u3dwU0DMRRFUe8pgaLokLroA4UtrFiAUEJC0Hy/dyLdBjxHlmc88azT2+u7lNIyCAJaAloCWgJaQEtAS0BLQEtAC2gJaAloCWgJaAEtAS0BLQEtAS2gJaAloCWgJaDv1ePTy79mjIHeBiv0QNfjhRzoGsRwF4JuQdyOe0EMN9Aggw00yGADDTLYXaBBhDoCNHxgx4AGDuoY0KBBHQEaLrBjQAMFdQxokKCOAQ0Q1DGgwYEaaAENs5JQL5iVhHrBrCTUQAtomDUV9YJZSaiBFtAwaypqoAU0zJqKGmgBDbOmogZaQAMtoGGGGmgBDfS4Pn9AB4JunKlaQR+BGmiggQb6esyWHYGgm2dnszTQQAMN9GTMlh1AAw000JMx34L69PzwJaAHgDY73wb6O+ZdYQMdjPm3qM9hBhrorUBfwrwbaqDDMV9CDTTQ22E+hxpooIEGGuijMf8FtZtCoEdivgW1Z9FAj8Z8DWq7hQeDhvk+Tz5sgQO9HeZk1ECXYk5FDXQx5kTUQJdjTkMNdDnkNNhAwxyFGmiQo2ADDXIUbKBBjoINNMRRuIGGOAo30EADDTTclhxuCiEG2mM7kIEG28YK0GDb+gbay0lAA+31UaC94A8z0FD7CxbQ/iQLNNCOMQAa6mEHzcAMdMxRYEADHXNYI9BAxxynCzTQQAMN9NRPUgANdNxXsIAGGmiggZ784U2gfRoZ6FLMQB+E2uwMNNBAAz0RdeMYAA000DuAtuyw3AA6CLXZGWiggZ4NunnZATPQAhpoAQ21tscMtIAGWkBDDTPQAnoz0FDDDLSAngwaapiBFtCTQUMNcxxoqGEGWkBPBg01zHGgoYY5DjTUMAMtoCeDhhrmONBQwxwHGmqY40BDDXMcaLBBjgQNNcxxoKGGOQ402CBHgoYa5jjQYIMcCRrsXsjRoMHug1wBGu4OxJWgG3E3XttK0Mm4269nPeidkbtWQG+D3hgDLQEtoCWgJaAloAW0BLQEtAS0BLSAloCWgJaAloAW0BLQEtAS0BLQAloCWgJaAlr6oQ+9/gOq6CjX9gAAAABJRU5ErkJggg==">
-  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADE0lEQVR42u3dwU0DMRRFUe8pgaLokLroA4UtrFiAUEJC0Hy/dyLdBjxHlmc88azT2+u7lNIyCAJaAloCWgJaQEtAS0BLQEtAC2gJaAloCWgJaAEtAS0BLQEtAS2gJaAloCWgJaDv1ePTy79mjIHeBiv0QNfjhRzoGsRwF4JuQdyOe0EMN9Aggw00yGADDTLYXaBBhDoCNHxgx4AGDuoY0KBBHQEaLrBjQAMFdQxokKCOAQ0Q1DGgwYEaaAENs5JQL5iVhHrBrCTUQAtomDUV9YJZSaiBFtAwaypqoAU0zJqKGmgBDbOmogZaQAMtoGGGGmgBDfS4Pn9AB4JunKlaQR+BGmiggQb6esyWHYGgm2dnszTQQAMN9GTMlh1AAw000JMx34L69PzwJaAHgDY73wb6O+ZdYQMdjPm3qM9hBhrorUBfwrwbaqDDMV9CDTTQ22E+hxpooIEGGuijMf8FtZtCoEdivgW1Z9FAj8Z8DWq7hQeDhvk+Tz5sgQO9HeZk1ECXYk5FDXQx5kTUQJdjTkMNdDnkNNhAwxyFGmiQo2ADDXIUbKBBjoINNMRRuIGGOAo30EADDTTclhxuCiEG2mM7kIEG28YK0GDb+gbay0lAA+31UaC94A8z0FD7CxbQ/iQLNNCOMQAa6mEHzcAMdMxRYEADHXNYI9BAxxynCzTQQAMN9NRPUgANdNxXsIAGGmiggZ784U2gfRoZ6FLMQB+E2uwMNNBAAz0RdeMYAA000DuAtuyw3AA6CLXZGWiggZ4NunnZATPQAhpoAQ21tscMtIAGWkBDDTPQAnoz0FDDDLSAngwaapiBFtCTQUMNcxxoqGEGWkBPBg01zHGgoYY5DjTUMAMtoCeDhhrmONBQwxwHGmqY40BDDXMcaLBBjgQNNcxxoKGGOQ402CBHgoYa5jjQYIMcCRrsXsjRoMHug1wBGu4OxJWgG3E3XttK0Mm4269nPeidkbtWQG+D3hgDLQEtoCWgJaAloAW0BLQEtAS0BLSAloCWgJaAloAW0BLQEtAS0BLQAloCWgJaAlr6oQ+9/gOq6CjX9gAAAABJRU5ErkJggg==">
+  <meta name="apple-mobile-web-app-title" content="Outlier">
+  <meta name="description" content="Outlier — Sürüden bağımsız kişisel dizi arşivin, ikili kıyas ve canlı zevk pusulan.">
+  <title>Outlier</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADlUlEQVR42u3dsXEbMRCGUeQuwUW5Q2fuxEWoD4+c0rECSZTJA3b/fZr5QjEQHneO4h2wXv/+uUkpLX8EAS0BLQEtAS2gJaAloCWgJaAFtAS0BLQEtAS0gNabvv94KZG1ALo8UviBhhfyWaDhnQt8Qawk3AtiJeFeECsJ9wJZSbAXzEpCvUBWEuwFspJgL5iVhHrBrCTUC2QlwV4wKwn1gllJqBfMSkK9YFYSaqAFNMyqinrBrCTUC2YloQZaQMOsqqiBFtAwqyrqBbOSUAMtoGFWVdRAC2igNQq0BdMp1EALaKA1BrSF0knUQAtooDUCtAXSadRAC2igBbSO9t4P0DC3BvzZT3fUQINcAjbQugTyKdhA63LMO1EDrS2Yd6EuBRqsuphff367qxTUQIdivhfyV2EDrTaY74UNtLaAfgbkk6iBhvlS0B+hBlqtpvOJKQ00zJdi3j2lgQZ6C+j3UAOtlph3TWmggQYa6BzQuzDvuuwoARo2oCuhBhpooIEGGmgBDbSABhpooIH2f+iMr7+BBhpooPf06/ftTUADHQH5I9BJd9sBPQDxPaCvRg20ngr55JTu9lwh0A0Qn5rSHR+UBboJ5N3PFXbdygDoRpDT9+UAehji0zsnAQ3yJZAf2dvuq4C7bdoIdEPEibuPAv0fC5sGOWl/aKAfWMwUxFfD7ng0RWvQOxesOuTuZ6yMB71jCj2C+BTkCpdiQB++Xuw+jZMaB/rKDz8gA10O8yO/CzHQZUA/4zVABroV5s9eC2Kgj4N+9psDZKDbgb5nSsMF9HbQld4gAvooPqCBjgJ9xdQX0Ca0XENf+aEQquGgu05poPMwjwXd5c4zoAeCfuY3hVAB3e7rb9MZ6BagH73bDiigy95C2vHRIw0+eBNmoONOkoUZ6LijkWEGOvKsb5CBjj28HmKgb2moNRMz0AIaaAEtAS2gD4KGWqcxAy2ggRbQUkfQUOskZqAFNNAaBRpqncIMtIAGWuNAQ60TmIEW0EBrJGiotRsz0AIaalXFvAU01NqFGWgBDbWqYgZaQEOtqpi3g4Ya5jjQUMMMtICuDBpqmONAQw1zHGioYY4DDTXMcaDBBjkSNNQwx4GGGuY40GCDHAkabJAjQUMNcxxosEGOBA03xLGg4YY4FjTccxHHgwZ8DuCRoCcin7quY0F3xG8tgBbQEtAS0BLQEtACWgJaAloCWgJaQEtAS0BLQEtAK7d/yDk72p90BpYAAAAASUVORK5CYII=">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADlUlEQVR42u3dsXEbMRCGUeQuwUW5Q2fuxEWoD4+c0rECSZTJA3b/fZr5QjEQHneO4h2wXv/+uUkpLX8EAS0BLQEtAS2gJaAloCWgJaAFtAS0BLQEtAS0gNabvv94KZG1ALo8UviBhhfyWaDhnQt8Qawk3AtiJeFeECsJ9wJZSbAXzEpCvUBWEuwFspJgL5iVhHrBrCTUC2QlwV4wKwn1gllJqBfMSkK9YFYSaqAFNMyqinrBrCTUC2YloQZaQMOsqqiBFtAwqyrqBbOSUAMtoGFWVdRAC2igNQq0BdMp1EALaKA1BrSF0knUQAtooDUCtAXSadRAC2igBbSO9t4P0DC3BvzZT3fUQINcAjbQugTyKdhA63LMO1EDrS2Yd6EuBRqsuphff367qxTUQIdivhfyV2EDrTaY74UNtLaAfgbkk6iBhvlS0B+hBlqtpvOJKQ00zJdi3j2lgQZ6C+j3UAOtlph3TWmggQYa6BzQuzDvuuwoARo2oCuhBhpooIEGGmgBDbSABhpooIH2f+iMr7+BBhpooPf06/ftTUADHQH5I9BJd9sBPQDxPaCvRg20ngr55JTu9lwh0A0Qn5rSHR+UBboJ5N3PFXbdygDoRpDT9+UAehji0zsnAQ3yJZAf2dvuq4C7bdoIdEPEibuPAv0fC5sGOWl/aKAfWMwUxFfD7ng0RWvQOxesOuTuZ6yMB71jCj2C+BTkCpdiQB++Xuw+jZMaB/rKDz8gA10O8yO/CzHQZUA/4zVABroV5s9eC2Kgj4N+9psDZKDbgb5nSsMF9HbQld4gAvooPqCBjgJ9xdQX0Ca0XENf+aEQquGgu05poPMwjwXd5c4zoAeCfuY3hVAB3e7rb9MZ6BagH73bDiigy95C2vHRIw0+eBNmoONOkoUZ6LijkWEGOvKsb5CBjj28HmKgb2moNRMz0AIaaAEtAS2gD4KGWqcxAy2ggRbQUkfQUOskZqAFNNAaBRpqncIMtIAGWuNAQ60TmIEW0EBrJGiotRsz0AIaalXFvAU01NqFGWgBDbWqYgZaQEOtqpi3g4Ya5jjQUMMMtICuDBpqmONAQw1zHGioYY4DDTXMcaDBBjkSNNQwx4GGGuY40GCDHAkabJAjQUMNcxxosEGOBA03xLGg4YY4FjTccxHHgwZ8DuCRoCcin7quY0F3xG8tgBbQEtAS0BLQEtACWgJaAloCWgJaQEtAS0BLQEtAK7d/yDk72p90BpYAAAAASUVORK5CYII=">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1815,6 +1815,315 @@ input, select, textarea {
   color: var(--accent-primary);
 }
 
+
+/* =========================================================================
+   OUTLIER V2 — İsteğe Bağlı Sıcak Gece Modu, İkili Kıyas, DNF & Platform Radarı
+   ========================================================================= */
+html[data-theme="warm-dark"] {
+  --bg-canvas: #15171C;
+  --bg-card: #1E2128;
+  --bg-subtle: #282C35;
+  --border: #2F3440;
+  --ink-primary: #F3F4F6;
+  --ink-secondary: #B4BCC8;
+  --ink-muted: #8E97A6;
+  --accent-primary: #4F7BFF;
+  --accent-soft: rgba(79, 123, 255, 0.16);
+}
+html[data-theme="warm-dark"] body {
+  background: #0F1115;
+  color: var(--ink-primary);
+}
+html[data-theme="warm-dark"] .top-bar,
+html[data-theme="warm-dark"] .tab-bar {
+  background: rgba(21, 23, 28, 0.90);
+}
+html[data-theme="warm-dark"] .tier-5 { background: rgba(245, 158, 11, 0.18); color: #FBBF24; }
+html[data-theme="warm-dark"] .tier-4 { background: rgba(16, 185, 129, 0.18); color: #34D399; }
+html[data-theme="warm-dark"] .tier-3 { background: rgba(96, 165, 250, 0.18); color: #93C5FD; }
+html[data-theme="warm-dark"] .tier-1 { background: rgba(244, 63, 94, 0.18); color: #FDA4AF; }
+html[data-theme="warm-dark"] .tier-unrated { background: rgba(79, 123, 255, 0.18); color: #93B4FF; }
+html[data-theme="warm-dark"] .why-box,
+html[data-theme="warm-dark"] .verdict-callout,
+html[data-theme="warm-dark"] .hero-note {
+  background: #232730;
+  border-color: #323846;
+}
+
+.icon-only-btn {
+  width: 42px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+  display: inline-grid;
+  place-items: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+.icon-only-btn:active {
+  background: var(--bg-subtle);
+}
+
+/* Yarım Bıraktım (DNF) Rozet & Panel */
+.tier-dnf {
+  background: #FBE9EC;
+  color: #9F1239;
+  border: 1px solid #F4C7D0;
+}
+html[data-theme="warm-dark"] .tier-dnf {
+  background: rgba(244, 63, 94, 0.18);
+  color: #FDA4AF;
+  border-color: rgba(244, 63, 94, 0.32);
+}
+.dnf-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-canvas);
+  border: 1px dashed var(--border);
+}
+.dnf-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dnf-toggle-btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+}
+.dnf-toggle-btn.is-dnf {
+  background: #FBE9EC;
+  color: #9F1239;
+  border-color: #F4C7D0;
+}
+.dnf-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.dnf-reason-chip {
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+}
+.dnf-reason-chip.is-active {
+  background: #9F1239;
+  color: #FFFFFF;
+  border-color: #9F1239;
+}
+
+/* İkili Kıyas (Head-to-Head Duel) Arenası */
+.duel-banner-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(27, 79, 216, 0.18);
+  color: var(--ink-primary);
+  text-align: left;
+}
+.duel-banner-left strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--accent-primary);
+}
+.duel-banner-left span {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.duel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.duel-card {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--bg-canvas);
+  border: 2px solid var(--border);
+  text-align: center;
+  transition: transform 0.14s ease, border-color 0.15s ease;
+}
+.duel-card:active {
+  transform: scale(0.97);
+  border-color: var(--accent-primary);
+}
+.duel-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 11px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.duel-card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.duel-card-meta {
+  margin: 3px 0 8px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.duel-pick-pill {
+  margin-top: auto;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* Türkiye Platform Radarı & Süre/Bitmişlik Rozetleri */
+.radar-panel {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.radar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.radar-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.radar-only-toggle {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--bg-canvas);
+  color: var(--ink-secondary);
+}
+.radar-only-toggle.is-active {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
+}
+.plat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.plat-chip {
+  min-height: 36px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-canvas);
+  color: var(--ink-secondary);
+}
+.plat-chip.is-selected {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  font-weight: 700;
+}
+.radar-insight {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+.commit-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 5px 0 6px;
+}
+.commit-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+.commit-pill.is-ended {
+  background: #E1F5EE;
+  color: #0D6852;
+}
+html[data-theme="warm-dark"] .commit-pill.is-ended {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34D399;
+}
+.paste-preview-box {
+  margin: 6px 0 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  max-height: 150px;
+  overflow-y: auto;
+}
+.top10-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  text-align: left;
+  margin-bottom: 6px;
+}
+.top10-rank {
+  width: 24px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--accent-primary);
+  text-align: center;
+  flex-shrink: 0;
+}
+
 </style>
 </head>
 <body>
@@ -1822,48 +2131,61 @@ input, select, textarea {
     <!-- Üst Başlık -->
     <header class="top-bar">
       <div class="brand-group">
-        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+            <line x1="8" y1="20" x2="24" y2="12" stroke="#93B4FF" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="8" cy="20" r="3.5" fill="#1B4FD8" stroke="#EBF0FC" stroke-width="2.4"/>
+            <circle cx="24" cy="12" r="4.8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.2"/>
+          </svg>
+        </span>
         <div>
-          <h1 class="brand-title">Dizi Atlası</h1>
-          <p class="brand-sub" id="headerSubtitle">Kişisel seçki ve zevk pusulası</p>
+          <h1 class="brand-title">Outlier</h1>
+          <p class="brand-sub" id="headerSubtitle">Sürüden bağımsız dizi pusulası</p>
         </div>
       </div>
+
       <div class="top-actions">
         <button type="button" class="add-show-btn" id="openAddShowBtn" aria-label="Yeni dizi ekle">
           <span aria-hidden="true">＋</span>
-          <span>Dizi Ekle</span>
+          <span>Ekle</span>
+        </button>
+        <button type="button" class="icon-only-btn" id="themeToggleBtn" aria-label="Açık / Gece teması değiştir" title="Tema değiştir">
+          <span id="themeToggleIcon" aria-hidden="true">☾</span>
         </button>
         <div class="menu-wrap">
-        <button type="button" class="icon-btn" id="backupMenuBtn" aria-expanded="false" aria-controls="backupMenu" aria-label="Yedekle veya sıfırla">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="1.5"></circle>
-            <circle cx="19" cy="12" r="1.5"></circle>
-            <circle cx="5" cy="12" r="1.5"></circle>
-          </svg>
-          <span>Yedek</span>
-        </button>
-        <div class="popover-menu" id="backupMenu" hidden>
-          <div class="popover-head">ARŞİV & TELEFON</div>
-                    <button type="button" class="popover-item" id="phoneGuideBtn">
-            <span>Telefonda Tam Ekran Kullan</span>
-            <small>iPhone / Android ana ekrana ekleme</small>
+          <button type="button" class="icon-only-btn" id="backupMenuBtn" aria-expanded="false" aria-controls="backupMenu" aria-label="Menü ve yedekleme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="1.5"></circle>
+              <circle cx="19" cy="12" r="1.5"></circle>
+              <circle cx="5" cy="12" r="1.5"></circle>
+            </svg>
           </button>
-          <hr class="popover-sep">
-          <button type="button" class="popover-item" id="exportJsonBtn">
-            <span>JSON Yedeği İndir</span>
-            <small>Puanların ve eklediklerin</small>
-          </button>
-          <label class="popover-item popover-file-label" for="importJsonInput">
-            <span>Yedek Dosyası Yükle</span>
-            <small>.json dosyasından geri al</small>
-          </label>
-          <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
-          <hr class="popover-sep">
-          <button type="button" class="popover-item popover-danger" id="resetDataBtn">
-            <span id="resetBtnLabel">İlk 78 Diziye Sıfırla</span>
-            <small>Sonradan yapılan değişiklikleri siler</small>
-          </button>
-        </div>
+          <div class="popover-menu" id="backupMenu" hidden>
+            <div class="popover-head">OUTLIER ARAÇLAR</div>
+            <button type="button" class="popover-item" id="menuDuelBtn">
+              <span>⚔ İkili Kıyas Kalibrasyonu</span>
+              <small>A mı daha iyiydi B mi? Sıralamanı netleştir</small>
+            </button>
+            <button type="button" class="popover-item" id="phoneGuideBtn">
+              <span>Telefonda Tam Ekran Kullan</span>
+              <small>iPhone / Android ana ekrana ekleme</small>
+            </button>
+            <hr class="popover-sep">
+            <button type="button" class="popover-item" id="exportJsonBtn">
+              <span>JSON Yedeği İndir</span>
+              <small>Puanların, kıyasların ve aboneliklerin</small>
+            </button>
+            <label class="popover-item popover-file-label" for="importJsonInput">
+              <span>Yedek Dosyası Yükle</span>
+              <small>.json dosyasından geri al</small>
+            </label>
+            <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
+            <hr class="popover-sep">
+            <button type="button" class="popover-item popover-danger" id="resetDataBtn">
+              <span id="resetBtnLabel">İlk 78 Diziye Sıfırla</span>
+              <small>Sonradan yapılan değişiklikleri siler</small>
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -1884,20 +2206,20 @@ input, select, textarea {
         </svg>
         <span>Arşivim</span>
       </button>
-      <button type="button" class="tab-btn" data-tab="foryou" >
+      <button type="button" class="tab-btn" data-tab="foryou">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z"></path>
         </svg>
         <span>Sana Özel</span>
       </button>
-      <button type="button" class="tab-btn" data-tab="discover" >
+      <button type="button" class="tab-btn" data-tab="discover">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
         </svg>
         <span>Keşfet</span>
       </button>
-      <button type="button" class="tab-btn" data-tab="taste" >
+      <button type="button" class="tab-btn" data-tab="taste">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 3v18h18"></path>
           <path d="M7 15l4-5 4 3 5-7"></path>
@@ -1906,7 +2228,7 @@ input, select, textarea {
       </button>
     </nav>
 
-    <!-- Dizi Detay Bottom Sheet -->
+    <!-- Dizi Detay / Kıyas / Ekleme Bottom Sheet -->
     <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
     <section class="bottom-sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
       <div class="sheet-grabber-area" id="sheetGrabber">
@@ -1920,7 +2242,7 @@ input, select, textarea {
   </div>
 
   <script>
-// Otomatik üretilmiş ve çapraz doğrulanmış dizi veri tabanı (78 kişisel dizi + 57 öneri/keşfet dizisi)
+// Outlier — Çapraz doğrulanmış dizi kataloğu (78 kişisel dizi + 57 öneri/keşfet dizisi)
 window.DIZI_DATA = {
   watchedShows: [
   {
@@ -1928,7 +2250,7 @@ window.DIZI_DATA = {
     "title": "Vikings",
     "origTitle": "Vikings",
     "tvmazeQuery": "Vikings",
-    "rating": 5.0,
+    "rating": 5,
     "year": 2013,
     "platform": "Netflix / History",
     "genres": [
@@ -1944,14 +2266,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.5,
     "seasons": 6,
-    "summary": "Ragnar Lothbrok'un küçük bir çiftçiden efsanevi bir Kuzey kralına dönüşen fetih ve inanç destanı."
+    "summary": "Ragnar Lothbrok'un küçük bir çiftçiden efsanevi bir Kuzey kralına dönüşen fetih ve inanç destanı.",
+    "runtime": 45,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "sherlock",
     "title": "Sherlock",
     "origTitle": "Sherlock",
     "tvmazeQuery": "Sherlock",
-    "rating": 5.0,
+    "rating": 5,
     "year": 2010,
     "platform": "BBC / Prime Video",
     "genres": [
@@ -1967,14 +2294,20 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 9.1,
     "seasons": 4,
-    "summary": "Modern Londra'da Sherlock Holmes ve Dr. Watson'ın Moriarty ile yürüttüğü yüksek tempolu akıl düellosu."
+    "summary": "Modern Londra'da Sherlock Holmes ve Dr. Watson'ın Moriarty ile yürüttüğü yüksek tempolu akıl düellosu.",
+    "runtime": 88,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video",
+      "BBC"
+    ]
   },
   {
     "id": "dexter",
     "title": "Dexter",
     "origTitle": "Dexter",
     "tvmazeQuery": "Dexter",
-    "rating": 5.0,
+    "rating": 5,
     "year": 2006,
     "platform": "Showtime / Netflix",
     "genres": [
@@ -1990,14 +2323,20 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.6,
     "seasons": 8,
-    "summary": "Miami polisindeki kan sıçrama uzmanı Dexter Morgan'ın geceleri kendi kurallarıyla suçluları avladığı ikili hayatı."
+    "summary": "Miami polisindeki kan sıçrama uzmanı Dexter Morgan'ın geceleri kendi kurallarıyla suçluları avladığı ikili hayatı.",
+    "runtime": 53,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix",
+      "Paramount+"
+    ]
   },
   {
     "id": "dexter-resurrection",
     "title": "Dexter: Resurrection",
     "origTitle": "Dexter: Resurrection",
     "tvmazeQuery": "Dexter Resurrection",
-    "rating": 5.0,
+    "rating": 5,
     "year": 2025,
     "platform": "Showtime / Paramount+",
     "genres": [
@@ -2013,7 +2352,13 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.8,
     "seasons": 1,
-    "summary": "Ölümden dönen Dexter Morgan'ın oğlu Harrison'ın izinde karanlık geçmişiyle yeniden hesaplaşması."
+    "summary": "Ölümden dönen Dexter Morgan'ın oğlu Harrison'ın izinde karanlık geçmişiyle yeniden hesaplaşması.",
+    "runtime": 55,
+    "ended": false,
+    "trPlatforms": [
+      "TOD",
+      "Paramount+"
+    ]
   },
   {
     "id": "shogun",
@@ -2036,7 +2381,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.6,
     "seasons": 1,
-    "summary": "1600 Japonya'sında Lord Toranaga'nın rakiplerine karşı kurduğu sabırlı ve ölümcül iktidar satrancı."
+    "summary": "1600 Japonya'sında Lord Toranaga'nın rakiplerine karşı kurduğu sabırlı ve ölümcül iktidar satrancı.",
+    "runtime": 60,
+    "ended": false,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "dark",
@@ -2058,7 +2408,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.7,
     "seasons": 3,
-    "summary": "Winden kasabasında kaybolan bir çocukla açılan, dört ailenin üç kuşağını birbirine düğümleyen zaman döngüsü."
+    "summary": "Winden kasabasında kaybolan bir çocukla açılan, dört ailenin üç kuşağını birbirine düğümleyen zaman döngüsü.",
+    "runtime": 56,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "game-of-thrones",
@@ -2082,7 +2437,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 9.2,
     "seasons": 8,
-    "summary": "Yedi Krallık'ın Demir Taht'ı için hanedanlar arasında dönen ihanet, savaş ve yaklaşan kış tehdidi."
+    "summary": "Yedi Krallık'ın Demir Taht'ı için hanedanlar arasında dönen ihanet, savaş ve yaklaşan kış tehdidi.",
+    "runtime": 57,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "arcane",
@@ -2103,9 +2463,14 @@ window.DIZI_DATA = {
       "intikam-adalet"
     ],
     "pace": "hizli",
-    "imdb": 9.0,
+    "imdb": 9,
     "seasons": 2,
-    "summary": "Zengin Piltover ile yeraltı şehri Zaun arasındaki uçurumda iki kız kardeş Vi ve Jinx'in trajik kopuşu."
+    "summary": "Zengin Piltover ile yeraltı şehri Zaun arasındaki uçurumda iki kız kardeş Vi ve Jinx'in trajik kopuşu.",
+    "runtime": 41,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-queens-gambit",
@@ -2125,7 +2490,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.5,
     "seasons": 1,
-    "summary": "Yetimhanede satranç dehası keşfedilen Beth Harmon'ın bağımlılıklarına rağmen dünya zirvesine yürüyüşü."
+    "summary": "Yetimhanede satranç dehası keşfedilen Beth Harmon'ın bağımlılıklarına rağmen dünya zirvesine yürüyüşü.",
+    "runtime": 56,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "friends",
@@ -2145,7 +2515,13 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.9,
     "seasons": 10,
-    "summary": "Manhattan'da aynı apartman ve kahve dükkanı etrafında büyüyen altı yakın arkadaşın on yıllık hikayesi."
+    "summary": "Manhattan'da aynı apartman ve kahve dükkanı etrafında büyüyen altı yakın arkadaşın on yıllık hikayesi.",
+    "runtime": 22,
+    "ended": true,
+    "trPlatforms": [
+      "Max",
+      "Netflix"
+    ]
   },
   {
     "id": "how-i-met-your-mother",
@@ -2165,7 +2541,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.3,
     "seasons": 9,
-    "summary": "Ted Mosby'nin New York'taki dört ayrılmaz dostuyla yaşadığı maceralar üzerinden çocuklarına anlattığı tanışma öyküsü."
+    "summary": "Ted Mosby'nin New York'taki dört ayrılmaz dostuyla yaşadığı maceralar üzerinden çocuklarına anlattığı tanışma öyküsü.",
+    "runtime": 22,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "the-last-of-us",
@@ -2187,7 +2568,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.7,
     "seasons": 2,
-    "summary": "Mantar salgınıyla yıkılan Amerika'da katılaşmış kaçakçı Joel ile bağışıklığı olan Ellie'nin tehlikeli yolculuğu."
+    "summary": "Mantar salgınıyla yıkılan Amerika'da katılaşmış kaçakçı Joel ile bağışıklığı olan Ellie'nin tehlikeli yolculuğu.",
+    "runtime": 58,
+    "ended": false,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "stranger-things",
@@ -2210,7 +2596,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.7,
     "seasons": 4,
-    "summary": "1980'ler Hawkins kasabasında gizli deneylerle açılan Baş Aşağı Dünya'ya karşı bir grup çocuğun mücadelesi."
+    "summary": "1980'ler Hawkins kasabasında gizli deneylerle açılan Baş Aşağı Dünya'ya karşı bir grup çocuğun mücadelesi.",
+    "runtime": 60,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "3-body-problem",
@@ -2233,7 +2624,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.5,
     "seasons": 1,
-    "summary": "1960'lar Çin'inde alınan kader kararının günümüz bilim insanlarını yaklaşan uzaylı istilasıyla yüzleştirmesi."
+    "summary": "1960'lar Çin'inde alınan kader kararının günümüz bilim insanlarını yaklaşan uzaylı istilasıyla yüzleştirmesi.",
+    "runtime": 55,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "wednesday",
@@ -2256,7 +2652,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.1,
     "seasons": 1,
-    "summary": "Nevermore Akademisi'ne gönderilen Wednesday Addams'ın keskin zekasıyla kasabadaki canavar cinayetlerini çözmesi."
+    "summary": "Nevermore Akademisi'ne gönderilen Wednesday Addams'ın keskin zekasıyla kasabadaki canavar cinayetlerini çözmesi.",
+    "runtime": 48,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "lost-in-space",
@@ -2279,7 +2680,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.3,
     "seasons": 3,
-    "summary": "Koloni gemisinden kopup yabancı bir gezegene düşen Robinson ailesinin ve gizemli Robot'un hayatta kalma serüveni."
+    "summary": "Koloni gemisinden kopup yabancı bir gezegene düşen Robinson ailesinin ve gizemli Robot'un hayatta kalma serüveni.",
+    "runtime": 48,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "a-knight-of-the-seven-kingdoms",
@@ -2302,7 +2708,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.5,
     "seasons": 1,
-    "summary": "Gezgin şövalye Sör Duncan ile küçük yaveri Egg'in Westeros turnuvaları ve hanedan sırları arasındaki onur yolculuğu."
+    "summary": "Gezgin şövalye Sör Duncan ile küçük yaveri Egg'in Westeros turnuvaları ve hanedan sırları arasındaki onur yolculuğu.",
+    "runtime": 50,
+    "ended": false,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "spartacus",
@@ -2325,7 +2736,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.5,
     "seasons": 4,
-    "summary": "Köleleştirilip gladyatör arenasına atılan Trakyalı savaşçı Spartacus'ün Roma Cumhuriyeti'ni sarsan büyük isyanı."
+    "summary": "Köleleştirilip gladyatör arenasına atılan Trakyalı savaşçı Spartacus'ün Roma Cumhuriyeti'ni sarsan büyük isyanı.",
+    "runtime": 54,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-mentalist",
@@ -2348,14 +2764,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.2,
     "seasons": 7,
-    "summary": "İnsan davranışlarını kitap gibi okuyan Patrick Jane'in ailesini öldüren Red John'un izini sürerken çözdüğü cinayetler."
+    "summary": "İnsan davranışlarını kitap gibi okuyan Patrick Jane'in ailesini öldüren Red John'un izini sürerken çözdüğü cinayetler.",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "fallout",
     "title": "Fallout",
     "origTitle": "Fallout",
     "tvmazeQuery": "Fallout",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2024,
     "platform": "Prime Video",
     "genres": [
@@ -2371,14 +2792,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.3,
     "seasons": 1,
-    "summary": "Nükleer kıyametten 200 yıl sonra yeraltı sığınağından çıkan Lucy'nin vahşi ve tuhaf çorak topraklarla tanışması."
+    "summary": "Nükleer kıyametten 200 yıl sonra yeraltı sığınağından çıkan Lucy'nin vahşi ve tuhaf çorak topraklarla tanışması.",
+    "runtime": 58,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "the-wheel-of-time",
     "title": "Zaman Çarkı",
     "origTitle": "The Wheel of Time",
     "tvmazeQuery": "The Wheel of Time",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2021,
     "platform": "Prime Video",
     "genres": [
@@ -2393,14 +2819,19 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 7.2,
     "seasons": 3,
-    "summary": "Aes Sedai büyücüsü Moiraine'in dünyayı kurtaracak ya da yıkacak Yeniden Doğan Ejder'i bulmak için çıktığı yolculuk."
+    "summary": "Aes Sedai büyücüsü Moiraine'in dünyayı kurtaracak ya da yıkacak Yeniden Doğan Ejder'i bulmak için çıktığı yolculuk.",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "the-sandman",
     "title": "The Sandman",
     "origTitle": "The Sandman",
     "tvmazeQuery": "The Sandman",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2022,
     "platform": "Netflix",
     "genres": [
@@ -2414,14 +2845,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 7.7,
     "seasons": 2,
-    "summary": "Yüzyıllık esaretten kurtulan Düşler Kralı Morpheus'un dağılan krallığını ve çalınan tılsımlarını geri toplama çabası."
+    "summary": "Yüzyıllık esaretten kurtulan Düşler Kralı Morpheus'un dağılan krallığını ve çalınan tılsımlarını geri toplama çabası.",
+    "runtime": 48,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-witcher",
     "title": "The Witcher",
     "origTitle": "The Witcher",
     "tvmazeQuery": "The Witcher",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2019,
     "platform": "Netflix",
     "genres": [
@@ -2435,16 +2871,21 @@ window.DIZI_DATA = {
       "anti-kahraman"
     ],
     "pace": "hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 3,
-    "summary": "Mutant canavar avcısı Rivyalı Geralt, büyücü Yennefer ve Prenses Ciri'nin Kıta'daki savaşlarla kesişen kaderi."
+    "summary": "Mutant canavar avcısı Rivyalı Geralt, büyücü Yennefer ve Prenses Ciri'nin Kıta'daki savaşlarla kesişen kaderi.",
+    "runtime": 58,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "ragnarok",
     "title": "Ragnarok",
     "origTitle": "Ragnarok",
     "tvmazeQuery": "Ragnarok",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2020,
     "platform": "Netflix",
     "genres": [
@@ -2459,14 +2900,19 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 7.4,
     "seasons": 3,
-    "summary": "Modern bir Norveç kasabasında Thor'un güçlerini uyandıran genç Magne'nin kasabayı sömüren kadim dev ailesiyle savaşı."
+    "summary": "Modern bir Norveç kasabasında Thor'un güçlerini uyandıran genç Magne'nin kasabayı sömüren kadim dev ailesiyle savaşı.",
+    "runtime": 45,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "black-mirror",
     "title": "Black Mirror",
     "origTitle": "Black Mirror",
     "tvmazeQuery": "Black Mirror",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2011,
     "platform": "Netflix",
     "genres": [
@@ -2481,14 +2927,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.7,
     "seasons": 6,
-    "summary": "Her bölümde yakın geleceğin teknolojilerini insan doğasının karanlık köşeleriyle çarpıştıran bağımsız hikayeler."
+    "summary": "Her bölümde yakın geleceğin teknolojilerini insan doğasının karanlık köşeleriyle çarpıştıran bağımsız hikayeler.",
+    "runtime": 55,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "marco-polo",
     "title": "Marco Polo",
     "origTitle": "Marco Polo",
     "tvmazeQuery": "Marco Polo",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2014,
     "platform": "Netflix",
     "genres": [
@@ -2502,16 +2953,21 @@ window.DIZI_DATA = {
       "savas-strateji"
     ],
     "pace": "orta-hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 2,
-    "summary": "13. yüzyılda Kubilay Han'ın sarayında rehin bırakılan genç Venedikli gezginin Moğol entrikaları içindeki yükselişi."
+    "summary": "13. yüzyılda Kubilay Han'ın sarayında rehin bırakılan genç Venedikli gezginin Moğol entrikaları içindeki yükselişi.",
+    "runtime": 55,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "see",
     "title": "See",
     "origTitle": "See",
     "tvmazeQuery": "See",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2019,
     "platform": "Apple TV+",
     "genres": [
@@ -2527,14 +2983,19 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 7.6,
     "seasons": 3,
-    "summary": "İnsanlığın görme yetisini kaybettiği uzak gelecekte, görebilen ikiz çocukları korumak için savaşan kabile şefi Baba Voss."
+    "summary": "İnsanlığın görme yetisini kaybettiği uzak gelecekte, görebilen ikiz çocukları korumak için savaşan kabile şefi Baba Voss.",
+    "runtime": 55,
+    "ended": true,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "love-death-and-robots",
     "title": "Love, Death & Robots",
     "origTitle": "Love, Death & Robots",
     "tvmazeQuery": "Love Death Robots",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2019,
     "platform": "Netflix",
     "genres": [
@@ -2549,14 +3010,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.4,
     "seasons": 3,
-    "summary": "Farklı animasyon stüdyolarından çıkan; robotlar, uzay korkusu ve kara mizah dolu kısa bilimkurgu seçkisi."
+    "summary": "Farklı animasyon stüdyolarından çıkan; robotlar, uzay korkusu ve kara mizah dolu kısa bilimkurgu seçkisi.",
+    "runtime": 16,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "narcos",
     "title": "Narcos",
     "origTitle": "Narcos",
     "tvmazeQuery": "Narcos",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2015,
     "platform": "Netflix",
     "genres": [
@@ -2572,14 +3038,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.8,
     "seasons": 3,
-    "summary": "Kolombiya'da Pablo Escobar ve Medellín kartelinin yükselişiyle DEA ajanlarının amansız takibi."
+    "summary": "Kolombiya'da Pablo Escobar ve Medellín kartelinin yükselişiyle DEA ajanlarının amansız takibi.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "squid-game",
     "title": "Squid Game",
     "origTitle": "Squid Game",
     "tvmazeQuery": "Squid Game",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2021,
     "platform": "Netflix",
     "genres": [
@@ -2592,16 +3063,21 @@ window.DIZI_DATA = {
       "zeka-oyunu"
     ],
     "pace": "hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 2,
-    "summary": "Ağır borç batağındaki yüzlerce insanın dev para ödülü uğruna ölümcül çocuk oyunlarına katılması."
+    "summary": "Ağır borç batağındaki yüzlerce insanın dev para ödülü uğruna ölümcül çocuk oyunlarına katılması.",
+    "runtime": 56,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "berlin",
     "title": "Berlin",
     "origTitle": "Berlin",
     "tvmazeQuery": "Berlin",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2023,
     "platform": "Netflix",
     "genres": [
@@ -2615,16 +3091,21 @@ window.DIZI_DATA = {
       "siki-dostluk-ekip"
     ],
     "pace": "hizli",
-    "imdb": 7.0,
+    "imdb": 7,
     "seasons": 1,
-    "summary": "La Casa de Papel öncesinde Berlin ve ekibinin Paris'te tek gecede 44 milyon avroluk mücevher çalma planı."
+    "summary": "La Casa de Papel öncesinde Berlin ve ekibinin Paris'te tek gecede 44 milyon avroluk mücevher çalma planı.",
+    "runtime": 48,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "la-casa-de-papel",
     "title": "La Casa de Papel",
     "origTitle": "La casa de papel",
     "tvmazeQuery": "Money Heist",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2017,
     "platform": "Netflix",
     "genres": [
@@ -2640,14 +3121,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.2,
     "seasons": 5,
-    "summary": "Gizemli Profesör'ün topladığı sekiz kişilik ekibin İspanya Kraliyet Darphanesi'nde kurduğu kuşatma ve akıl oyunu."
+    "summary": "Gizemli Profesör'ün topladığı sekiz kişilik ekibin İspanya Kraliyet Darphanesi'nde kurduğu kuşatma ve akıl oyunu.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "moon-knight",
     "title": "Moon Knight",
     "origTitle": "Moon Knight",
     "tvmazeQuery": "Moon Knight",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2022,
     "platform": "Disney+",
     "genres": [
@@ -2664,14 +3150,19 @@ window.DIZI_DATA = {
     "imdb": 7.3,
     "seasons": 1,
     "summary": "Çoklu kişilik bozukluğu yaşayan Steven Grant'in Mısır ay tanrısı Khonshu'nun savaşçısı olduğunu keşfetmesi.",
-    "userNote": "Marvel · Antik Mısır"
+    "userNote": "Marvel · Antik Mısır",
+    "runtime": 47,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "parasyte-the-grey",
     "title": "Parasyte: The Grey",
     "origTitle": "Parasyte: The Grey",
     "tvmazeQuery": "Parasyte The Grey",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2024,
     "platform": "Netflix",
     "genres": [
@@ -2686,14 +3177,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.1,
     "seasons": 1,
-    "summary": "İnsan beyinlerini ele geçiren uzaylı parazitlerin ortasında kendi parazitiyle ortak yaşamak zorunda kalan Su-in'in savaşı."
+    "summary": "İnsan beyinlerini ele geçiren uzaylı parazitlerin ortasında kendi parazitiyle ortak yaşamak zorunda kalan Su-in'in savaşı.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "fleabag",
     "title": "Fleabag",
     "origTitle": "Fleabag",
     "tvmazeQuery": "Fleabag",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2016,
     "platform": "Prime Video / BBC",
     "genres": [
@@ -2707,14 +3203,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.7,
     "seasons": 2,
-    "summary": "Londra'da yas ve yalnızlıkla boğuşan keskin dilli genç bir kadının kameraya dönüp tüm filtreleri yıktığı hikayesi."
+    "summary": "Londra'da yas ve yalnızlıkla boğuşan keskin dilli genç bir kadının kameraya dönüp tüm filtreleri yıktığı hikayesi.",
+    "runtime": 26,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "loki",
     "title": "Loki",
     "origTitle": "Loki",
     "tvmazeQuery": "Loki",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2021,
     "platform": "Disney+",
     "genres": [
@@ -2730,14 +3231,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.2,
     "seasons": 2,
-    "summary": "Zaman çizgisini bozan Fesatlık Tanrısı Loki'nin Zaman Varyans Otoritesi ile çoklu evrenin çöküşünü durdurma çabası."
+    "summary": "Zaman çizgisini bozan Fesatlık Tanrısı Loki'nin Zaman Varyans Otoritesi ile çoklu evrenin çöküşünü durdurma çabası.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "dexter-new-blood",
     "title": "Dexter: New Blood",
     "origTitle": "Dexter: New Blood",
     "tvmazeQuery": "Dexter New Blood",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2021,
     "platform": "Showtime / Paramount+",
     "genres": [
@@ -2751,16 +3257,22 @@ window.DIZI_DATA = {
       "zeka-oyunu"
     ],
     "pace": "orta-hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 1,
-    "summary": "Sahte kimlikle karlı bir kasabada on yıl gizlenen Dexter'ın oğlu Harrison'ın gelişiyle yeniden uyanan karanlık dürtüsü."
+    "summary": "Sahte kimlikle karlı bir kasabada on yıl gizlenen Dexter'ın oğlu Harrison'ın gelişiyle yeniden uyanan karanlık dürtüsü.",
+    "runtime": 55,
+    "ended": true,
+    "trPlatforms": [
+      "TOD",
+      "Paramount+"
+    ]
   },
   {
     "id": "true-detective",
     "title": "True Detective",
     "origTitle": "True Detective",
     "tvmazeQuery": "True Detective",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2014,
     "platform": "HBO / Max",
     "genres": [
@@ -2775,14 +3287,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 8.9,
     "seasons": 4,
-    "summary": "Louisiana bataklıklarında 17 yıla yayılan ritüel cinayet soruşturması ve iki zıt dedektifin karanlık yolculuğu."
+    "summary": "Louisiana bataklıklarında 17 yıla yayılan ritüel cinayet soruşturması ve iki zıt dedektifin karanlık yolculuğu.",
+    "runtime": 58,
+    "ended": false,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "the-penguin",
     "title": "The Penguin",
     "origTitle": "The Penguin",
     "tvmazeQuery": "The Penguin",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2024,
     "platform": "HBO / Max",
     "genres": [
@@ -2798,14 +3315,19 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.6,
     "seasons": 1,
-    "summary": "Gotham yeraltı dünyasında oluşan güç boşluğunu acımasız manevralarla doldurmaya çalışan Oz Cobb'un yükselişi."
+    "summary": "Gotham yeraltı dünyasında oluşan güç boşluğunu acımasız manevralarla doldurmaya çalışan Oz Cobb'un yükselişi.",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "gibi",
     "title": "Gibi",
     "origTitle": "Gibi",
     "tvmazeQuery": "Gibi",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2021,
     "platform": "Exxen",
     "genres": [
@@ -2816,16 +3338,21 @@ window.DIZI_DATA = {
       "siki-dostluk-ekip"
     ],
     "pace": "hizli",
-    "imdb": 9.0,
+    "imdb": 9,
     "seasons": 5,
-    "summary": "Yılmaz, İlkkan ve Ersoy'un en sıradan gündelik pürüzleri bile geri dönülmez absürt felaketlere çevirmesi."
+    "summary": "Yılmaz, İlkkan ve Ersoy'un en sıradan gündelik pürüzleri bile geri dönülmez absürt felaketlere çevirmesi.",
+    "runtime": 32,
+    "ended": false,
+    "trPlatforms": [
+      "Exxen"
+    ]
   },
   {
     "id": "demon-slayer",
     "title": "Demon Slayer",
     "origTitle": "Kimetsu no Yaiba",
     "tvmazeQuery": "Demon Slayer",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2019,
     "platform": "Netflix / Crunchyroll",
     "genres": [
@@ -2841,14 +3368,20 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.6,
     "seasons": 4,
-    "summary": "Ailesi katledilen ve kız kardeşi iblise dönüşen Tanjiro'nun onu iyileştirmek için İblis Avcısı Birliği'ne katılması."
+    "summary": "Ailesi katledilen ve kız kardeşi iblise dönüşen Tanjiro'nun onu iyileştirmek için İblis Avcısı Birliği'ne katılması.",
+    "runtime": 24,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix",
+      "Crunchyroll"
+    ]
   },
   {
     "id": "spider-noir",
     "title": "Spider-Noir",
     "origTitle": "Spider-Noir",
     "tvmazeQuery": "Spider-Noir",
-    "rating": 4.0,
+    "rating": 4,
     "year": 2026,
     "platform": "Prime Video / MGM+",
     "genres": [
@@ -2864,7 +3397,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.1,
     "seasons": 1,
-    "summary": "1930'lar Büyük Buhran New York'unda yaşlanan özel dedektifin şehrin tek süper kahramanı geçmişiyle yüzleşmesi."
+    "summary": "1930'lar Büyük Buhran New York'unda yaşlanan özel dedektifin şehrin tek süper kahramanı geçmişiyle yüzleşmesi.",
+    "runtime": 48,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "rings-of-power",
@@ -2872,7 +3410,7 @@ window.DIZI_DATA = {
     "origTitle": "The Lord of the Rings: The Rings of Power",
     "tvmazeQuery": "The Rings of Power",
     "rating": 3.5,
-    "altRating": 4.0,
+    "altRating": 4,
     "year": 2022,
     "platform": "Prime Video",
     "genres": [
@@ -2888,7 +3426,12 @@ window.DIZI_DATA = {
     "imdb": 6.9,
     "seasons": 2,
     "summary": "Orta Dünya'nın İkinci Çağı'nda Güç Yüzükleri'nin dövülüşü ve Sauron'un karanlığının yeniden yükselişi.",
-    "userNote": "Listede iki ayrı puan vardı: ilk 4.0, son 3.5"
+    "userNote": "Listede iki ayrı puan vardı: ilk 4.0, son 3.5",
+    "runtime": 62,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "reacher",
@@ -2908,9 +3451,14 @@ window.DIZI_DATA = {
       "zeka-oyunu"
     ],
     "pace": "hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 3,
-    "summary": "Emekli askeri polis Jack Reacher'ın uğradığı küçük kasabadaki derin yolsuzluk ve cinayet ağını tek başına sökmesi."
+    "summary": "Emekli askeri polis Jack Reacher'ın uğradığı küçük kasabadaki derin yolsuzluk ve cinayet ağını tek başına sökmesi.",
+    "runtime": 49,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "breaking-bad",
@@ -2932,7 +3480,12 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 9.5,
     "seasons": 5,
-    "summary": "Kanser teşhisi alan kimya öğretmeni Walter White'ın eski öğrencisi Jesse ile kurduğu uyuşturucu imparatorluğu."
+    "summary": "Kanser teşhisi alan kimya öğretmeni Walter White'ın eski öğrencisi Jesse ile kurduğu uyuşturucu imparatorluğu.",
+    "runtime": 47,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-walking-dead",
@@ -2954,7 +3507,13 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 8.1,
     "seasons": 11,
-    "summary": "Komadan uyanan şerif yardımcısı Rick Grimes'ın zombi kıyametinde hem aylaklara hem acımasız gruplara karşı liderliği."
+    "summary": "Komadan uyanan şerif yardımcısı Rick Grimes'ın zombi kıyametinde hem aylaklara hem acımasız gruplara karşı liderliği.",
+    "runtime": 45,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+",
+      "Netflix"
+    ]
   },
   {
     "id": "skins",
@@ -2975,7 +3534,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.2,
     "seasons": 7,
-    "summary": "Bristol'de yaşayan bir grup gencin büyüme sancıları, dostlukları ve sınırları zorlayan çalkantılı hayatları."
+    "summary": "Bristol'de yaşayan bir grup gencin büyüme sancıları, dostlukları ve sınırları zorlayan çalkantılı hayatları.",
+    "runtime": 46,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "bridgerton",
@@ -2996,7 +3560,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.4,
     "seasons": 3,
-    "summary": "1800'ler Londra sosyetesinde güçlü Bridgerton ailesi kardeşlerinin aşk arayışı ve gizemli dedikodu yazarının skandalları."
+    "summary": "1800'ler Londra sosyetesinde güçlü Bridgerton ailesi kardeşlerinin aşk arayışı ve gizemli dedikodu yazarının skandalları.",
+    "runtime": 58,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "sex-education",
@@ -3017,7 +3586,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.2,
     "seasons": 4,
-    "summary": "Terapist bir annenin çekingen oğlu Otis'in asi sınıf arkadaşı Maeve ile okulda gizli danışmanlık kliniği kurması."
+    "summary": "Terapist bir annenin çekingen oğlu Otis'in asi sınıf arkadaşı Maeve ile okulda gizli danışmanlık kliniği kurması.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "you",
@@ -3039,7 +3613,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.7,
     "seasons": 4,
-    "summary": "Zeki ve nazik görünen kitapçı müdürü Joe Goldberg'ün aşık olduğu kadınlara duyduğu ölümcül saplantı."
+    "summary": "Zeki ve nazik görünen kitapçı müdürü Joe Goldberg'ün aşık olduğu kadınlara duyduğu ölümcül saplantı.",
+    "runtime": 48,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "one-piece",
@@ -3061,7 +3640,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.3,
     "seasons": 1,
-    "summary": "Hasır şapkalı genç korsan Luffy'nin efsanevi hazineyi bulmak için topladığı tayfasıyla açık denizlere açılması."
+    "summary": "Hasır şapkalı genç korsan Luffy'nin efsanevi hazineyi bulmak için topladığı tayfasıyla açık denizlere açılması.",
+    "runtime": 55,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-umbrella-academy",
@@ -3083,7 +3667,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.8,
     "seasons": 4,
-    "summary": "Eksantrik bir milyarderin evlat edindiği süper güçlü kardeşlerin yaklaşan kıyameti durdurmak için yeniden toplanması."
+    "summary": "Eksantrik bir milyarderin evlat edindiği süper güçlü kardeşlerin yaklaşan kıyameti durdurmak için yeniden toplanması.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "better-call-saul",
@@ -3102,9 +3691,14 @@ window.DIZI_DATA = {
       "agir-suc-dramasi"
     ],
     "pace": "orta",
-    "imdb": 9.0,
+    "imdb": 9,
     "seasons": 6,
-    "summary": "İyi niyetli ama kurnaz avukat Jimmy McGill'in adım adım yeraltı dünyasının avukatı Saul Goodman'a dönüşümü."
+    "summary": "İyi niyetli ama kurnaz avukat Jimmy McGill'in adım adım yeraltı dünyasının avukatı Saul Goodman'a dönüşümü.",
+    "runtime": 48,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "willow",
@@ -3125,7 +3719,12 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 5.7,
     "seasons": 1,
-    "summary": "Büyücü Willow Ufgood ve genç kahraman ekibinin kaçırılan prensi kurtarmak için tehlikeli diyarlara açılması."
+    "summary": "Büyücü Willow Ufgood ve genç kahraman ekibinin kaçırılan prensi kurtarmak için tehlikeli diyarlara açılması.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "dune-prophecy",
@@ -3148,7 +3747,12 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 7.3,
     "seasons": 1,
-    "summary": "Paul Atreides'ten on bin yıl önce iki Harkonnen kız kardeşin Bene Gesserit tarikatının temellerini atması."
+    "summary": "Paul Atreides'ten on bin yıl önce iki Harkonnen kız kardeşin Bene Gesserit tarikatının temellerini atması.",
+    "runtime": 60,
+    "ended": false,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "house-of-the-dragon",
@@ -3171,14 +3775,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 8.3,
     "seasons": 2,
-    "summary": "Targaryen hanedanını ikiye bölen ve ejderhaları birbirine düşüren kanlı veraset iç savaşı."
+    "summary": "Targaryen hanedanını ikiye bölen ve ejderhaları birbirine düşüren kanlı veraset iç savaşı.",
+    "runtime": 62,
+    "ended": false,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "shadow-and-bone",
     "title": "Gölge ve Kemik",
     "origTitle": "Shadow and Bone",
     "tvmazeQuery": "Shadow and Bone",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2021,
     "platform": "Netflix",
     "genres": [
@@ -3192,14 +3801,19 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 7.5,
     "seasons": 2,
-    "summary": "Karanlık Diyar'la bölünmüş dünyada haritacı Alina Starkov'un efsanevi Güneş Elçisi gücünü uyandırması."
+    "summary": "Karanlık Diyar'la bölünmüş dünyada haritacı Alina Starkov'un efsanevi Güneş Elçisi gücünü uyandırması.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "avatar-the-last-airbender",
     "title": "Avatar: Son Hava Bükücü",
     "origTitle": "Avatar: The Last Airbender",
     "tvmazeQuery": "Avatar The Last Airbender",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2024,
     "platform": "Netflix",
     "genres": [
@@ -3214,14 +3828,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.2,
     "seasons": 1,
-    "summary": "Ateş Ulusu'nun başlattığı savaşı durdurmak için dört elemente hükmetmeyi öğrenmesi gereken genç Avatar Aang."
+    "summary": "Ateş Ulusu'nun başlattığı savaşı durdurmak için dört elemente hükmetmeyi öğrenmesi gereken genç Avatar Aang.",
+    "runtime": 52,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "carnival-row",
     "title": "Karnaval Sokağı",
     "origTitle": "Carnival Row",
     "tvmazeQuery": "Carnival Row",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2019,
     "platform": "Prime Video",
     "genres": [
@@ -3236,14 +3855,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 7.7,
     "seasons": 2,
-    "summary": "Viktorya dönemi havasındaki şehirde mülteci perileri hedef alan cinayetleri araştıran dedektif Philo ve peri Vignette."
+    "summary": "Viktorya dönemi havasındaki şehirde mülteci perileri hedef alan cinayetleri araştıran dedektif Philo ve peri Vignette.",
+    "runtime": 54,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "lost",
     "title": "Lost",
     "origTitle": "Lost",
     "tvmazeQuery": "Lost",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2004,
     "platform": "Disney+ / Netflix",
     "genres": [
@@ -3258,14 +3882,20 @@ window.DIZI_DATA = {
     "pace": "orta-hizli",
     "imdb": 8.3,
     "seasons": 6,
-    "summary": "Okyanus ortasında düşen uçaktan sağ kurtulan yolcuların gizemli adadaki doğaüstü sırlarla mücadelesi."
+    "summary": "Okyanus ortasında düşen uçaktan sağ kurtulan yolcuların gizemli adadaki doğaüstü sırlarla mücadelesi.",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+",
+      "Netflix"
+    ]
   },
   {
     "id": "the-peripheral",
     "title": "The Peripheral",
     "origTitle": "The Peripheral",
     "tvmazeQuery": "The Peripheral",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2022,
     "platform": "Prime Video",
     "genres": [
@@ -3278,14 +3908,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 7.5,
     "seasons": 1,
-    "summary": "Sanal gerçeklik başlığı denerken kendini 70 yıl sonrasının Londra'sında gerçek bir suikast komplosunda bulan Flynne."
+    "summary": "Sanal gerçeklik başlığı denerken kendini 70 yıl sonrasının Londra'sında gerçek bir suikast komplosunda bulan Flynne.",
+    "runtime": 56,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "young-sheldon",
     "title": "Young Sheldon",
     "origTitle": "Young Sheldon",
     "tvmazeQuery": "Young Sheldon",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2017,
     "platform": "Netflix / CBS",
     "genres": [
@@ -3297,14 +3932,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.7,
     "seasons": 7,
-    "summary": "Dokuz yaşında liseye başlayan çocuk dahi Sheldon Cooper'ın Doğu Teksas'taki ailesi ve okulla imtihanı."
+    "summary": "Dokuz yaşında liseye başlayan çocuk dahi Sheldon Cooper'ın Doğu Teksas'taki ailesi ve okulla imtihanı.",
+    "runtime": 20,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "elite",
     "title": "Élite",
     "origTitle": "Elite",
     "tvmazeQuery": "Elite",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2018,
     "platform": "Netflix",
     "genres": [
@@ -3319,14 +3959,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 7.2,
     "seasons": 8,
-    "summary": "İspanya'nın en seçkin özel lisesine bursla gelen üç işçi sınıfı gencin zengin öğrencilerle çatışması ve işlenen cinayet."
+    "summary": "İspanya'nın en seçkin özel lisesine bursla gelen üç işçi sınıfı gencin zengin öğrencilerle çatışması ve işlenen cinayet.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-boys",
     "title": "The Boys",
     "origTitle": "The Boys",
     "tvmazeQuery": "The Boys",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2019,
     "platform": "Prime Video",
     "genres": [
@@ -3341,14 +3986,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.7,
     "seasons": 4,
-    "summary": "Şöhret ve güçle yozlaşmış süper kahraman şirketine karşı sıradan insanlardan kurulu intikam ekibinin savaşı."
+    "summary": "Şöhret ve güçle yozlaşmış süper kahraman şirketine karşı sıradan insanlardan kurulu intikam ekibinin savaşı.",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "house-md",
     "title": "House M.D.",
     "origTitle": "House",
     "tvmazeQuery": "House",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2004,
     "platform": "Prime Video / Netflix",
     "genres": [
@@ -3362,14 +4012,20 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 8.7,
     "seasons": 8,
-    "summary": "İnsanlardan nefret eden ama teşhis konusunda dahi olan Dr. Gregory House'un çözülmez tıbbi vakaları."
+    "summary": "İnsanlardan nefret eden ama teşhis konusunda dahi olan Dr. Gregory House'un çözülmez tıbbi vakaları.",
+    "runtime": 44,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video",
+      "Netflix"
+    ]
   },
   {
     "id": "house-of-cards",
     "title": "House of Cards",
     "origTitle": "House of Cards",
     "tvmazeQuery": "House of Cards",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2013,
     "platform": "Netflix",
     "genres": [
@@ -3384,14 +4040,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 8.6,
     "seasons": 6,
-    "summary": "Washington'da kendisine vaat edilen koltuk verilmeyince acımasız bir intikam planı kuran politikacı Frank Underwood."
+    "summary": "Washington'da kendisine vaat edilen koltuk verilmeyince acımasız bir intikam planı kuran politikacı Frank Underwood.",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-rain",
     "title": "The Rain",
     "origTitle": "The Rain",
     "tvmazeQuery": "The Rain",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2018,
     "platform": "Netflix",
     "genres": [
@@ -3405,14 +4066,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 6.3,
     "seasons": 3,
-    "summary": "Yağmurla taşınan ölümcül virüsten altı yıl sığınakta korunan iki Danimarkalı kardeşin güvenli bölge arayışı."
+    "summary": "Yağmurla taşınan ölümcül virüsten altı yıl sığınakta korunan iki Danimarkalı kardeşin güvenli bölge arayışı.",
+    "runtime": 42,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "obliterated",
     "title": "Obliterated",
     "origTitle": "Obliterated",
     "tvmazeQuery": "Obliterated",
-    "rating": 3.0,
+    "rating": 3,
     "year": 2023,
     "platform": "Netflix",
     "genres": [
@@ -3426,7 +4092,12 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 6.6,
     "seasons": 1,
-    "summary": "Las Vegas'ı kurtardığını sanıp sabaha kadar kutlama yapan özel kuvvetler ekibinin gerçek bombayı bulma telaşı."
+    "summary": "Las Vegas'ı kurtardığını sanıp sabaha kadar kutlama yapan özel kuvvetler ekibinin gerçek bombayı bulma telaşı.",
+    "runtime": 46,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "rise-of-empires-ottoman",
@@ -3448,7 +4119,12 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 7.9,
     "seasons": 2,
-    "summary": "Fatih Sultan Mehmet'in İstanbul kuşatmasını ve Kazıklı Voyvoda seferini tarihçi yorumlarıyla anlatan belgesel-drama."
+    "summary": "Fatih Sultan Mehmet'in İstanbul kuşatmasını ve Kazıklı Voyvoda seferini tarihçi yorumlarıyla anlatan belgesel-drama.",
+    "runtime": 45,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "prens",
@@ -3457,7 +4133,7 @@ window.DIZI_DATA = {
     "tvmazeQuery": "Prens",
     "rating": 2.5,
     "year": 2023,
-    "platform": "BluTV / Max",
+    "platform": "Max",
     "genres": [
       "Komedi",
       "Tarih"
@@ -3468,14 +4144,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.4,
     "seasons": 3,
-    "summary": "Kimsenin ciddiye almadığı hayali Bongomia krallığında ortanca prensin tahta geçmesiyle yaşanan absürt saray parodisi."
+    "summary": "Kimsenin ciddiye almadığı hayali Bongomia krallığında ortanca prensin tahta geçmesiyle yaşanan absürt saray parodisi.",
+    "runtime": 32,
+    "ended": false,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "the-gentlemen",
     "title": "The Gentlemen",
     "origTitle": "The Gentlemen",
     "tvmazeQuery": "The Gentlemen",
-    "rating": 2.0,
+    "rating": 2,
     "year": 2024,
     "platform": "Netflix",
     "genres": [
@@ -3488,16 +4169,21 @@ window.DIZI_DATA = {
       "anti-kahraman"
     ],
     "pace": "hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 1,
-    "summary": "Babasından miras kalan malikanenin altında dev bir esrar imparatorluğu olduğunu öğrenen aristokrat Eddie'nin yeraltı sınavı."
+    "summary": "Babasından miras kalan malikanenin altında dev bir esrar imparatorluğu olduğunu öğrenen aristokrat Eddie'nin yeraltı sınavı.",
+    "runtime": 50,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "new-legends-of-monkey",
     "title": "Maymunlar Kralı'nın Yeni Efsaneleri",
     "origTitle": "The New Legends of Monkey",
     "tvmazeQuery": "The New Legends of Monkey",
-    "rating": 2.0,
+    "rating": 2,
     "year": 2018,
     "platform": "Netflix",
     "genres": [
@@ -3512,14 +4198,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 6.2,
     "seasons": 2,
-    "summary": "Genç bir keşişin taş uykusundan uyandırdığı Maymun Kral ile kutsal parşömenleri aradığı fantastik gençlik macerası."
+    "summary": "Genç bir keşişin taş uykusundan uyandırdığı Maymun Kral ile kutsal parşömenleri aradığı fantastik gençlik macerası.",
+    "runtime": 26,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "brooklyn-nine-nine",
     "title": "Brooklyn Nine-Nine",
     "origTitle": "Brooklyn Nine-Nine",
     "tvmazeQuery": "Brooklyn Nine-Nine",
-    "rating": 2.0,
+    "rating": 2,
     "year": 2013,
     "platform": "Netflix",
     "genres": [
@@ -3533,14 +4224,19 @@ window.DIZI_DATA = {
     "pace": "hizli",
     "imdb": 8.4,
     "seasons": 8,
-    "summary": "Brooklyn 99. bölge karakolundaki çocuksu dedektif Jake Peralta ve kuralcı yüzbaşı Holt'un polis komedisi."
+    "summary": "Brooklyn 99. bölge karakolundaki çocuksu dedektif Jake Peralta ve kuralcı yüzbaşı Holt'un polis komedisi.",
+    "runtime": 22,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "good-omens",
     "title": "Good Omens",
     "origTitle": "Good Omens",
     "tvmazeQuery": "Good Omens",
-    "rating": 2.0,
+    "rating": 2,
     "year": 2019,
     "platform": "Prime Video",
     "genres": [
@@ -3551,16 +4247,21 @@ window.DIZI_DATA = {
       "sulu-karikatur-parodi"
     ],
     "pace": "orta-hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 2,
-    "summary": "Dünyadaki rahat düzenlerini kaybetmek istemeyen bir melek ile bir iblisin yaklaşan kıyameti durdurma ortaklığı."
+    "summary": "Dünyadaki rahat düzenlerini kaybetmek istemeyen bir melek ile bir iblisin yaklaşan kıyameti durdurma ortaklığı.",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "bodies",
     "title": "Bodies (The Body)",
     "origTitle": "Bodies",
     "tvmazeQuery": "Bodies",
-    "rating": 2.0,
+    "rating": 2,
     "year": 2023,
     "platform": "Netflix",
     "genres": [
@@ -3576,14 +4277,19 @@ window.DIZI_DATA = {
     "imdb": 7.3,
     "seasons": 1,
     "summary": "Londra'nın aynı sokağında dört farklı tarihte bulunan aynı cesedi araştıran dört dedektifin kesişen soruşturması.",
-    "userNote": "Listede 'the body 2' olarak kayıtlı"
+    "userNote": "Listede 'the body 2' olarak kayıtlı",
+    "runtime": 55,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "ask-101",
     "title": "Aşk 101",
     "origTitle": "Love 101",
     "tvmazeQuery": "Love 101",
-    "rating": 1.0,
+    "rating": 1,
     "year": 2020,
     "platform": "Netflix",
     "genres": [
@@ -3598,14 +4304,19 @@ window.DIZI_DATA = {
     "pace": "orta",
     "imdb": 7.3,
     "seasons": 2,
-    "summary": "1998 İstanbul'unda okuldan atılmamak için sevdikleri öğretmenlerini yeni basketbol koçuyla evlendirmeye çalışan liseliler."
+    "summary": "1998 İstanbul'unda okuldan atılmamak için sevdikleri öğretmenlerini yeni basketbol koçuyla evlendirmeye çalışan liseliler.",
+    "runtime": 42,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "chernobyl",
     "title": "Chernobyl",
     "origTitle": "Chernobyl",
     "tvmazeQuery": "Chernobyl",
-    "rating": 1.0,
+    "rating": 1,
     "year": 2019,
     "platform": "HBO / Max",
     "genres": [
@@ -3619,7 +4330,12 @@ window.DIZI_DATA = {
     "pace": "agir-atmosferik",
     "imdb": 9.3,
     "seasons": 1,
-    "summary": "1986 Çernobil nükleer felaketinin ardından yaşanan radyasyon yıkımı ve Sovyet bürokrasisinin örtbas çabası."
+    "summary": "1986 Çernobil nükleer felaketinin ardından yaşanan radyasyon yıkımı ve Sovyet bürokrasisinin örtbas çabası.",
+    "runtime": 65,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "the-terminal-list",
@@ -3642,7 +4358,12 @@ window.DIZI_DATA = {
     "imdb": 7.9,
     "seasons": 1,
     "summary": "Pusuya düşürülen birliğinden tek sağ çıkan Donanma Komandosu James Reece'in karanlık komploya karşı intikam listesi.",
-    "userNote": "Listende puansız bekleyen tek dizi"
+    "userNote": "Listende puansız bekleyen tek dizi",
+    "runtime": 54,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   }
 ],
   tasteAxes: [
@@ -3748,7 +4469,12 @@ window.DIZI_DATA = {
       "Spartaküs"
     ],
     "whyMatch": "Vikings (5) ve Shōgun (4.5) ruhunu hiç düşmeyen bir savaş ve strateji temposuyla birleştiriyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 56,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "death-note",
@@ -3778,7 +4504,12 @@ window.DIZI_DATA = {
       "Arcane"
     ],
     "whyMatch": "Dexter'ın gizli adalet ikilemi ile Sherlock'un dahi dedektif düellosunun birebir kesişimi",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 24,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "severance",
@@ -3807,7 +4538,12 @@ window.DIZI_DATA = {
       "3 Cisim Problemi"
     ],
     "whyMatch": "En iyi Black Mirror bölümlerinin gerilimini Dark düzeyinde kusursuz kurgulanmış bir gizeme dönüştürüyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 52,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "hannibal",
@@ -3836,7 +4572,12 @@ window.DIZI_DATA = {
       "The Mentalist"
     ],
     "whyMatch": "Dexter ve Sherlock'taki avcı-av yakınlığını görsel bir psikolojik düello olarak kuruyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "blue-eye-samurai",
@@ -3866,7 +4607,12 @@ window.DIZI_DATA = {
       "Spartaküs"
     ],
     "whyMatch": "Shōgun'un Edo atmosferini Arcane kalitesinde görsel işçilik ve kılıç koreografisiyle sunuyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 48,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "black-sails",
@@ -3874,7 +4620,7 @@ window.DIZI_DATA = {
     "origTitle": "Black Sails",
     "tvmazeQuery": "Black Sails",
     "year": 2014,
-    "platform": "BluTV / Apple TV",
+    "platform": "Max / Apple TV",
     "genres": [
       "Tarih",
       "Macera",
@@ -3896,7 +4642,13 @@ window.DIZI_DATA = {
       "Spartaküs"
     ],
     "whyMatch": "Spartaküs yapımcılarından; Vikings sertliğini Shōgun düzeyinde politik satrançla harmanlıyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 56,
+    "ended": true,
+    "trPlatforms": [
+      "Max",
+      "Apple TV+"
+    ]
   },
   {
     "id": "rome",
@@ -3904,7 +4656,7 @@ window.DIZI_DATA = {
     "origTitle": "Rome",
     "tvmazeQuery": "Rome",
     "year": 2005,
-    "platform": "Max / BluTV",
+    "platform": "Max",
     "genres": [
       "Tarih",
       "Dram",
@@ -3926,7 +4678,12 @@ window.DIZI_DATA = {
       "Shōgun"
     ],
     "whyMatch": "Game of Thrones ve Spartaküs'ün doğrudan atası; sıfır belgesel kuruluğu, saf tarihsel entrika",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "silo",
@@ -3955,7 +4712,12 @@ window.DIZI_DATA = {
       "The Last of Us"
     ],
     "whyMatch": "Fallout'un sığınak gizemini Dark tarzı katmanlı sırlarla ve güçlü bir ana karakterle işliyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 50,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "sahsiyet",
@@ -3985,7 +4747,12 @@ window.DIZI_DATA = {
       "Sherlock"
     ],
     "whyMatch": "Yerli melodram klişelerinden tamamen uzak; Dexter'daki gizli adalet fikrinin Türkiye'deki zirvesi",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 55,
+    "ended": true,
+    "trPlatforms": [
+      "GAİN"
+    ]
   },
   {
     "id": "prison-break",
@@ -4014,7 +4781,13 @@ window.DIZI_DATA = {
       "Dexter"
     ],
     "whyMatch": "Kusursuz plan yapan dahi karakter ve her bölüm sonunda koltuğa çivileyen yüksek tempo",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+",
+      "Netflix"
+    ]
   },
   {
     "id": "vinland-saga",
@@ -4044,7 +4817,13 @@ window.DIZI_DATA = {
       "Shōgun"
     ],
     "whyMatch": "Vikings evrenine doğrudan bağlı tarihsel derinlik, unutulmaz bir anti-kahraman ve sert aksiyon",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 24,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix",
+      "Crunchyroll"
+    ]
   },
   {
     "id": "person-of-interest",
@@ -4052,7 +4831,7 @@ window.DIZI_DATA = {
     "origTitle": "Person of Interest",
     "tvmazeQuery": "Person of Interest",
     "year": 2011,
-    "platform": "BluTV / Prime Video",
+    "platform": "Max / Prime Video",
     "genres": [
       "Bilimkurgu",
       "Aksiyon",
@@ -4074,7 +4853,13 @@ window.DIZI_DATA = {
       "3 Cisim Problemi"
     ],
     "whyMatch": "Mentalist gibi akıcı vaka yapısıyla başlayıp yapay zeka savaşıyla dev bir bilimkurgu destanına dönüşüyor",
-    "category": "zirve-uyum"
+    "category": "zirve-uyum",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Max",
+      "Prime Video"
+    ]
   },
   {
     "id": "mindhunter",
@@ -4102,7 +4887,12 @@ window.DIZI_DATA = {
       "The Mentalist"
     ],
     "whyMatch": "Seri katil zihninin nasıl çalıştığını sorgulayan diyalog düellolarıyla Dexter ve True Detective damarına tam oturuyor",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "luther",
@@ -4131,7 +4921,13 @@ window.DIZI_DATA = {
       "The Mentalist"
     ],
     "whyMatch": "Sherlock ile aynı BBC dönem ruhunu taşıyan gri ahlaklı dedektif ve zeki sosyopat dinamiği",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video",
+      "BBC"
+    ]
   },
   {
     "id": "white-collar",
@@ -4160,7 +4956,13 @@ window.DIZI_DATA = {
       "Sherlock"
     ],
     "whyMatch": "Patrick Jane (The Mentalist) karizmasını ve şeytan tüyünü sevenler için en keyifli zeka-soygun dizisi",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+",
+      "Netflix"
+    ]
   },
   {
     "id": "lie-to-me",
@@ -4178,7 +4980,7 @@ window.DIZI_DATA = {
       "zeka-oyunu"
     ],
     "pace": "hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 3,
     "summary": "Mikro ifadeleri ve beden dilini okuyarak yalanları saniyesinde yakalayan Dr. Cal Lightman ve ekibinin vakaları.",
     "becauseOf": [
@@ -4186,7 +4988,12 @@ window.DIZI_DATA = {
       "Sherlock"
     ],
     "whyMatch": "Sherlock ve Mentalist'teki 'küçük detaydan gerçeği okuma' hazzını doğrudan merkeze koyuyor",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 43,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "the-day-of-the-jackal",
@@ -4214,7 +5021,12 @@ window.DIZI_DATA = {
       "La Casa de Papel"
     ],
     "whyMatch": "Dexter gibi yakalanmamak için soğukkanlı hamleler yapan bir profesyonel ve durmayan takip temposu",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 54,
+    "ended": false,
+    "trPlatforms": [
+      "TOD"
+    ]
   },
   {
     "id": "lupin",
@@ -4243,7 +5055,12 @@ window.DIZI_DATA = {
       "Sherlock"
     ],
     "whyMatch": "La Casa de Papel ve Berlin'deki şık soygun zekasını akıcı bir intikam öyküsüyle veriyor",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 47,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "slow-horses",
@@ -4272,7 +5089,12 @@ window.DIZI_DATA = {
       "Fleabag"
     ],
     "whyMatch": "Sulu parodiye kaçmadan keskin kuru mizah ve altı bölümlük sıkı casusluk zekası sunuyor",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 48,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "mr-robot",
@@ -4301,7 +5123,12 @@ window.DIZI_DATA = {
       "Black Mirror"
     ],
     "whyMatch": "Dexter tarzı iç ses anlatımını Dark seviyesinde ters köşeler ve teknolojik gerilimle birleştiriyor",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 49,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "the-night-manager",
@@ -4321,7 +5148,7 @@ window.DIZI_DATA = {
       "anti-kahraman"
     ],
     "pace": "orta-hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 1,
     "summary": "Eski bir İngiliz askeri olan otel gece müdürünün acımasız bir silah tüccarının yakın çevresine sızması.",
     "becauseOf": [
@@ -4330,7 +5157,12 @@ window.DIZI_DATA = {
       "Narcos"
     ],
     "whyMatch": "Tom Hiddleston (Loki) ve Hugh Laurie'den tek oturuşta biten şık casusluk düellosu",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 58,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "mouse",
@@ -4360,7 +5192,12 @@ window.DIZI_DATA = {
       "Parasyte: The Grey"
     ],
     "whyMatch": "Dexter severleri şoke edecek ters köşelere sahip avcı-katil bulmacası",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 70,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "masum",
@@ -4368,7 +5205,7 @@ window.DIZI_DATA = {
     "origTitle": "Masum",
     "tvmazeQuery": "Masum",
     "year": 2017,
-    "platform": "BluTV / Netflix",
+    "platform": "Max / Netflix",
     "genres": [
       "Gizem",
       "Suç",
@@ -4387,7 +5224,13 @@ window.DIZI_DATA = {
       "Dark"
     ],
     "whyMatch": "8 bölümlük sıkı kurgusuyla True Detective gizemini sağlam bir yerli senaryoya taşıyor",
-    "category": "zeka-gizem"
+    "category": "zeka-gizem",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Max",
+      "Netflix"
+    ]
   },
   {
     "id": "peaky-blinders",
@@ -4417,7 +5260,12 @@ window.DIZI_DATA = {
       "Sherlock"
     ],
     "whyMatch": "The Gentlemen'daki cıvık komedinin aksine Ragnar Lothbrok ağırlığında keskin bir stratejist lider sunuyor",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "attack-on-titan",
@@ -4447,7 +5295,13 @@ window.DIZI_DATA = {
       "Arcane"
     ],
     "whyMatch": "Game of Thrones'un acımasız savaş ölçeği ile Dark'ın beyin yakan kurgusunu tek evrende buluşturuyor",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 24,
+    "ended": true,
+    "trPlatforms": [
+      "Crunchyroll",
+      "Netflix"
+    ]
   },
   {
     "id": "warrior",
@@ -4476,7 +5330,13 @@ window.DIZI_DATA = {
       "Shōgun"
     ],
     "whyMatch": "Spartaküs'ün dövüş enerjisini tarihsel klan politikaları ve sinematik koreografiyle sunuyor",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix",
+      "Max"
+    ]
   },
   {
     "id": "kingdom",
@@ -4506,7 +5366,12 @@ window.DIZI_DATA = {
       "Shōgun"
     ],
     "whyMatch": "Shōgun saray entrikası ile The Last of Us'ın salgın gerilimini birleştiren çok hızlı bir destan",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 50,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "fullmetal-alchemist-brotherhood",
@@ -4536,7 +5401,13 @@ window.DIZI_DATA = {
       "Stranger Things"
     ],
     "whyMatch": "Sıfır dolgu bölüm, kuralları sağlam fantastik evren, derin kardeşlik bağı ve tatmin edici final",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 24,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix",
+      "Crunchyroll"
+    ]
   },
   {
     "id": "castlevania",
@@ -4566,7 +5437,12 @@ window.DIZI_DATA = {
       "Demon Slayer"
     ],
     "whyMatch": "Witcher'ın karanlık canavar avcısı atmosferini Arcane tarzı akıcı dövüş sahneleriyle veriyor",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 25,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "taboo",
@@ -4574,7 +5450,7 @@ window.DIZI_DATA = {
     "origTitle": "Taboo",
     "tvmazeQuery": "Taboo",
     "year": 2017,
-    "platform": "BluTV / Prime Video",
+    "platform": "Max / Prime Video",
     "genres": [
       "Tarih",
       "Gizem",
@@ -4596,7 +5472,13 @@ window.DIZI_DATA = {
       "Shōgun"
     ],
     "whyMatch": "Tom Hardy'nin tekinsiz anti-kahraman karizması ve dev imparatorluğa kafa tutan strateji",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Max",
+      "Prime Video"
+    ]
   },
   {
     "id": "medici",
@@ -4625,7 +5507,13 @@ window.DIZI_DATA = {
       "Marco Polo"
     ],
     "whyMatch": "Kılıçtan çok zeka ve diplomasiyle kazanılan tarihsel güç mücadelesi",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix",
+      "Prime Video"
+    ]
   },
   {
     "id": "banshee",
@@ -4633,7 +5521,7 @@ window.DIZI_DATA = {
     "origTitle": "Banshee",
     "tvmazeQuery": "Banshee",
     "year": 2013,
-    "platform": "Max / BluTV",
+    "platform": "Max",
     "genres": [
       "Aksiyon",
       "Suç",
@@ -4654,7 +5542,12 @@ window.DIZI_DATA = {
       "Reacher"
     ],
     "whyMatch": "Spartaküs sertliğinde yakın dövüş enerjisi ve sahte kimlikle yaşayan anti-kahraman gerilimi",
-    "category": "destan-dunya"
+    "category": "destan-dunya",
+    "runtime": 54,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "fringe",
@@ -4662,7 +5555,7 @@ window.DIZI_DATA = {
     "origTitle": "Fringe",
     "tvmazeQuery": "Fringe",
     "year": 2008,
-    "platform": "Max / BluTV",
+    "platform": "Max",
     "genres": [
       "Bilimkurgu",
       "Gizem",
@@ -4684,7 +5577,12 @@ window.DIZI_DATA = {
       "The Mentalist"
     ],
     "whyMatch": "Mentalist'in ekip sıcaklığıyla başlayıp Dark'ın paralel evren bilmecesine ulaşan kült bilimkurgu",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 44,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "the-expanse",
@@ -4714,7 +5612,12 @@ window.DIZI_DATA = {
       "Lost in Space"
     ],
     "whyMatch": "Uzayda geçen Game of Thrones; politik fraksiyonlar ve aile gibi kenetlenen bir mürettebat",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 48,
+    "ended": true,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "westworld",
@@ -4722,7 +5625,7 @@ window.DIZI_DATA = {
     "origTitle": "Westworld",
     "tvmazeQuery": "Westworld",
     "year": 2016,
-    "platform": "Max / BluTV",
+    "platform": "Max",
     "genres": [
       "Bilimkurgu",
       "Gizem",
@@ -4743,7 +5646,12 @@ window.DIZI_DATA = {
       "Fallout"
     ],
     "whyMatch": "Özellikle 1. sezonu televizyon tarihinin en iyi kurgulanmış bilimkurgu bulmacalarından biri",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "andor",
@@ -4773,7 +5681,12 @@ window.DIZI_DATA = {
       "3 Cisim Problemi"
     ],
     "whyMatch": "Soygun, hapishane kaçışı ve istihbarat stratejisiyle örülmüş olgun bilimkurgu gerilimi",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 48,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "travelers",
@@ -4793,7 +5706,7 @@ window.DIZI_DATA = {
       "zeka-oyunu"
     ],
     "pace": "hizli",
-    "imdb": 8.0,
+    "imdb": 8,
     "seasons": 3,
     "summary": "Çökmüş gelecekten gelen ajanların insanlığın sonunu önlemek için günümüz insanlarının bedenlerine bilinç aktarması.",
     "becauseOf": [
@@ -4802,7 +5715,12 @@ window.DIZI_DATA = {
       "3 Cisim Problemi"
     ],
     "whyMatch": "Zaman yolculuğunu güçlü ekip bağı, net görevler ve yüksek tempoyla anlatıyor",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 45,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "dark-matter",
@@ -4830,7 +5748,12 @@ window.DIZI_DATA = {
       "Stranger Things"
     ],
     "whyMatch": "Kuantum fiziği konseptini duygusal aile ve hayatta kalma gerilimiyle birleştiriyor",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 52,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "cyberpunk-edgerunners",
@@ -4859,7 +5782,12 @@ window.DIZI_DATA = {
       "Fallout"
     ],
     "whyMatch": "Arcane'den sonra en yüksek duygusal darbe ve görsel adrenalin veren 10 bölümlük siberpunk hikayesi",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 25,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "daredevil",
@@ -4888,7 +5816,12 @@ window.DIZI_DATA = {
       "Moon Knight"
     ],
     "whyMatch": "The Boys'un alaycılığı yerine The Penguin ve Dexter ciddiyetinde sokak düzeyi suç ve koridor dövüşleri",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 54,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "1899",
@@ -4916,7 +5849,12 @@ window.DIZI_DATA = {
       "Black Mirror"
     ],
     "whyMatch": "Dark'ın yaratıcılarından aynı atmosferik bulmaca dili ve gerçeklik sorgusu",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 52,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "foundation",
@@ -4944,7 +5882,12 @@ window.DIZI_DATA = {
       "Lost in Space"
     ],
     "whyMatch": "3 Cisim Problemi'nin kozmik ölçeğini hanedan entrikasıyla buluşturuyor",
-    "category": "bilimkurgu-kurgusal"
+    "category": "bilimkurgu-kurgusal",
+    "runtime": 56,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "coupling",
@@ -4971,7 +5914,12 @@ window.DIZI_DATA = {
       "Sherlock"
     ],
     "whyMatch": "Sherlock'un yazarı Steven Moffat'tan; Friends/HIMYM ekip sıcaklığını kusursuz senaryo matematiğiyle birleştiriyor",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 29,
+    "ended": true,
+    "trPlatforms": [
+      "BBC"
+    ]
   },
   {
     "id": "modern-family",
@@ -4996,7 +5944,12 @@ window.DIZI_DATA = {
       "How I Met Your Mother"
     ],
     "whyMatch": "Brooklyn 99 tarzı sulu parodiye düşmeden Friends ve HIMYM sıcaklığında konfor komedisi",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 22,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "ted-lasso",
@@ -5022,7 +5975,12 @@ window.DIZI_DATA = {
       "How I Met Your Mother"
     ],
     "whyMatch": "İyi hissettiren ekip enerjisi ve karakter bağıyla ağır dizilerin arasında en sıcak mola",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 32,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "scrubs",
@@ -5047,7 +6005,12 @@ window.DIZI_DATA = {
       "Friends"
     ],
     "whyMatch": "House MD'nin soğuk sinizmi yerine HIMYM tarzı efsanevi dostluk kimyası",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 22,
+    "ended": true,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "shrinking",
@@ -5074,7 +6037,12 @@ window.DIZI_DATA = {
       "Friends"
     ],
     "whyMatch": "Jason Segel (HIMYM Marshall) sıcaklığı ile Harrison Ford'un huysuz kuru mizahı müthiş uyumlu",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 32,
+    "ended": false,
+    "trPlatforms": [
+      "Apple TV+"
+    ]
   },
   {
     "id": "seinfeld",
@@ -5100,7 +6068,12 @@ window.DIZI_DATA = {
       "Fleabag"
     ],
     "whyMatch": "Gibi'deki 'küçük bir gündelik detaya takılıp büyütme' mizahının dünyadaki kurucu klasiği",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 22,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "ayak-isleri",
@@ -5126,7 +6099,12 @@ window.DIZI_DATA = {
       "Fleabag"
     ],
     "whyMatch": "Prens tarzı kostümlü parodi yerine Gibi sevenlerin bayıldığı kuru ve zeki ikili komedisi",
-    "category": "sicak-mola"
+    "category": "sicak-mola",
+    "runtime": 26,
+    "ended": false,
+    "trPlatforms": [
+      "GAİN"
+    ]
   },
   {
     "id": "fargo",
@@ -5134,7 +6112,7 @@ window.DIZI_DATA = {
     "origTitle": "Fargo",
     "tvmazeQuery": "Fargo",
     "year": 2014,
-    "platform": "BluTV / MGM+",
+    "platform": "Max / MGM+",
     "genres": [
       "Suç",
       "Gerilim",
@@ -5155,7 +6133,13 @@ window.DIZI_DATA = {
       "Gibi"
     ],
     "whyMatch": "Lorne Malvo karakteri Dexter ve Sherlock tarzı unutulmaz bir avcı; her sezon taze hikaye",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 53,
+    "ended": true,
+    "trPlatforms": [
+      "Max",
+      "MGM+"
+    ]
   },
   {
     "id": "ozark",
@@ -5184,7 +6168,12 @@ window.DIZI_DATA = {
       "La Casa de Papel"
     ],
     "whyMatch": "Breaking Bad'den daha hızlı başlayan, ilk bölümden itibaren hesap-kitap gerilimiyle akan suç draması",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 58,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "invincible",
@@ -5213,7 +6202,12 @@ window.DIZI_DATA = {
       "Moon Knight"
     ],
     "whyMatch": "The Boys gibi sinik taşlama değil; duygusal omurgası sağlam, kozmik ölçekli sert animasyon destanı",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 46,
+    "ended": false,
+    "trPlatforms": [
+      "Prime Video"
+    ]
   },
   {
     "id": "alice-in-borderland",
@@ -5243,7 +6237,12 @@ window.DIZI_DATA = {
       "Dark"
     ],
     "whyMatch": "Squid Game'den çok daha fazla zeka bulmacası ve paralel dünya gizemi barındıran hayatta kalma serisi",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 50,
+    "ended": false,
+    "trPlatforms": [
+      "Netflix"
+    ]
   },
   {
     "id": "the-bear",
@@ -5268,7 +6267,12 @@ window.DIZI_DATA = {
       "Fleabag"
     ],
     "whyMatch": "Queen's Gambit'teki ustalık takıntısı ve nefes kesmeyen mutfak temposuyla farklı bir keşif",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 31,
+    "ended": false,
+    "trPlatforms": [
+      "Disney+"
+    ]
   },
   {
     "id": "succession",
@@ -5276,7 +6280,7 @@ window.DIZI_DATA = {
     "origTitle": "Succession",
     "tvmazeQuery": "Succession",
     "year": 2018,
-    "platform": "Max / BluTV",
+    "platform": "Max",
     "genres": [
       "Dram",
       "Komedi"
@@ -5295,7 +6299,12 @@ window.DIZI_DATA = {
       "Fleabag"
     ],
     "whyMatch": "Modern iş dünyasında geçen keskin dilli bir Game of Thrones",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 60,
+    "ended": true,
+    "trPlatforms": [
+      "Max"
+    ]
   },
   {
     "id": "scavengers-reign",
@@ -5324,7 +6333,13 @@ window.DIZI_DATA = {
       "Arcane"
     ],
     "whyMatch": "Uzun metraj bir Love, Death & Robots bölümü gibi yabancı gezegen tasarımı",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 26,
+    "ended": true,
+    "trPlatforms": [
+      "Netflix",
+      "Max"
+    ]
   },
   {
     "id": "solo-leveling",
@@ -5353,7 +6368,12 @@ window.DIZI_DATA = {
       "The Witcher"
     ],
     "whyMatch": "Demon Slayer temposunda saf güçlenme, zindan gizemi ve yükselen adrenalin",
-    "category": "gundem-kesfet"
+    "category": "gundem-kesfet",
+    "runtime": 24,
+    "ended": false,
+    "trPlatforms": [
+      "Crunchyroll"
+    ]
   }
 ]
 };
@@ -5432,6 +6452,18 @@ window.DIZI_DATA = {
     { id: 'bilimkurgu-kurgusal', label: 'Bilimkurgu' },
     { id: 'sicak-mola', label: 'Sıcak Mola' }
   ];
+
+  const TR_PLATFORMS = ['Netflix', 'Max', 'Prime Video', 'Disney+', 'Apple TV+', 'GAİN', 'Exxen', 'TOD'];
+
+  const COMMITMENT_FILTERS = [
+    { id: 'all', label: 'Tüm Modlar' },
+    { id: 'ended', label: '✓ Finali Belli (Bitmiş)' },
+    { id: 'short', label: '☕ Çerezlik (≤35 dk)' },
+    { id: 'mini', label: '🎯 Tek Oturuş (1 Sezon)' },
+    { id: 'fast', label: '⚡ Hızlı Tempo' }
+  ];
+
+  const DNF_REASONS = ['S1 sarmadı', 'Sonradan bozdu', 'Ağır ilerledi', 'Ton uymadı'];
 
   // --- Yardımcılar ---
   function safeReadJSON(key, fallback) {
@@ -5519,10 +6551,23 @@ window.DIZI_DATA = {
   // --- Durum Yönetimi ---
   const rawData = window.DIZI_DATA || { watchedShows: [], tasteAxes: [], discoverShows: [] };
 
-  let userState = safeReadJSON(STORAGE_USER, { overrides: {}, customShows: [] });
-  if (!userState || typeof userState !== 'object') userState = { overrides: {}, customShows: [] };
+  let userState = safeReadJSON(STORAGE_USER, {
+    overrides: {},
+    customShows: [],
+    duelElo: {},
+    duelCount: 0,
+    myPlatforms: [],
+    onlyMyPlatforms: false,
+    theme: 'light'
+  });
+  if (!userState || typeof userState !== 'object') userState = {};
   if (!userState.overrides) userState.overrides = {};
   if (!Array.isArray(userState.customShows)) userState.customShows = [];
+  if (!userState.duelElo || typeof userState.duelElo !== 'object') userState.duelElo = {};
+  if (typeof userState.duelCount !== 'number') userState.duelCount = 0;
+  if (!Array.isArray(userState.myPlatforms)) userState.myPlatforms = [];
+  if (typeof userState.onlyMyPlatforms !== 'boolean') userState.onlyMyPlatforms = false;
+  if (!userState.theme) userState.theme = 'light';
 
   const posterCache = safeReadJSON(STORAGE_POSTERS, {});
   const posterFailed = new Set();
@@ -5535,6 +6580,7 @@ window.DIZI_DATA = {
     archiveTier: 'all',  // 'all' | '5' | '4' | '3' | '1' | 'unrated'
     archiveGenre: 'all',
     forYouCat: 'all',
+    forYouCommit: 'all',
     discoverQuery: '',
     discoverRemoteResults: [],
     discoverLoading: false,
@@ -5603,9 +6649,14 @@ window.DIZI_DATA = {
     let status = rating !== null ? 'watched' : (base.status || (base.inInitialArchive ? 'watchlist' : 'none'));
     let hasDual = Boolean(base.altRating && base.id === 'rings-of-power');
 
+    let dnfReason = base.dnfReason || null;
     if (ov) {
       if (ov.rating !== undefined) rating = ov.rating;
-      if (rating !== null && rating > 0) {
+      if (ov.status === 'dnf') {
+        status = 'dnf';
+        rating = null;
+        dnfReason = ov.dnfReason || 'Yarım bırakıldı';
+      } else if (rating !== null && rating > 0) {
         status = 'watched';
       } else if (ov.status) {
         status = ov.status;
@@ -5615,12 +6666,22 @@ window.DIZI_DATA = {
       }
     }
 
-    const inArchive = rating !== null || status === 'watchlist' || (base.inInitialArchive && status !== 'none');
+    const duelElo = userState.duelElo[base.id] || 1500;
+    const inArchive = rating !== null || status === 'watchlist' || status === 'dnf' || (base.inInitialArchive && status !== 'none');
+
+    // Normalize trPlatforms if external/custom show
+    let trPlatforms = Array.isArray(base.trPlatforms) ? base.trPlatforms : [];
+    if (!trPlatforms.length && base.platform) {
+      trPlatforms = TR_PLATFORMS.filter((p) => base.platform.toLowerCase().includes(p.toLowerCase()));
+    }
 
     return {
       ...base,
       rating,
       status,
+      dnfReason,
+      duelElo,
+      trPlatforms,
       hasDual,
       inArchive
     };
@@ -5668,8 +6729,34 @@ window.DIZI_DATA = {
         genreCount.set(g, (genreCount.get(g) || 0) + 1);
       }
 
+      // İkili Kıyas (Duel Elo) kazananlarına ekstra ağırlık çarpanı
+      if (s.duelElo && s.duelElo !== 1500) {
+        const eloBoost = (s.duelElo - 1500) / 220;
+        for (const v of s.vibes || []) {
+          vibeWeight.set(v, (vibeWeight.get(v) || 0) + eloBoost * 0.55);
+        }
+      }
+
       if (s.pace) {
         paceWeight.set(s.pace, (paceWeight.get(s.pace) || 0) + w * 0.35);
+      }
+    }
+
+    // Yarım bırakılan (DNF) dizilerden güçlü negatif sinyal üret
+    const dnfShows = shows.filter((s) => s.status === 'dnf');
+    for (const s of dnfShows) {
+      const pen = -1.65;
+      for (const v of s.vibes || []) {
+        vibeWeight.set(v, (vibeWeight.get(v) || 0) + pen);
+        vibeCount.set(v, (vibeCount.get(v) || 0) + 1);
+      }
+      for (const g of s.genres || []) {
+        genreWeight.set(g, (genreWeight.get(g) || 0) + pen * 0.45);
+        genreCount.set(g, (genreCount.get(g) || 0) + 1);
+      }
+      if (s.dnfReason === 'Ağır ilerledi') {
+        paceWeight.set('orta', (paceWeight.get('orta') || 0) - 0.9);
+        paceWeight.set('agir-atmosferik', (paceWeight.get('agir-atmosferik') || 0) - 1.6);
       }
     }
 
@@ -5892,6 +6979,163 @@ window.DIZI_DATA = {
     showToast(nextStatus === 'watchlist' ? 'İzleneceklere atıldı' : 'Listeden çıkarıldı');
   }
 
+
+  function setShowDNF(showId, reason = 'S1 sarmadı') {
+    let show = showById.get(showId) || ephemeralShows.get(showId);
+    if (!show) return;
+    if (!showById.has(showId)) {
+      ephemeralShows.delete(showId);
+      show = ensureExternalShowRegistered(show);
+    }
+    const prev = userState.overrides[showId] || {};
+    const isToggleOff = show.status === 'dnf' && !reason;
+    userState.overrides[showId] = {
+      ...prev,
+      rating: null,
+      status: isToggleOff ? 'none' : 'dnf',
+      dnfReason: isToggleOff ? null : (reason || prev.dnfReason || 'S1 sarmadı'),
+      updatedAt: Date.now()
+    };
+    persistUserState();
+    rebuildCatalogAndScores();
+    refreshCurrentTabPreservingScroll();
+    if (ui.openShowId === showId) renderSheetContent(showById.get(showId));
+    showToast(isToggleOff ? `${show.title} yarım bırakılanlardan çıkarıldı` : `${show.title}: Yarım bırakıldı (${reason})`);
+  }
+
+  function applyTheme() {
+    const isDark = userState.theme === 'warm-dark';
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'warm-dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    const iconEl = document.getElementById('themeToggleIcon');
+    if (iconEl) iconEl.textContent = isDark ? '☀' : '☾';
+    const metaTheme = document.getElementById('metaThemeColor');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#15171C' : '#F5F6F3');
+  }
+
+  function toggleTheme() {
+    userState.theme = userState.theme === 'warm-dark' ? 'light' : 'warm-dark';
+    persistUserState();
+    applyTheme();
+    showToast(userState.theme === 'warm-dark' ? 'Sıcak gece teması açıldı' : 'Studio Alabaster aydınlık tema');
+  }
+
+  // =========================================================================
+  // İKİLİ KIYAS (HEAD-TO-HEAD DUEL) MOTORU — Puan Yığılmasını Çözen Elo Kalibrasyonu
+  // =========================================================================
+  let lastDuelPairKey = '';
+
+  function pickDuelPair() {
+    const pool = allShows.filter((s) => s.rating !== null && s.rating >= 3.0);
+    if (pool.length < 2) return null;
+
+    // %75 olasılıkla aynı veya çok yakın yıldız puanlı iki diziyi eşleştir (4.5 vs 4.5 gibi)
+    for (let attempt = 0; attempt < 18; attempt++) {
+      const a = pool[Math.floor(Math.random() * pool.length)];
+      const sameBand = pool.filter((b) => b.id !== a.id && Math.abs(b.rating - a.rating) <= (attempt < 12 ? 0.01 : 0.5));
+      const candidates = sameBand.length ? sameBand : pool.filter((b) => b.id !== a.id);
+      const b = candidates[Math.floor(Math.random() * candidates.length)];
+      const pairKey = [a.id, b.id].sort().join('::');
+      if (pairKey !== lastDuelPairKey || pool.length <= 2) {
+        lastDuelPairKey = pairKey;
+        return [a, b];
+      }
+    }
+    return [pool[0], pool[1]];
+  }
+
+  function recordDuelResult(winnerId, loserId) {
+    const rA = userState.duelElo[winnerId] || 1500;
+    const rB = userState.duelElo[loserId] || 1500;
+    const expA = 1 / (1 + Math.pow(10, (rB - rA) / 400));
+    const K = 28;
+    userState.duelElo[winnerId] = Math.round(rA + K * (1 - expA));
+    userState.duelElo[loserId] = Math.round(rB + K * (0 - (1 - expA)));
+    userState.duelCount = (userState.duelCount || 0) + 1;
+    persistUserState();
+    rebuildCatalogAndScores();
+    refreshCurrentTabPreservingScroll();
+  }
+
+  function openDuelSheet() {
+    ui.openShowId = '__duel__';
+    const backdrop = document.getElementById('sheetBackdrop');
+    const sheet = document.getElementById('detailSheet');
+    const body = document.getElementById('sheetBody');
+    if (!backdrop || !sheet || !body) return;
+
+    backdrop.hidden = false;
+    sheet.hidden = false;
+
+    const renderNextDuel = () => {
+      const pair = pickDuelPair();
+      if (!pair) {
+        body.innerHTML = `<p class="section-sub">Kıyas için en az 2 puanlı dizi gerekiyor.</p>`;
+        return;
+      }
+      const [a, b] = pair;
+      body.innerHTML = `
+        <div class="sheet-close-row" style="margin-bottom:6px">
+          <h2 class="sheet-title" id="sheetTitle">⚔ Hangisi Daha İyiydi?</h2>
+          <button type="button" class="sheet-close-btn" id="sheetCloseBtn" aria-label="Kapat">✕</button>
+        </div>
+        <p class="section-sub" style="margin:0 0 8px">Aynı puan bandındaki dizilerini yarıştırarak gerçek zirve sıralamanı ve öneri hassasiyetini keskinleştir (${userState.duelCount || 0} kıyas yapıldı).</p>
+        <div class="duel-grid">
+          <button type="button" class="duel-card" id="duelPickA">
+            <div class="duel-poster">${renderPosterHTML(a, renderScoreBadge(a))}</div>
+            <h3 class="duel-card-title">${esc(a.title)}</h3>
+            <p class="duel-card-meta">${esc(a.year || '')} · ${(a.genres || []).slice(0, 2).map(esc).join(', ')}</p>
+            <span class="duel-pick-pill">Bunu Seç</span>
+          </button>
+          <button type="button" class="duel-card" id="duelPickB">
+            <div class="duel-poster">${renderPosterHTML(b, renderScoreBadge(b))}</div>
+            <h3 class="duel-card-title">${esc(b.title)}</h3>
+            <p class="duel-card-meta">${esc(b.year || '')} · ${(b.genres || []).slice(0, 2).map(esc).join(', ')}</p>
+            <span class="duel-pick-pill">Bunu Seç</span>
+          </button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn-secondary" id="duelSkipBtn" style="flex:1">Kararsızım · Başka İkili</button>
+          <button type="button" class="btn-secondary" id="duelSeeTopBtn" style="flex:1">Zirve Sıralamamı Gör</button>
+        </div>
+      `;
+
+      observePostersIn(body);
+      body.querySelectorAll('.poster-box[data-poster-key]').forEach((box) => {
+        const k = box.getAttribute('data-poster-key');
+        const pq = box.getAttribute('data-poster-query');
+        if (k && pq && !posterCache[k] && !posterFailed.has(k)) enqueuePosterFetch(k, pq);
+      });
+
+      document.getElementById('sheetCloseBtn')?.addEventListener('click', closeShowSheet);
+      document.getElementById('duelSkipBtn')?.addEventListener('click', renderNextDuel);
+      document.getElementById('duelSeeTopBtn')?.addEventListener('click', () => {
+        closeShowSheet();
+        switchTab('taste');
+      });
+      document.getElementById('duelPickA')?.addEventListener('click', () => {
+        recordDuelResult(a.id, b.id);
+        showToast(`${a.title} öne geçti (#${userState.duelCount})`);
+        renderNextDuel();
+      });
+      document.getElementById('duelPickB')?.addEventListener('click', () => {
+        recordDuelResult(b.id, a.id);
+        showToast(`${b.title} öne geçti (#${userState.duelCount})`);
+        renderNextDuel();
+      });
+    };
+
+    renderNextDuel();
+    body.scrollTop = 0;
+    requestAnimationFrame(() => {
+      backdrop.classList.add('is-open');
+      sheet.classList.add('is-open');
+    });
+  }
+
   function ensureExternalShowRegistered(extShow) {
     if (showById.has(extShow.id)) return showById.get(extShow.id);
     userState.customShows.push(extShow);
@@ -6041,6 +7285,9 @@ window.DIZI_DATA = {
     if (show.hasDual) {
       return `<span class="tier-pill tier-4" title="İki ayrı not: 4.0 ve 3.5">4.0 ⇄ 3.5</span>`;
     }
+    if (show.status === 'dnf') {
+      return `<span class="tier-pill tier-dnf">✕ Yarım</span>`;
+    }
     if (show.rating === null || show.rating === undefined) {
       if (show.status === 'watchlist') {
         return `<span class="tier-pill tier-unrated">İzlenecek</span>`;
@@ -6055,7 +7302,8 @@ window.DIZI_DATA = {
   function updateHeaderSubtitle() {
     const archiveShows = allShows.filter((s) => s.inArchive);
     const rated = archiveShows.filter((s) => s.rating !== null);
-    const waiting = archiveShows.filter((s) => s.rating === null);
+    const waiting = archiveShows.filter((s) => s.rating === null && s.status === 'watchlist');
+    const dnfList = archiveShows.filter((s) => s.status === 'dnf');
     const avg = rated.length
       ? (rated.reduce((acc, s) => acc + s.rating, 0) / rated.length).toFixed(2)
       : '0.00';
@@ -6107,6 +7355,7 @@ window.DIZI_DATA = {
       renderDiscoverTab(host);
     } else if (ui.activeTab === 'taste') {
       renderTasteTab(host);
+      document.getElementById('tasteDuelBtn')?.addEventListener('click', openDuelSheet);
     }
 
     observePostersIn(host);
@@ -6223,6 +7472,13 @@ window.DIZI_DATA = {
         <span>Ortalama <strong>★ ${avg}</strong></span>
       </div>
       ${spotlightsHTML}
+      <button type="button" class="duel-banner-btn" id="archiveDuelBtn">
+        <div class="duel-banner-left">
+          <strong>⚔ İkili Kıyas ile Kalibre Et</strong>
+          <span>Aynı puanlı dizilerinden hangisi gerçek favorin? (${userState.duelCount || 0} düello)</span>
+        </div>
+        <span class="mini-action-btn">Başla</span>
+      </button>
     `;
 
     // Kademe sayıları
@@ -6241,7 +7497,8 @@ window.DIZI_DATA = {
       { id: '4', label: '4–4.5 Çok İyi', count: counts['4'] },
       { id: '3', label: '3–3.5 İdare Eder', count: counts['3'] },
       { id: '1', label: '1–2.5 Bana Göre Değil', count: counts['1'] },
-      { id: 'unrated', label: 'Puansız / İzlenecek', count: counts.unrated }
+      { id: 'unrated', label: 'Puansız / İzlenecek', count: counts.unrated },
+      ...(dnfList.length > 0 ? [{ id: 'dnf', label: '✕ Yarım Bırakılan', count: dnfList.length }] : [])
     ];
 
     // Tür kapsülleri
@@ -6263,7 +7520,8 @@ window.DIZI_DATA = {
       if (ui.archiveTier === '4' && !((s.rating !== null && s.rating >= 4.0 && s.rating < 5.0) || (s.hasDual && s.altRating >= 4.0))) return false;
       if (ui.archiveTier === '3' && !(s.rating !== null && s.rating >= 3.0 && s.rating < 4.0)) return false;
       if (ui.archiveTier === '1' && !(s.rating !== null && s.rating < 3.0)) return false;
-      if (ui.archiveTier === 'unrated' && s.rating !== null) return false;
+      if (ui.archiveTier === 'unrated' && !(s.rating === null && s.status === 'watchlist')) return false;
+      if (ui.archiveTier === 'dnf' && s.status !== 'dnf') return false;
       if (ui.archiveGenre !== 'all' && !(s.genres || []).includes(ui.archiveGenre)) return false;
       if (q) {
         const hay = trNorm(`${s.title} ${s.origTitle || ''} ${(s.genres || []).join(' ')} ${s.platform || ''} ${s.userNote || ''}`);
@@ -6275,9 +7533,10 @@ window.DIZI_DATA = {
     // Sıralama
     filtered.sort((a, b) => {
       if (ui.archiveSort === 'rating-desc') {
-        const ra = a.rating ?? -1;
-        const rb = b.rating ?? -1;
+        const ra = a.rating ?? (a.status === 'watchlist' ? -0.5 : -2);
+        const rb = b.rating ?? (b.status === 'watchlist' ? -0.5 : -2);
         if (rb !== ra) return rb - ra;
+        if ((b.duelElo || 1500) !== (a.duelElo || 1500)) return (b.duelElo || 1500) - (a.duelElo || 1500);
         return (b.imdb || 0) - (a.imdb || 0);
       }
       if (ui.archiveSort === 'rating-asc') {
@@ -6375,6 +7634,7 @@ window.DIZI_DATA = {
         }
       }, 80);
     });
+    document.getElementById('archiveDuelBtn')?.addEventListener('click', openDuelSheet);
     observePostersIn(dynZone);
   }
 
@@ -6382,18 +7642,65 @@ window.DIZI_DATA = {
   // 2. SEKME: SANA ÖZEL
   // =========================================================================
   function renderForYouTab(host) {
-    const candidates = allShows
-      .filter((s) => s.rating === null && s.status !== 'watchlist')
+    const allUnwatched = allShows.filter((s) => s.rating === null && s.status !== 'watchlist' && s.status !== 'dnf');
+
+    // Abonelik verimliliği özeti
+    const myPlats = new Set(userState.myPlatforms || []);
+    const highOnMyPlats = myPlats.size > 0
+      ? allUnwatched.filter((s) => s.matchScore >= 82 && (s.trPlatforms || []).some((p) => myPlats.has(p)))
+      : [];
+
+    const candidates = allUnwatched
       .filter((s) => ui.forYouCat === 'all' || s.category === ui.forYouCat)
+      .filter((s) => {
+        if (userState.onlyMyPlatforms && myPlats.size > 0) {
+          if (!(s.trPlatforms || []).some((p) => myPlats.has(p))) return false;
+        }
+        if (ui.forYouCommit === 'ended' && !s.ended) return false;
+        if (ui.forYouCommit === 'short' && !(s.runtime && s.runtime <= 35)) return false;
+        if (ui.forYouCommit === 'mini' && s.seasons !== 1) return false;
+        if (ui.forYouCommit === 'fast' && s.pace !== 'hizli') return false;
+        return true;
+      })
       .sort((a, b) => (b.matchScore - a.matchScore) || ((b.imdb || 0) - (a.imdb || 0)));
 
     const topRatedCount = allShows.filter((s) => s.rating !== null && s.rating >= 4.5).length;
+    const dnfCount = allShows.filter((s) => s.status === 'dnf').length;
 
     host.innerHTML = `
       <div class="hero-note">
-        <div class="hero-note-kicker">CANLI ZEVK MOTORU</div>
-        <h2 class="hero-note-title">Puanlarına göre anlık sıralanan seçki</h2>
-        <p class="hero-note-desc">4.5 ve üstü verdiğin <strong>${topRatedCount}</strong> favori dizinin ortak damarından beslenir; her yeni puanda uyum yüzdeleri yeniden hesaplanır.</p>
+        <div class="hero-note-kicker">OUTLIER ZEVK MOTORU</div>
+        <h2 class="hero-note-title">Sürüye değil, senin terazindeki sapmalara göre</h2>
+        <p class="hero-note-desc"><strong>${topRatedCount}</strong> zirve favorini ödüllendirir; düşük puanlarını${dnfCount ? ` ve yarım bıraktığın <strong>${dnfCount}</strong> diziyi` : ''} negatif sinyal olarak düşer.</p>
+      </div>
+
+      <!-- Türkiye Platform Radarı -->
+      <section class="radar-panel" aria-label="Türkiye Platform Radarı">
+        <div class="radar-head">
+          <h3 class="radar-title">Türkiye Aboneliklerin</h3>
+          ${myPlats.size > 0 ? `
+            <button type="button" class="radar-only-toggle ${userState.onlyMyPlatforms ? 'is-active' : ''}" id="toggleOnlyMyPlats">
+              ${userState.onlyMyPlatforms ? '✓ Yalnızca Aboneliklerim' : 'Yalnızca Aboneliklerimde Göster'}
+            </button>
+          ` : `<span class="section-sub">Seç, filtrele</span>`}
+        </div>
+        <div class="plat-chips">
+          ${TR_PLATFORMS.map((p) => `
+            <button type="button" class="plat-chip ${myPlats.has(p) ? 'is-selected' : ''}" data-plat="${esc(p)}">${esc(p)}</button>
+          `).join('')}
+        </div>
+        ${myPlats.size > 0 ? `
+          <p class="radar-insight">Seçtiğin aboneliklerde zevkine yüksek uyumlu <strong>${highOnMyPlats.length}</strong> hazır dizi var.</p>
+        ` : ''}
+      </section>
+
+      <!-- Akşam Modu, Süre & Finali Belli Filtresi -->
+      <div class="chip-rail" aria-label="Süre ve bitmişlik filtresi" style="margin-bottom:4px">
+        ${COMMITMENT_FILTERS.map((f) => `
+          <button type="button" class="filter-chip ${ui.forYouCommit === f.id ? 'is-active' : ''}" data-foryou-commit="${f.id}">
+            ${esc(f.label)}
+          </button>
+        `).join('')}
       </div>
 
       <div class="chip-rail" aria-label="Öneri kategorileri">
@@ -6405,7 +7712,12 @@ window.DIZI_DATA = {
       </div>
 
       <div class="rec-stack">
-        ${candidates.map((s) => {
+        ${candidates.length === 0 ? `
+          <div class="empty-state">
+            <h3>Bu dar filtrede öneri kalmadı</h3>
+            <p>Süre/bitmişlik filtresini veya abonelik kısıtını gevşetebilirsin.</p>
+          </div>
+        ` : candidates.map((s) => {
           const isSaved = s.status === 'watchlist';
           return `
             <article class="rec-card">
@@ -6415,6 +7727,10 @@ window.DIZI_DATA = {
                   <span class="match-pill ${s.matchScore >= 90 ? 'is-high' : ''}">%${s.matchScore} senin kalemin</span>
                   <h3 class="rec-title">${esc(s.title)}</h3>
                   <p class="rec-meta">${esc(s.year || '')} · ${esc(s.platform || 'Platform')} · ${s.seasons ? `${s.seasons} sezon · ` : ''}IMDb ${esc(s.imdb || '—')}</p>
+                  <div class="commit-badges">
+                    ${s.ended !== undefined ? `<span class="commit-pill ${s.ended ? 'is-ended' : ''}">${s.ended ? '✓ Final Yaptı' : 'Devam Ediyor'}</span>` : ''}
+                    ${s.runtime ? `<span class="commit-pill">~${s.runtime} dk/blm</span>` : ''}
+                  </div>
                   <p class="rec-summary">${esc(s.summary || '')}</p>
                 </div>
               </div>
@@ -6434,6 +7750,35 @@ window.DIZI_DATA = {
         }).join('')}
       </div>
     `;
+
+    host.querySelectorAll('[data-plat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = btn.getAttribute('data-plat');
+        const set = new Set(userState.myPlatforms || []);
+        if (set.has(p)) set.delete(p); else set.add(p);
+        userState.myPlatforms = [...set];
+        if (userState.myPlatforms.length === 0) userState.onlyMyPlatforms = false;
+        else userState.onlyMyPlatforms = true;
+        persistUserState();
+        renderForYouTab(host);
+        observePostersIn(host);
+      });
+    });
+
+    document.getElementById('toggleOnlyMyPlats')?.addEventListener('click', () => {
+      userState.onlyMyPlatforms = !userState.onlyMyPlatforms;
+      persistUserState();
+      renderForYouTab(host);
+      observePostersIn(host);
+    });
+
+    host.querySelectorAll('[data-foryou-commit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.forYouCommit = btn.getAttribute('data-foryou-commit');
+        renderForYouTab(host);
+        observePostersIn(host);
+      });
+    });
 
     host.querySelectorAll('[data-foryou-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -6670,7 +8015,7 @@ window.DIZI_DATA = {
           const idx = Number(row.getAttribute('data-ext-idx'));
           const ext = externalUnique[idx];
           if (!ext) return;
-          const scoredExt = { ...ext, ...scoreShowForUser(ext, userTasteModel) };
+          const scoredExt = { ...ext, ...scoreShowForUser(ext, tasteModel) };
           ephemeralShows.set(scoredExt.id, scoredExt);
           openShowSheet(scoredExt.id);
           e.stopPropagation();
@@ -6832,6 +8177,52 @@ window.DIZI_DATA = {
       .slice(0, 6);
 
     host.innerHTML = `
+      <!-- Kişisel Zirve Sıralaman (Yıldız + İkili Kıyas Elo) -->
+      <section class="taste-card">
+        <div class="section-head">
+          <h2 class="section-title">Kişisel Zirve Sıralaman</h2>
+          <button type="button" class="mini-action-btn" id="tasteDuelBtn">⚔ Kıyasla</button>
+        </div>
+        <p class="section-sub" style="margin:0 0 10px">Aynı puanlı diziler arasındaki eşitliği yaptığın ikili kıyaslar (${userState.duelCount || 0} düello) bozar.</p>
+        <div>
+          ${[...rated]
+            .sort((a, b) => (b.rating - a.rating) || ((b.duelElo || 1500) - (a.duelElo || 1500)) || ((b.imdb || 0) - (a.imdb || 0)))
+            .slice(0, 8)
+            .map((s, idx) => `
+              <button type="button" class="top10-row" data-open-show="${esc(s.id)}">
+                <span class="top10-rank">#${idx + 1}</span>
+                <div style="flex:1;min-width:0">
+                  <div class="outlier-title">${esc(s.title)}</div>
+                  <div class="outlier-sub">${esc(s.year || '')} · ${(s.genres || []).slice(0, 2).map(esc).join(', ')}${s.duelElo && s.duelElo !== 1500 ? ` · Kıyas ${s.duelElo}` : ''}</div>
+                </div>
+                ${renderScoreBadge(s)}
+              </button>
+            `).join('')}
+        </div>
+      </section>
+
+      <!-- Abonelik Verimliliği Radarı -->
+      <section class="taste-card">
+        <div class="section-head">
+          <h2 class="section-title">Abonelik Hasat Radarı</h2>
+          <span class="section-sub">%82+ uyumlu bekleyenler</span>
+        </div>
+        <div class="outlier-list">
+          ${TR_PLATFORMS.map((p) => {
+            const matches = allShows.filter((s) => s.rating === null && s.status !== 'dnf' && s.matchScore >= 82 && (s.trPlatforms || []).includes(p));
+            return { p, count: matches.length, best: matches.sort((a, b) => b.matchScore - a.matchScore)[0] };
+          }).filter((x) => x.count > 0).sort((a, b) => b.count - a.count).map((item) => `
+            <div class="outlier-row" style="cursor:default">
+              <div>
+                <div class="outlier-title">${esc(item.p)}</div>
+                <div class="outlier-sub">En güçlü aday: <strong>${esc(item.best ? item.best.title : '—')}</strong> (%${item.best ? item.best.matchScore : 0})</div>
+              </div>
+              <span class="tier-pill tier-4">${item.count} dizi</span>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
       <!-- Puan Dağılım Histogramı -->
       <section class="taste-card">
         <div class="section-head">
@@ -7081,8 +8472,13 @@ window.DIZI_DATA = {
           </div>
           ${showOrig ? `<p class="sheet-orig">${esc(show.origTitle)}</p>` : `<div style="height:4px"></div>`}
           <div class="sheet-meta-line">
-            ${esc(show.year || '—')} · ${esc(show.platform || 'Platform')}${show.seasons ? ` · ${show.seasons} sezon` : ''}${show.imdb ? ` · IMDb ${show.imdb}` : ''}
+            ${esc(show.year || '—')} · ${esc(show.platform || 'Platform')}${show.seasons ? ` · ${show.seasons} sezon` : ''}${show.runtime ? ` · ~${show.runtime} dk` : ''}${show.imdb ? ` · IMDb ${show.imdb}` : ''}
           </div>
+          ${show.ended !== undefined ? `
+            <div class="commit-badges" style="margin-top:5px">
+              <span class="commit-pill ${show.ended ? 'is-ended' : ''}">${show.ended ? '✓ Final Yaptı (Hikaye Tamam)' : 'Devam Ediyor'}</span>
+            </div>
+          ` : ''}
           <div class="genre-tags">
             ${(show.genres || []).map((g) => `<span class="genre-tag">${esc(g)}</span>`).join('')}
             ${show.rating === null ? `<span class="tier-pill tier-4">%${show.matchScore} uyum</span>` : ''}
@@ -7133,6 +8529,26 @@ window.DIZI_DATA = {
         </div>
       </div>
 
+      <!-- Yarım Bıraktım (DNF) Sinyali -->
+      <div class="dnf-box">
+        <div class="dnf-row-head">
+          <div>
+            <strong style="font-size:13px;color:var(--ink-primary)">Yarım mı bıraktın?</strong>
+            <div style="font-size:11.5px;color:var(--ink-muted)">Öneri motoru bıraktığın dizilerin tonundan kaçınır</div>
+          </div>
+          <button type="button" class="dnf-toggle-btn ${show.status === 'dnf' ? 'is-dnf' : ''}" id="sheetDnfToggleBtn">
+            ${show.status === 'dnf' ? '✕ Yarım Bırakıldı · Geri Al' : '✕ Yarım Bıraktım'}
+          </button>
+        </div>
+        ${show.status === 'dnf' ? `
+          <div class="dnf-reasons">
+            ${DNF_REASONS.map((rsn) => `
+              <button type="button" class="dnf-reason-chip ${show.dnfReason === rsn ? 'is-active' : ''}" data-dnf-reason="${esc(rsn)}">${esc(rsn)}</button>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+
       <!-- Aykırılık Cetveli -->
       <div id="sheetRulerMount">${buildRulerHTML(show)}</div>
 
@@ -7169,6 +8585,13 @@ window.DIZI_DATA = {
 
     document.getElementById('sheetCloseBtn')?.addEventListener('click', closeShowSheet);
     document.getElementById('sheetWatchlistBtn')?.addEventListener('click', () => toggleWatchlist(show.id));
+    document.getElementById('sheetDnfToggleBtn')?.addEventListener('click', () => {
+      if (show.status === 'dnf') setShowDNF(show.id, null);
+      else setShowDNF(show.id, 'S1 sarmadı');
+    });
+    body.querySelectorAll('[data-dnf-reason]').forEach((chip) => {
+      chip.addEventListener('click', () => setShowDNF(show.id, chip.getAttribute('data-dnf-reason')));
+    });
 
     document.getElementById('nudgeDownBtn')?.addEventListener('click', () => {
       const base = show.rating !== null ? show.rating : 3.5;
@@ -7314,7 +8737,7 @@ window.DIZI_DATA = {
             <h2 class="sheet-title" id="sheetTitle">Telefonda Tam Ekran Kullan</h2>
             <button type="button" class="sheet-close-btn" id="sheetCloseBtn" aria-label="Kapat">✕</button>
           </div>
-          <p class="sheet-summary" style="margin-bottom:14px">Dizi Atlası telefonunda gerçek bir uygulama gibi tam ekran ve çevrimdışı çalışır:</p>
+          <p class="sheet-summary" style="margin-bottom:14px">Outlier telefonunda gerçek bir uygulama gibi tam ekran ve çevrimdışı çalışır:</p>
           <div class="why-box" style="margin-bottom:10px">
             <strong>1. En Hızlı Yol (AirDrop / iCloud / WhatsApp):</strong><br>
             Klasördeki tek dosyalık <code>Dizi-Atlasi-Mobil.html</code> dosyasını AirDrop veya WhatsApp ile telefonuna gönderip dokunarak anında açabilirsin.
@@ -7349,7 +8772,7 @@ window.DIZI_DATA = {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `dizi-atlasi-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `outlier-yedek-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -7367,8 +8790,12 @@ window.DIZI_DATA = {
           const parsed = JSON.parse(String(reader.result || '{}'));
           if (parsed && parsed.userState && typeof parsed.userState === 'object') {
             userState = {
+              ...userState,
               overrides: parsed.userState.overrides || {},
-              customShows: Array.isArray(parsed.userState.customShows) ? parsed.userState.customShows : []
+              customShows: Array.isArray(parsed.userState.customShows) ? parsed.userState.customShows : [],
+              duelElo: parsed.userState.duelElo || {},
+              duelCount: parsed.userState.duelCount || 0,
+              myPlatforms: Array.isArray(parsed.userState.myPlatforms) ? parsed.userState.myPlatforms : []
             };
             persistUserState();
             rebuildCatalogAndScores();
@@ -7394,7 +8821,7 @@ window.DIZI_DATA = {
         resetLabel.textContent = 'Emin misin? Tekrar dokun';
         return;
       }
-      userState = { overrides: {}, customShows: [] };
+      userState = { overrides: {}, customShows: [], duelElo: {}, duelCount: 0, myPlatforms: userState.myPlatforms || [], onlyMyPlatforms: false, theme: userState.theme || 'light' };
       persistUserState();
       rebuildCatalogAndScores();
       closeMenu();
@@ -7542,7 +8969,7 @@ window.DIZI_DATA = {
             btn.addEventListener('click', () => {
               const ext = extFiltered[Number(btn.getAttribute('data-pick-ext'))];
               if (!ext) return;
-              const scoredExt = { ...ext, ...scoreShowForUser(ext, userTasteModel) };
+              const scoredExt = { ...ext, ...scoreShowForUser(ext, tasteModel) };
               ephemeralShows.set(scoredExt.id, scoredExt);
               openShowSheet(scoredExt.id);
             });
@@ -7605,34 +9032,34 @@ window.DIZI_DATA = {
       } else {
         body.innerHTML = `
           <div class="sheet-close-row" style="margin-bottom:10px">
-            <h2 class="sheet-title" id="sheetTitle">Notlardan Toplu Yapıştır</h2>
+            <h2 class="sheet-title" id="sheetTitle">Akıllı Not Yapıştırıcı</h2>
             <button type="button" class="sheet-close-btn" id="sheetCloseBtn" aria-label="Kapat">✕</button>
           </div>
           <div class="add-mode-tabs" role="tablist">
             <button type="button" class="add-mode-tab" id="tabModeSearch">Ara & Puanla</button>
             <button type="button" class="add-mode-tab is-active" id="tabModePaste">Notlardan Yapıştır</button>
           </div>
-          <p class="section-sub" style="margin:0 0 8px">Telefon notlarındaki gibi her satıra <strong>Dizi Adı Puan</strong> (1–5 arası, ör. <code>Peaky Blinders 4.5</code>) veya puansız <code>Andor</code> yaz:</p>
-          <textarea id="bulkPasteInput" class="paste-textarea" placeholder="Peaky Blinders 4.5&#10;Severance 5&#10;Şahsiyet 4.5&#10;Andor"></textarea>
-          <button type="button" class="btn-primary" id="runBulkImportBtn" style="width:100%;min-height:46px">Listeyi Arşivime Ekle</button>
+          <p class="section-sub" style="margin:0 0 8px">Apple Notlar / WhatsApp listeni olduğu gibi yapıştır. <strong>5'lik</strong> (<code>Shogun 4.5</code>), <strong>10'luk</strong> (<code>Sopranos 9/10</code>), <strong>yarım bırakılan</strong> (<code>Westworld yarım</code>) ve <strong>izlenecek</strong> satırları otomatik ayırır:</p>
+          <textarea id="bulkPasteInput" class="paste-textarea" placeholder="Peaky Blinders 4.5&#10;The Sopranos 9/10&#10;Westworld (2. sezonda bıraktım)&#10;Andor - izlenecek"></textarea>
+          <div id="pasteLivePreview" class="paste-preview-box" hidden></div>
+          <button type="button" class="btn-primary" id="runBulkImportBtn" style="width:100%;min-height:46px">Listeyi Arşivime İşle</button>
         `;
 
-        document.getElementById('sheetCloseBtn')?.addEventListener('click', closeShowSheet);
-        document.getElementById('tabModeSearch')?.addEventListener('click', () => renderMode('search'));
-        document.getElementById('runBulkImportBtn')?.addEventListener('click', () => {
-          const rawText = document.getElementById('bulkPasteInput')?.value || '';
-          const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-          if (!lines.length) {
-            showToast('En az bir dizi satırı yaz');
-            return;
-          }
-          let added = 0;
-          let updated = 0;
+        const parseNoteLines = (rawText) => {
+          const lines = (rawText || '').split(/\r?\n/).map((l) => l.replace(/^[•\-*☑️✅\d.)\s]+/, '').trim()).filter(Boolean);
+          const parsed = [];
           for (const line of lines) {
-            const m = line.match(/^(.*?)\s+([0-9]+(?:[.,][0-9]+)?)\s*(?:\/\s*(5|10))?\s*$/);
-            let namePart = line;
+            const lower = trNorm(line);
+            const isDnf = /\b(biraktim|yarim|dnf|sarmadi)\b/.test(lower);
+            const cleaned = line
+              .replace(/\((?:[^)]*(?:bıraktım|biraktim|yarım|yarim|izlenecek)[^)]*)\)/gi, '')
+              .replace(/[-–—:]?\s*(?:yarım bıraktım|bıraktım|izlenecek|listem)\s*$/gi, '')
+              .trim();
+
+            const m = cleaned.match(/^(.*?)\s+([0-9]+(?:[.,][0-9]+)?)\s*(?:\/\s*(5|10))?\s*$/);
+            let namePart = cleaned || line;
             let ratingVal = null;
-            if (m && m[1].trim()) {
+            if (!isDnf && m && m[1].trim()) {
               const num = parseFloat(m[2].replace(',', '.'));
               const scale = m[3] === '10' || (num > 5 && num <= 10) ? 2 : 1;
               const scaled = num / scale;
@@ -7641,28 +9068,72 @@ window.DIZI_DATA = {
                 ratingVal = Math.max(1.0, Math.min(5.0, Math.round(scaled * 2) / 2));
               }
             }
-            const normName = trNorm(namePart);
-            if (!normName) continue;
+            if (!trNorm(namePart)) continue;
+            parsed.push({
+              title: namePart,
+              rating: ratingVal,
+              status: isDnf ? 'dnf' : (ratingVal !== null ? 'watched' : 'watchlist'),
+              dnfReason: isDnf ? 'Notlardan yarım bırakıldı' : null
+            });
+          }
+          return parsed;
+        };
 
+        const txtEl = document.getElementById('bulkPasteInput');
+        const prevEl = document.getElementById('pasteLivePreview');
+
+        txtEl?.addEventListener('input', () => {
+          const items = parseNoteLines(txtEl.value);
+          if (!items.length) {
+            prevEl.hidden = true;
+            return;
+          }
+          const rCnt = items.filter((x) => x.status === 'watched').length;
+          const dCnt = items.filter((x) => x.status === 'dnf').length;
+          const wCnt = items.filter((x) => x.status === 'watchlist').length;
+          prevEl.hidden = false;
+          prevEl.innerHTML = `
+            <div style="font-weight:700;color:var(--ink-primary);margin-bottom:4px">Algılanan: ${items.length} dizi (${rCnt} puanlı · ${dCnt} yarım · ${wCnt} izlenecek)</div>
+            ${items.slice(0, 8).map((it) => `
+              <div>• <strong>${esc(it.title)}</strong> — ${it.status === 'dnf' ? '✕ Yarım Bırakıldı' : (it.rating !== null ? `★ ${formatRating(it.rating)}` : 'İzlenecek')}</div>
+            `).join('')}
+            ${items.length > 8 ? `<div>...ve ${items.length - 8} satır daha</div>` : ''}
+          `;
+        });
+
+        document.getElementById('sheetCloseBtn')?.addEventListener('click', closeShowSheet);
+        document.getElementById('tabModeSearch')?.addEventListener('click', () => renderMode('search'));
+        document.getElementById('runBulkImportBtn')?.addEventListener('click', () => {
+          const items = parseNoteLines(txtEl?.value || '');
+          if (!items.length) {
+            showToast('En az bir dizi satırı yaz');
+            return;
+          }
+          let added = 0;
+          let updated = 0;
+          for (const it of items) {
+            const normName = trNorm(it.title);
             const existing = allShows.find((s) => trNorm(s.title) === normName || trNorm(s.origTitle || '') === normName);
             if (existing) {
               const prev = userState.overrides[existing.id] || {};
               userState.overrides[existing.id] = {
                 ...prev,
-                rating: ratingVal !== null ? ratingVal : existing.rating,
-                status: ratingVal !== null ? 'watched' : 'watchlist',
+                rating: it.status === 'dnf' ? null : (it.rating !== null ? it.rating : existing.rating),
+                status: it.status,
+                dnfReason: it.dnfReason || prev.dnfReason || null,
                 updatedAt: Date.now()
               };
               updated++;
             } else {
-              const newId = slugifyId(namePart);
+              const newId = slugifyId(it.title);
               userState.customShows.push({
                 id: newId,
-                title: namePart,
-                origTitle: namePart,
-                tvmazeQuery: namePart,
-                rating: ratingVal,
-                status: ratingVal !== null ? 'watched' : 'watchlist',
+                title: it.title,
+                origTitle: it.title,
+                tvmazeQuery: it.title,
+                rating: it.rating,
+                status: it.status,
+                dnfReason: it.dnfReason,
                 year: null,
                 platform: 'Notlardan Eklendi',
                 genres: ['Dram'],
@@ -7673,8 +9144,9 @@ window.DIZI_DATA = {
                 summary: ''
               });
               userState.overrides[newId] = {
-                rating: ratingVal,
-                status: ratingVal !== null ? 'watched' : 'watchlist',
+                rating: it.rating,
+                status: it.status,
+                dnfReason: it.dnfReason,
                 updatedAt: Date.now()
               };
               added++;
@@ -7684,7 +9156,7 @@ window.DIZI_DATA = {
           rebuildCatalogAndScores();
           closeShowSheet();
           switchTab('archive');
-          showToast(`${added + updated} dizi eklendi`);
+          showToast(`${added + updated} dizi arşive işlendi`);
         });
       }
     };
@@ -7699,6 +9171,11 @@ window.DIZI_DATA = {
 
   function initGlobalEvents() {
     document.getElementById('openAddShowBtn')?.addEventListener('click', () => openAddShowSheet('search'));
+    document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
+    document.getElementById('menuDuelBtn')?.addEventListener('click', () => {
+      document.getElementById('backupMenu').hidden = true;
+      openDuelSheet();
+    });
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
@@ -7747,6 +9224,7 @@ window.DIZI_DATA = {
 
   // --- Başlat ---
   function boot() {
+    applyTheme();
     initPosterObserver();
     rebuildCatalogAndScores();
     initBackupMenu();
