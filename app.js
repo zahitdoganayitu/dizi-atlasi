@@ -1002,6 +1002,17 @@
       });
     });
 
+    document.getElementById('emptyArchiveAddBtn')?.addEventListener('click', () => {
+      const prefill = ui.archiveQuery || '';
+      openAddShowSheet('search');
+      setTimeout(() => {
+        const inp = document.getElementById('quickAddInput');
+        if (inp && prefill) {
+          inp.value = prefill;
+          inp.dispatchEvent(new Event('input'));
+        }
+      }, 80);
+    });
     observePostersIn(dynZone);
   }
 
@@ -2044,7 +2055,288 @@
   }
 
   // --- Genel Tıklama Delegasyonu ---
+
+  // =========================================================================
+  // HIZLI DİZİ EKLEME SHEET'İ (Canlı Arama + Notlardan Toplu Yapıştır)
+  // =========================================================================
+  let addSearchTimer = null;
+  let addSearchAbort = null;
+
+  function slugifyId(str) {
+    return 'custom-' + trNorm(str).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 44) + '-' + Math.random().toString(36).slice(2, 6);
+  }
+
+  function openAddShowSheet(initialMode = 'search') {
+    ui.openShowId = '__add_show__';
+    const backdrop = document.getElementById('sheetBackdrop');
+    const sheet = document.getElementById('detailSheet');
+    const body = document.getElementById('sheetBody');
+    if (!backdrop || !sheet || !body) return;
+
+    backdrop.hidden = false;
+    sheet.hidden = false;
+
+    const renderMode = (mode) => {
+      if (mode === 'search') {
+        body.innerHTML = `
+          <div class="sheet-close-row" style="margin-bottom:10px">
+            <h2 class="sheet-title" id="sheetTitle">Yeni Dizi Ekle</h2>
+            <button type="button" class="sheet-close-btn" id="sheetCloseBtn" aria-label="Kapat">✕</button>
+          </div>
+          <div class="add-mode-tabs" role="tablist">
+            <button type="button" class="add-mode-tab is-active" id="tabModeSearch">Ara & Puanla</button>
+            <button type="button" class="add-mode-tab" id="tabModePaste">Notlardan Yapıştır</button>
+          </div>
+          <div class="search-field" style="margin-bottom:6px">
+            <svg class="search-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+            <input type="search" id="quickAddInput" placeholder="Dizi adı yaz (ör. Peaky Blinders, Şahsiyet)..." autocomplete="off">
+          </div>
+          <p class="section-sub" style="margin:0 0 8px">Sonuca dokunarak yıldız puanı verebilir veya izleneceklere atabilirsin.</p>
+          <div id="quickAddResults" class="add-result-list"></div>
+        `;
+
+        document.getElementById('sheetCloseBtn')?.addEventListener('click', closeShowSheet);
+        document.getElementById('tabModePaste')?.addEventListener('click', () => renderMode('paste'));
+
+        const input = document.getElementById('quickAddInput');
+        const resBox = document.getElementById('quickAddResults');
+
+        const renderSearchItems = (qRaw, extItems = [], loading = false) => {
+          const q = trNorm(qRaw);
+          if (!q) {
+            const suggestions = allShows.filter((s) => s.rating === null && s.status !== 'watchlist').slice(0, 5);
+            resBox.innerHTML = suggestions.map((s) => `
+              <button type="button" class="add-result-row" data-pick-existing="${esc(s.id)}">
+                <div class="add-result-poster">${renderPosterHTML(s)}</div>
+                <div class="add-result-info">
+                  <h4 class="add-result-title">${esc(s.title)}</h4>
+                  <p class="add-result-sub">${esc(s.year || '')} · ${esc(s.platform || '')} · %${s.matchScore} uyum</p>
+                </div>
+                <span class="add-quick-pill">Puanla</span>
+              </button>
+            `).join('');
+            observePostersIn(resBox);
+            resBox.querySelectorAll('[data-pick-existing]').forEach((btn) => {
+              btn.addEventListener('click', () => openShowSheet(btn.getAttribute('data-pick-existing')));
+            });
+            return;
+          }
+
+          const localHits = allShows.filter((s) =>
+            trNorm(s.title).includes(q) || trNorm(s.origTitle || '').includes(q)
+          ).slice(0, 6);
+
+          const localNorms = new Set(localHits.map((s) => trNorm(s.origTitle || s.title)));
+          const extFiltered = extItems.filter((x) => !localNorms.has(trNorm(x.origTitle || x.title))).slice(0, 8);
+
+          let htmlOut = localHits.map((s) => `
+            <button type="button" class="add-result-row" data-pick-existing="${esc(s.id)}">
+              <div class="add-result-poster">${renderPosterHTML(s)}</div>
+              <div class="add-result-info">
+                <h4 class="add-result-title">${esc(s.title)}</h4>
+                <p class="add-result-sub">${esc(s.year || '')} · ${s.rating !== null ? `Arşivinde (★${formatRating(s.rating)})` : (s.status === 'watchlist' ? 'İzleneceklerde' : 'Katalogda')}</p>
+              </div>
+              <span class="add-quick-pill">${s.rating !== null ? 'Düzenle' : 'Puanla'}</span>
+            </button>
+          `).join('');
+
+          htmlOut += extFiltered.map((ext, i) => `
+            <button type="button" class="add-result-row" data-pick-ext="${i}">
+              <div class="add-result-poster">${renderPosterHTML(ext)}</div>
+              <div class="add-result-info">
+                <h4 class="add-result-title">${esc(ext.title)}</h4>
+                <p class="add-result-sub">${esc(ext.year || '—')} · ${esc(ext.platform || 'TVMaze')}${ext.imdb ? ` · Genel ${ext.imdb}` : ''}</p>
+              </div>
+              <span class="add-quick-pill">+ Seç</span>
+            </button>
+          `).join('');
+
+          if (loading) {
+            htmlOut += `<p class="section-sub" style="padding:6px 2px">Dünya arşivine bakılıyor...</p>`;
+          }
+
+          htmlOut += `
+            <button type="button" class="add-result-row" id="manualCreateBtn">
+              <div class="add-result-info">
+                <h4 class="add-result-title">"${esc(qRaw.trim())}" dizisini doğrudan ekle</h4>
+                <p class="add-result-sub">Aramada yoksa kendi başlığıyla oluşturup puanla</p>
+              </div>
+              <span class="add-quick-pill">+ Oluştur</span>
+            </button>
+          `;
+
+          resBox.innerHTML = htmlOut;
+          observePostersIn(resBox);
+          resBox.querySelectorAll('.poster-box[data-poster-key]').forEach((box) => {
+            const k = box.getAttribute('data-poster-key');
+            const pq = box.getAttribute('data-poster-query');
+            if (k && pq && !posterCache[k] && !posterFailed.has(k)) enqueuePosterFetch(k, pq);
+          });
+
+          resBox.querySelectorAll('[data-pick-existing]').forEach((btn) => {
+            btn.addEventListener('click', () => openShowSheet(btn.getAttribute('data-pick-existing')));
+          });
+          resBox.querySelectorAll('[data-pick-ext]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const ext = extFiltered[Number(btn.getAttribute('data-pick-ext'))];
+              if (!ext) return;
+              const scoredExt = { ...ext, ...scoreShowForUser(ext, userTasteModel) };
+              ephemeralShows.set(scoredExt.id, scoredExt);
+              openShowSheet(scoredExt.id);
+            });
+          });
+          document.getElementById('manualCreateBtn')?.addEventListener('click', () => {
+            const cleanTitle = qRaw.trim();
+            if (!cleanTitle) return;
+            const custom = {
+              id: slugifyId(cleanTitle),
+              title: cleanTitle,
+              origTitle: cleanTitle,
+              tvmazeQuery: cleanTitle,
+              rating: null,
+              status: 'watchlist',
+              year: new Date().getFullYear(),
+              platform: 'Kişisel Kayıt',
+              genres: ['Dram'],
+              vibes: [],
+              pace: 'orta-hizli',
+              imdb: null,
+              seasons: null,
+              summary: ''
+            };
+            const saved = ensureExternalShowRegistered(custom);
+            openShowSheet(saved.id);
+          });
+        };
+
+        renderSearchItems('');
+        setTimeout(() => input?.focus(), 60);
+
+        input?.addEventListener('input', () => {
+          const val = input.value || '';
+          clearTimeout(addSearchTimer);
+          if (addSearchAbort) addSearchAbort.abort();
+          if (val.trim().length < 2) {
+            renderSearchItems(val, [], false);
+            return;
+          }
+          renderSearchItems(val, [], true);
+          addSearchTimer = setTimeout(() => {
+            const ctrl = new AbortController();
+            addSearchAbort = ctrl;
+            fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(val.trim())}`, { signal: ctrl.signal })
+              .then((r) => (r.ok ? r.json() : []))
+              .then((items) => {
+                if (ctrl.signal.aborted) return;
+                const mapped = (items || []).slice(0, 12).map((it) => it && it.show && it.show.name ? mapTvmazeShow(it.show) : null).filter(Boolean);
+                if (document.getElementById('quickAddInput')?.value === val) {
+                  renderSearchItems(val, mapped, false);
+                }
+              })
+              .catch(() => {
+                if (!ctrl.signal.aborted && document.getElementById('quickAddInput')?.value === val) {
+                  renderSearchItems(val, [], false);
+                }
+              });
+          }, 300);
+        });
+      } else {
+        body.innerHTML = `
+          <div class="sheet-close-row" style="margin-bottom:10px">
+            <h2 class="sheet-title" id="sheetTitle">Notlardan Toplu Yapıştır</h2>
+            <button type="button" class="sheet-close-btn" id="sheetCloseBtn" aria-label="Kapat">✕</button>
+          </div>
+          <div class="add-mode-tabs" role="tablist">
+            <button type="button" class="add-mode-tab" id="tabModeSearch">Ara & Puanla</button>
+            <button type="button" class="add-mode-tab is-active" id="tabModePaste">Notlardan Yapıştır</button>
+          </div>
+          <p class="section-sub" style="margin:0 0 8px">Telefon notlarındaki gibi her satıra <strong>Dizi Adı Puan</strong> (1–5 arası, ör. <code>Peaky Blinders 4.5</code>) veya puansız <code>Andor</code> yaz:</p>
+          <textarea id="bulkPasteInput" class="paste-textarea" placeholder="Peaky Blinders 4.5&#10;Severance 5&#10;Şahsiyet 4.5&#10;Andor"></textarea>
+          <button type="button" class="btn-primary" id="runBulkImportBtn" style="width:100%;min-height:46px">Listeyi Arşivime Ekle</button>
+        `;
+
+        document.getElementById('sheetCloseBtn')?.addEventListener('click', closeShowSheet);
+        document.getElementById('tabModeSearch')?.addEventListener('click', () => renderMode('search'));
+        document.getElementById('runBulkImportBtn')?.addEventListener('click', () => {
+          const rawText = document.getElementById('bulkPasteInput')?.value || '';
+          const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          if (!lines.length) {
+            showToast('En az bir dizi satırı yaz');
+            return;
+          }
+          let added = 0;
+          let updated = 0;
+          for (const line of lines) {
+            const m = line.match(/^(.*?)\s+([0-9]+(?:[.,][0-9]+)?)\s*(?:\/\s*(5|10))?\s*$/);
+            let namePart = line;
+            let ratingVal = null;
+            if (m && m[1].trim()) {
+              const num = parseFloat(m[2].replace(',', '.'));
+              const scale = m[3] === '10' || (num > 5 && num <= 10) ? 2 : 1;
+              const scaled = num / scale;
+              if (scaled >= 0.5 && scaled <= 5.0) {
+                namePart = m[1].trim();
+                ratingVal = Math.max(1.0, Math.min(5.0, Math.round(scaled * 2) / 2));
+              }
+            }
+            const normName = trNorm(namePart);
+            if (!normName) continue;
+
+            const existing = allShows.find((s) => trNorm(s.title) === normName || trNorm(s.origTitle || '') === normName);
+            if (existing) {
+              const prev = userState.overrides[existing.id] || {};
+              userState.overrides[existing.id] = {
+                ...prev,
+                rating: ratingVal !== null ? ratingVal : existing.rating,
+                status: ratingVal !== null ? 'watched' : 'watchlist',
+                updatedAt: Date.now()
+              };
+              updated++;
+            } else {
+              const newId = slugifyId(namePart);
+              userState.customShows.push({
+                id: newId,
+                title: namePart,
+                origTitle: namePart,
+                tvmazeQuery: namePart,
+                rating: ratingVal,
+                status: ratingVal !== null ? 'watched' : 'watchlist',
+                year: null,
+                platform: 'Notlardan Eklendi',
+                genres: ['Dram'],
+                vibes: [],
+                pace: 'orta-hizli',
+                imdb: null,
+                seasons: null,
+                summary: ''
+              });
+              userState.overrides[newId] = {
+                rating: ratingVal,
+                status: ratingVal !== null ? 'watched' : 'watchlist',
+                updatedAt: Date.now()
+              };
+              added++;
+            }
+          }
+          persistUserState();
+          rebuildCatalogAndScores();
+          closeShowSheet();
+          switchTab('archive');
+          showToast(`${added + updated} dizi eklendi`);
+        });
+      }
+    };
+
+    renderMode(initialMode);
+    body.scrollTop = 0;
+    requestAnimationFrame(() => {
+      backdrop.classList.add('is-open');
+      sheet.classList.add('is-open');
+    });
+  }
+
   function initGlobalEvents() {
+    document.getElementById('openAddShowBtn')?.addEventListener('click', () => openAddShowSheet('search'));
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });

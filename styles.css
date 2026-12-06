@@ -1680,3 +1680,119 @@ input, select, textarea {
   text-align: center;
   line-height: 1.35;
 }
+
+
+/* --- Üst Bar "+ Dizi Ekle" Butonu & Hızlı Ekleme Sheet Stilleri --- */
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.add-show-btn {
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 12px;
+  background: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(27, 79, 216, 0.20);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.add-show-btn:active {
+  transform: scale(0.97);
+}
+.add-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.add-mode-tab {
+  min-height: 40px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: transparent;
+}
+.add-mode-tab.is-active {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  box-shadow: 0 2px 6px rgba(20, 24, 31, 0.06);
+}
+.paste-textarea {
+  width: 100%;
+  min-height: 132px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+.paste-textarea:focus {
+  outline: 2px solid var(--accent-primary);
+  background: var(--bg-card);
+}
+.add-result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.add-result-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  text-align: left;
+  width: 100%;
+}
+.add-result-poster {
+  width: 42px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.add-result-info {
+  flex: 1;
+  min-width: 0;
+}
+.add-result-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.add-result-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.add-quick-pill {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
