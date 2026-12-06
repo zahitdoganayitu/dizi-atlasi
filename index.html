@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F6F3">
+  <meta name="color-scheme" content="light only">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Dizi Atlası">
+  <meta name="description" content="Kişisel dizi arşivin, canlı öneri motorun ve zevk haritan.">
+  <title>Dizi Atlası</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-frame" id="appFrame">
+    <!-- Üst Başlık -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div>
+          <h1 class="brand-title">Dizi Atlası</h1>
+          <p class="brand-sub" id="headerSubtitle">Kişisel seçki ve zevk pusulası</p>
+        </div>
+      </div>
+      <div class="menu-wrap">
+        <button type="button" class="icon-btn" id="backupMenuBtn" aria-expanded="false" aria-controls="backupMenu" aria-label="Yedekle veya sıfırla">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="1.5"></circle>
+            <circle cx="19" cy="12" r="1.5"></circle>
+            <circle cx="5" cy="12" r="1.5"></circle>
+          </svg>
+          <span>Yedek</span>
+        </button>
+        <div class="popover-menu" id="backupMenu" hidden>
+          <div class="popover-head">ARŞİV & TELEFON</div>
+                    <button type="button" class="popover-item" id="phoneGuideBtn">
+            <span>Telefonda Tam Ekran Kullan</span>
+            <small>iPhone / Android ana ekrana ekleme</small>
+          </button>
+          <hr class="popover-sep">
+          <button type="button" class="popover-item" id="exportJsonBtn">
+            <span>JSON Yedeği İndir</span>
+            <small>Puanların ve eklediklerin</small>
+          </button>
+          <label class="popover-item popover-file-label" for="importJsonInput">
+            <span>Yedek Dosyası Yükle</span>
+            <small>.json dosyasından geri al</small>
+          </label>
+          <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
+          <hr class="popover-sep">
+          <button type="button" class="popover-item popover-danger" id="resetDataBtn">
+            <span id="resetBtnLabel">İlk 78 Diziye Sıfırla</span>
+            <small>Sonradan yapılan değişiklikleri siler</small>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="main-scroll" id="mainScroll" tabindex="-1">
+      <div id="tabContent"></div>
+    </main>
+
+    <!-- Alt Sekme Çubuğu -->
+    <nav class="tab-bar" aria-label="Ana sekmeler">
+      <button type="button" class="tab-btn is-active" data-tab="archive" aria-current="page">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+          <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+        </svg>
+        <span>Arşivim</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="foryou" >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z"></path>
+        </svg>
+        <span>Sana Özel</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="discover" >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <span>Keşfet</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="taste" >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18"></path>
+          <path d="M7 15l4-5 4 3 5-7"></path>
+        </svg>
+        <span>Zevk Haritam</span>
+      </button>
+    </nav>
+
+    <!-- Dizi Detay Bottom Sheet -->
+    <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+    <section class="bottom-sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+      <div class="sheet-grabber-area" id="sheetGrabber">
+        <span class="sheet-grabber"></span>
+      </div>
+      <div class="sheet-scroll" id="sheetBody"></div>
+    </section>
+
+    <!-- Bildirim Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
