@@ -176,6 +176,7 @@
     duelCount: 0,
     myPlatforms: [],
     onlyMyPlatforms: false,
+    seenSeasons: {},
     theme: 'light'
   });
   if (!userState || typeof userState !== 'object') userState = {};
@@ -185,6 +186,7 @@
   if (typeof userState.duelCount !== 'number') userState.duelCount = 0;
   if (!Array.isArray(userState.myPlatforms)) userState.myPlatforms = [];
   if (typeof userState.onlyMyPlatforms !== 'boolean') userState.onlyMyPlatforms = false;
+  if (!userState.seenSeasons || typeof userState.seenSeasons !== 'object') userState.seenSeasons = {};
   if (!userState.theme) userState.theme = 'light';
 
   const posterCache = safeReadJSON(STORAGE_POSTERS, {});
@@ -199,6 +201,10 @@
     archiveGenre: 'all',
     forYouCat: 'all',
     forYouCommit: 'all',
+    seasonScope: 'mine',
+    seasonWindowDays: 365,
+    liveWebDrops: [],
+    liveRefreshing: false,
     discoverQuery: '',
     discoverRemoteResults: [],
     discoverLoading: false,
@@ -900,6 +906,8 @@
   }
 
   function renderScoreBadge(show) {
+    const unseenRecent = isUnseenRecentSeason(show, 210);
+    const newSeasonChip = unseenRecent ? `<span class="tier-pill tier-5" style="margin-right:4px">Yeni S${show.latestSeason.number}</span>` : '';
     if (show.hasDual) {
       return `<span class="tier-pill tier-4" title="İki ayrı not: 4.0 ve 3.5">4.0 ⇄ 3.5</span>`;
     }
@@ -913,7 +921,7 @@
       return '';
     }
     const tier = getTierInfo(show.rating);
-    return `<span class="tier-pill ${tier.cls}"><span class="star-ic">★</span>${formatRating(show.rating)}</span>`;
+    return `${newSeasonChip}<span class="tier-pill ${tier.cls}"><span class="star-ic">★</span>${formatRating(show.rating)}</span>`;
   }
 
   // --- Üst Başlık Özeti ---
@@ -929,6 +937,7 @@
     if (sub) {
       sub.textContent = `${rated.length} puanlı · ${waiting.length} bekleyen · Ort. ${avg}`;
     }
+    updateSeasonsTabBadge();
   }
 
   // --- Sekme Yönlendirme ---
@@ -969,6 +978,8 @@
       renderArchiveTab(host);
     } else if (ui.activeTab === 'foryou') {
       renderForYouTab(host);
+    } else if (ui.activeTab === 'seasons') {
+      renderNewSeasonsTab(host);
     } else if (ui.activeTab === 'discover') {
       renderDiscoverTab(host);
     } else if (ui.activeTab === 'taste') {
@@ -1405,6 +1416,347 @@
         observePostersIn(host);
       });
     });
+  }
+
+
+  // =========================================================================
+  // YENİ SEZON RADARI & TAKVİM MODÜLÜ (Gerçek Tarihler + Canlı TVMaze Kontrolü)
+  // =========================================================================
+  const TR_MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+
+  function parseIsoDate(iso) {
+    if (!iso || typeof iso !== 'string') return null;
+    const parts = iso.split('-').map(Number);
+    if (parts.length < 3 || !parts[0]) return null;
+    return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+  }
+
+  function formatTrDate(iso) {
+    const d = parseIsoDate(iso);
+    if (!d) return 'Tarih bekleniyor';
+    return `${d.getDate()} ${TR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function diffDaysFromToday(iso) {
+    const d = parseIsoDate(iso);
+    if (!d) return null;
+    const now = new Date();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((d.getTime() - todayMid.getTime()) / 86400000);
+  }
+
+  function formatRelativeDays(days) {
+    if (days === null) return '';
+    if (days === 0) return 'Bugün çıktı!';
+    if (days > 0) {
+      if (days === 1) return 'Yarın çıkıyor';
+      if (days < 30) return `${days} gün kaldı`;
+      const months = Math.round(days / 30);
+      return `~${months} ay kaldı`;
+    }
+    const ago = Math.abs(days);
+    if (ago < 7) return `${ago} gün önce çıktı`;
+    if (ago < 32) return `${Math.max(1, Math.round(ago / 7))} hafta önce çıktı`;
+    const mAgo = Math.max(1, Math.round(ago / 30.4));
+    return `${mAgo} ay önce çıktı`;
+  }
+
+  function isUnseenRecentSeason(show, maxDaysAgo = 365) {
+    if (!show || !show.inArchive || show.status === 'dnf') return false;
+    const ls = show.latestSeason;
+    if (!ls || !ls.premiereDate || ls.number < 2) return false;
+    const d = diffDaysFromToday(ls.premiereDate);
+    if (d === null || d > 0 || Math.abs(d) > maxDaysAgo) return false;
+    const seenNum = userState.seenSeasons[show.id] || 0;
+    return seenNum < ls.number;
+  }
+
+  function updateSeasonsTabBadge() {
+    const badge = document.getElementById('seasonsTabBadge');
+    if (!badge) return;
+    const unseenCount = allShows.filter((s) => isUnseenRecentSeason(s, 365)).length;
+    if (unseenCount > 0) {
+      badge.textContent = String(unseenCount);
+      badge.hidden = false;
+    } else {
+      badge.hidden = true;
+    }
+  }
+
+  function toggleSeenSeason(showId, seasonNum) {
+    const cur = userState.seenSeasons[showId] || 0;
+    if (cur >= seasonNum) {
+      delete userState.seenSeasons[showId];
+      showToast('Yeni sezon tekrar izlenecek olarak işaretlendi');
+    } else {
+      userState.seenSeasons[showId] = seasonNum;
+      showToast(`${seasonNum}. sezon izlendi olarak işaretlendi`);
+    }
+    persistUserState();
+    updateSeasonsTabBadge();
+    refreshCurrentTabPreservingScroll();
+  }
+
+  async function refreshLiveSeasonsFromTVMaze() {
+    if (ui.liveRefreshing) return;
+    ui.liveRefreshing = true;
+    if (ui.activeTab === 'seasons') renderNewSeasonsTab(document.getElementById('tabContent'));
+
+    try {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const res = await fetch(`https://api.tvmaze.com/schedule/web?date=${todayIso}`);
+      if (res.ok) {
+        const items = await res.json();
+        const seenShowIds = new Set();
+        const drops = [];
+        for (const ep of (items || [])) {
+          const embShow = ep && ep._embedded && ep._embedded.show;
+          const sh = embShow || ep.show;
+          if (!sh || !sh.id || seenShowIds.has(sh.id)) continue;
+          if ((sh.rating && sh.rating.average && sh.rating.average >= 7.0) || ep.number === 1) {
+            seenShowIds.add(sh.id);
+            const mapped = mapTvmazeShow(sh);
+            mapped.latestSeason = {
+              number: ep.season || 1,
+              premiereDate: ep.airdate || todayIso,
+              endDate: ep.airdate || todayIso,
+              episodes: null
+            };
+            ephemeralShows.set(mapped.id, { ...mapped, ...scoreShowForUser(mapped, tasteModel) });
+            drops.push(ephemeralShows.get(mapped.id));
+          }
+          if (drops.length >= 8) break;
+        }
+        ui.liveWebDrops = drops;
+      }
+
+      // Kullanıcının sonradan eklediği customShows dizilerinin sezon bilgisini de canlı güncelle
+      for (const cs of userState.customShows.slice(0, 8)) {
+        const q = cs.tvmazeQuery || cs.origTitle || cs.title;
+        if (!q) continue;
+        const r = await fetch(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(q)}&embed%5B%5D=seasons&embed%5B%5D=nextepisode`);
+        if (!r.ok) continue;
+        const p = await r.json();
+        const emb = p._embedded || {};
+        const seasons = (emb.seasons || []).filter((sn) => sn.number >= 1 && sn.premiereDate);
+        const nowStr = new Date().toISOString().slice(0, 10);
+        const aired = seasons.filter((sn) => sn.premiereDate <= nowStr);
+        const future = seasons.filter((sn) => sn.premiereDate > nowStr);
+        if (aired.length) {
+          const lastS = aired[aired.length - 1];
+          cs.seasons = lastS.number;
+          cs.latestSeason = { number: lastS.number, premiereDate: lastS.premiereDate, endDate: lastS.endDate, episodes: lastS.episodeOrder };
+        }
+        if (future.length) {
+          cs.upcomingSeason = { number: future[0].number, premiereDate: future[0].premiereDate };
+        }
+      }
+      persistUserState();
+      rebuildCatalogAndScores();
+      showToast('Sezon takvimi canlı güncellendi');
+    } catch (_) {
+      showToast('Çevrimdışı: yerleşik güncel takvim gösteriliyor');
+    } finally {
+      ui.liveRefreshing = false;
+      if (ui.activeTab === 'seasons') {
+        const host = document.getElementById('tabContent');
+        renderNewSeasonsTab(host);
+        observePostersIn(host);
+      }
+    }
+  }
+
+  function renderSeasonItemCard(s, mode = 'recent') {
+    const ls = s.latestSeason || {};
+    const up = s.upcomingSeason || {};
+    const isUpcoming = mode === 'upcoming';
+
+    if (isUpcoming) {
+      const days = up.premiereDate ? diffDaysFromToday(up.premiereDate) : null;
+      const rel = days !== null ? formatRelativeDays(days) : 'Resmi Onaylı · Tarih Bekleniyor';
+      return `
+        <article class="season-card">
+          <div class="season-card-top" data-open-show="${esc(s.id)}">
+            <div class="season-poster">${renderPosterHTML(s)}</div>
+            <div class="season-info">
+              <div class="season-pill-row">
+                <span class="season-fresh-pill is-upcoming">${up.episode ? `${up.number}. Sezon ${up.episode}. Bölüm` : `${up.number}. Sezon Yakında`}</span>
+                ${s.inArchive && s.rating !== null ? renderScoreBadge(s) : `<span class="tier-pill tier-4">%${s.matchScore} uyum</span>`}
+              </div>
+              <h3 class="season-title">${esc(s.title)}</h3>
+              <p class="season-date-line">${up.premiereDate ? `${formatTrDate(up.premiereDate)} · ${rel}` : rel}</p>
+              <p class="season-sub-line">${esc(s.platform || '')}${s.runtime ? ` · ~${s.runtime} dk` : ''}</p>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    const daysAgo = diffDaysFromToday(ls.premiereDate);
+    const endDays = ls.endDate ? diffDaysFromToday(ls.endDate) : -1;
+    const isCurrentlyAiring = endDays !== null && endDays >= 0;
+    const seenNum = userState.seenSeasons[s.id] || 0;
+    const isCaughtUp = seenNum >= (ls.number || 1);
+
+    return `
+      <article class="season-card ${isCaughtUp ? 'is-caught-up' : ''}">
+        <div class="season-card-top" data-open-show="${esc(s.id)}">
+          <div class="season-poster">${renderPosterHTML(s)}</div>
+          <div class="season-info">
+            <div class="season-pill-row">
+              <span class="season-fresh-pill ${isCurrentlyAiring ? 'is-live' : ''}">
+                ${isCurrentlyAiring ? `● ${ls.number}. Sezon Yayında` : `${ls.number}. Sezon Çıktı`}
+              </span>
+              ${s.inArchive && s.rating !== null ? renderScoreBadge(s) : (s.status === 'watchlist' ? `<span class="tier-pill tier-unrated">Listende</span>` : `<span class="tier-pill tier-4">%${s.matchScore} uyum</span>`)}
+            </div>
+            <h3 class="season-title">${esc(s.title)}</h3>
+            <p class="season-date-line">${formatTrDate(ls.premiereDate)} · ${formatRelativeDays(daysAgo)}</p>
+            <p class="season-sub-line">${esc(s.platform || 'Platform')}${ls.episodes ? ` · ${ls.episodes} bölüm` : ''}${s.imdb ? ` · IMDb ${s.imdb}` : ''}</p>
+          </div>
+        </div>
+        <div class="season-card-foot">
+          ${s.inArchive ? `
+            <button type="button" class="seen-season-btn ${isCaughtUp ? 'is-done' : ''}" data-seen-show="${esc(s.id)}" data-seen-num="${ls.number || 1}">
+              ${isCaughtUp ? `✓ ${ls.number}. Sezonu İzledim` : `○ ${ls.number}. Sezonu İzledim İşaretle`}
+            </button>
+          ` : `
+            <button type="button" class="btn-secondary ${s.status === 'watchlist' ? 'is-saved' : ''}" data-toggle-watch="${esc(s.id)}" style="min-height:38px;padding:6px 12px">
+              ${s.status === 'watchlist' ? '✓ Listemde · çıkar' : '+ İzleneceklere at'}
+            </button>
+          `}
+          <button type="button" class="mini-action-btn" data-open-show="${esc(s.id)}">Detay</button>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderNewSeasonsTab(host) {
+    if (!host) return;
+    const maxDays = ui.seasonWindowDays || 365;
+
+    // 1. Senin dizilerinde yeni sezonu çıkanlar (2+ sezon veya 2026 yapımı bekleyen)
+    const myRecent = allShows
+      .filter((s) => s.inArchive && s.status !== 'dnf' && s.latestSeason && s.latestSeason.premiereDate)
+      .filter((s) => {
+        const d = diffDaysFromToday(s.latestSeason.premiereDate);
+        return d !== null && d <= 0 && Math.abs(d) <= maxDays && (s.latestSeason.number >= 2 || s.rating === null);
+      })
+      .sort((a, b) => {
+        const aDone = (userState.seenSeasons[a.id] || 0) >= a.latestSeason.number ? 1 : 0;
+        const bDone = (userState.seenSeasons[b.id] || 0) >= b.latestSeason.number ? 1 : 0;
+        if (aDone !== bDone) return aDone - bDone;
+        return b.latestSeason.premiereDate.localeCompare(a.latestSeason.premiereDate);
+      });
+
+    // 2. Tüm katalog + canlı web prömiyerlerinden son çıkan yeni sezonlar
+    const combinedPool = [...allShows, ...(ui.liveWebDrops || []).filter((d) => !showById.has(d.id))];
+    const globalRecent = combinedPool
+      .filter((s) => s.status !== 'dnf' && s.latestSeason && s.latestSeason.premiereDate)
+      .filter((s) => {
+        const d = diffDaysFromToday(s.latestSeason.premiereDate);
+        return d !== null && d <= 0 && Math.abs(d) <= maxDays;
+      })
+      .sort((a, b) => b.latestSeason.premiereDate.localeCompare(a.latestSeason.premiereDate));
+
+    // 3. Yakında gelecek yeni sezon / yeni bölüm takvimi
+    const upcomingList = allShows
+      .filter((s) => s.status !== 'dnf' && s.upcomingSeason)
+      .sort((a, b) => {
+        const da = a.upcomingSeason.premiereDate || '9999-99-99';
+        const db = b.upcomingSeason.premiereDate || '9999-99-99';
+        if (da !== db) return da.localeCompare(db);
+        return (b.inArchive ? 1 : 0) - (a.inArchive ? 1 : 0);
+      });
+
+    const unseenMineCount = myRecent.filter((s) => (userState.seenSeasons[s.id] || 0) < s.latestSeason.number).length;
+
+    const windows = [
+      { days: 90, label: 'Son 3 Ay' },
+      { days: 180, label: 'Son 6 Ay' },
+      { days: 365, label: 'Son 1 Yıl' },
+      { days: 730, label: 'Son 2 Yıl' }
+    ];
+
+    let listHTML = '';
+    if (ui.seasonScope === 'mine') {
+      listHTML = myRecent.length
+        ? myRecent.map((s) => renderSeasonItemCard(s, 'recent')).join('')
+        : `<div class="empty-state"><h3>Bu aralıkta yeni sezon çıkmadı</h3><p>Zaman aralığını "Son 1 Yıl" yapabilir veya Tüm Radar sekmesine bakabilirsin.</p></div>`;
+    } else if (ui.seasonScope === 'all') {
+      listHTML = globalRecent.length
+        ? globalRecent.map((s) => renderSeasonItemCard(s, 'recent')).join('')
+        : `<div class="empty-state"><h3>Bu aralıkta kayıt yok</h3><p>Zaman aralığını genişletebilirsin.</p></div>`;
+    } else {
+      listHTML = upcomingList.length
+        ? upcomingList.map((s) => renderSeasonItemCard(s, 'upcoming')).join('')
+        : `<div class="empty-state"><h3>Yaklaşan sezon kaydı yok</h3></div>`;
+    }
+
+    host.innerHTML = `
+      <div class="hero-note">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
+          <div class="hero-note-kicker" style="margin:0">YENİ SEZON RADARI</div>
+          <button type="button" class="refresh-live-btn" id="refreshSeasonsBtn">
+            ${ui.liveRefreshing ? 'Kontrol ediliyor...' : '↻ Canlı Kontrol Et'}
+          </button>
+        </div>
+        <h2 class="hero-note-title">Gözden kaçan yeni sezon kalmasın</h2>
+        <p class="hero-note-desc">Kendi dizilerinden <strong>${unseenMineCount}</strong> yeni sezon seni bekliyor. İzlediklerini tek dokunuşla işaretleyebilirsin.</p>
+      </div>
+
+      <div class="season-scope-tabs" role="tablist">
+        <button type="button" class="season-scope-btn ${ui.seasonScope === 'mine' ? 'is-active' : ''}" data-season-scope="mine">
+          Senin Dizilerin (${myRecent.length})
+        </button>
+        <button type="button" class="season-scope-btn ${ui.seasonScope === 'all' ? 'is-active' : ''}" data-season-scope="all">
+          Tüm Radar (${globalRecent.length})
+        </button>
+        <button type="button" class="season-scope-btn ${ui.seasonScope === 'upcoming' ? 'is-active' : ''}" data-season-scope="upcoming">
+          Yakında (${upcomingList.length})
+        </button>
+      </div>
+
+      ${ui.seasonScope !== 'upcoming' ? `
+        <div class="chip-rail" aria-label="Zaman aralığı">
+          ${windows.map((w) => `
+            <button type="button" class="filter-chip ${maxDays === w.days ? 'is-active' : ''}" data-season-days="${w.days}">
+              ${esc(w.label)}
+            </button>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      <div style="margin-top:6px">
+        ${listHTML}
+      </div>
+    `;
+
+    document.getElementById('refreshSeasonsBtn')?.addEventListener('click', refreshLiveSeasonsFromTVMaze);
+
+    host.querySelectorAll('[data-season-scope]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.seasonScope = btn.getAttribute('data-season-scope');
+        renderNewSeasonsTab(host);
+        observePostersIn(host);
+      });
+    });
+
+    host.querySelectorAll('[data-season-days]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.seasonWindowDays = Number(btn.getAttribute('data-season-days'));
+        renderNewSeasonsTab(host);
+        observePostersIn(host);
+      });
+    });
+
+    host.querySelectorAll('[data-seen-show]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSeenSeason(btn.getAttribute('data-seen-show'), Number(btn.getAttribute('data-seen-num')));
+      });
+    });
+
+    observePostersIn(host);
   }
 
   // =========================================================================
@@ -2092,11 +2444,11 @@
           <div class="sheet-meta-line">
             ${esc(show.year || '—')} · ${esc(show.platform || 'Platform')}${show.seasons ? ` · ${show.seasons} sezon` : ''}${show.runtime ? ` · ~${show.runtime} dk` : ''}${show.imdb ? ` · IMDb ${show.imdb}` : ''}
           </div>
-          ${show.ended !== undefined ? `
-            <div class="commit-badges" style="margin-top:5px">
-              <span class="commit-pill ${show.ended ? 'is-ended' : ''}">${show.ended ? '✓ Final Yaptı (Hikaye Tamam)' : 'Devam Ediyor'}</span>
-            </div>
-          ` : ''}
+          <div class="commit-badges" style="margin-top:5px">
+            ${show.ended !== undefined ? `<span class="commit-pill ${show.ended ? 'is-ended' : ''}">${show.ended ? '✓ Final Yaptı (Hikaye Tamam)' : 'Devam Ediyor'}</span>` : ''}
+            ${show.latestSeason && show.latestSeason.premiereDate ? `<span class="commit-pill">Son: S${show.latestSeason.number} (${formatTrDate(show.latestSeason.premiereDate)})</span>` : ''}
+            ${show.upcomingSeason ? `<span class="commit-pill" style="background:var(--accent-soft);color:var(--accent-primary)">Sıradaki: S${show.upcomingSeason.number} ${show.upcomingSeason.premiereDate ? formatTrDate(show.upcomingSeason.premiereDate) : '(Onaylı)'}</span>` : ''}
+          </div>
           <div class="genre-tags">
             ${(show.genres || []).map((g) => `<span class="genre-tag">${esc(g)}</span>`).join('')}
             ${show.rating === null ? `<span class="tier-pill tier-4">%${show.matchScore} uyum</span>` : ''}
@@ -2413,7 +2765,8 @@
               customShows: Array.isArray(parsed.userState.customShows) ? parsed.userState.customShows : [],
               duelElo: parsed.userState.duelElo || {},
               duelCount: parsed.userState.duelCount || 0,
-              myPlatforms: Array.isArray(parsed.userState.myPlatforms) ? parsed.userState.myPlatforms : []
+              myPlatforms: Array.isArray(parsed.userState.myPlatforms) ? parsed.userState.myPlatforms : [],
+              seenSeasons: parsed.userState.seenSeasons || {}
             };
             persistUserState();
             rebuildCatalogAndScores();
@@ -2439,7 +2792,7 @@
         resetLabel.textContent = 'Emin misin? Tekrar dokun';
         return;
       }
-      userState = { overrides: {}, customShows: [], duelElo: {}, duelCount: 0, myPlatforms: userState.myPlatforms || [], onlyMyPlatforms: false, theme: userState.theme || 'light' };
+      userState = { overrides: {}, customShows: [], duelElo: {}, duelCount: 0, myPlatforms: userState.myPlatforms || [], onlyMyPlatforms: false, seenSeasons: {}, theme: userState.theme || 'light' };
       persistUserState();
       rebuildCatalogAndScores();
       closeMenu();

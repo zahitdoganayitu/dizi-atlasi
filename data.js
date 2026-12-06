@@ -1,4 +1,4 @@
-// Outlier — Çapraz doğrulanmış dizi kataloğu (78 kişisel dizi + 57 öneri/keşfet dizisi)
+// Outlier — Çapraz doğrulanmış dizi ve gerçek sezon takvimi kataloğu (135 dizi)
 window.DIZI_DATA = {
   watchedShows: [
   {
@@ -27,7 +27,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 6,
+      "premiereDate": "2019-12-04",
+      "endDate": "2021-03-05",
+      "episodes": 20
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/286/715906.jpg"
   },
   {
     "id": "sherlock",
@@ -56,7 +63,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Prime Video",
       "BBC"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2016-01-01",
+      "endDate": "2017-01-15",
+      "episodes": 3
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/171/428042.jpg"
   },
   {
     "id": "dexter",
@@ -85,7 +99,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Netflix",
       "Paramount+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 8,
+      "premiereDate": "2013-06-30",
+      "endDate": "2013-09-22",
+      "episodes": 12
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/498/1246067.jpg"
   },
   {
     "id": "dexter-resurrection",
@@ -107,14 +128,26 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.8,
-    "seasons": 1,
+    "seasons": 2,
     "summary": "Ölümden dönen Dexter Morgan'ın oğlu Harrison'ın izinde karanlık geçmişiyle yeniden hesaplaşması.",
     "runtime": 55,
     "ended": false,
     "trPlatforms": [
       "TOD",
       "Paramount+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2026-10-30",
+      "endDate": "2027-01-01",
+      "episodes": 10
+    },
+    "upcomingSeason": {
+      "number": 2,
+      "premiereDate": "2026-12-11",
+      "episode": 7
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/649/1623432.jpg"
   },
   {
     "id": "shogun",
@@ -142,7 +175,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Disney+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2024-02-27",
+      "endDate": "2024-04-23",
+      "episodes": 10
+    },
+    "upcomingSeason": {
+      "number": 2,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/506/1265637.jpg"
   },
   {
     "id": "dark",
@@ -169,7 +213,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2020-06-27",
+      "endDate": "2020-06-27",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/504/1262352.jpg"
   },
   {
     "id": "game-of-thrones",
@@ -198,7 +249,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 8,
+      "premiereDate": "2019-04-14",
+      "endDate": "2019-05-19",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/498/1245274.jpg"
   },
   {
     "id": "arcane",
@@ -226,7 +284,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2024-11-09",
+      "endDate": "2024-11-23",
+      "episodes": 9
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/536/1340287.jpg"
   },
   {
     "id": "the-queens-gambit",
@@ -251,7 +316,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2020-10-23",
+      "endDate": "2020-10-23",
+      "episodes": 7
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/510/1275203.jpg"
   },
   {
     "id": "friends",
@@ -277,7 +349,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Max",
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 10,
+      "premiereDate": "2003-09-25",
+      "endDate": "2004-05-06",
+      "episodes": 18
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/41/104565.jpg"
   },
   {
     "id": "how-i-met-your-mother",
@@ -302,7 +381,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Disney+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 9,
+      "premiereDate": "2013-09-23",
+      "endDate": "2014-03-31",
+      "episodes": 24
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/0/2451.jpg"
   },
   {
     "id": "the-last-of-us",
@@ -329,7 +415,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2025-04-13",
+      "endDate": "2025-05-25",
+      "episodes": 7
+    },
+    "upcomingSeason": {
+      "number": 3,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/563/1409008.jpg"
   },
   {
     "id": "stranger-things",
@@ -351,13 +448,20 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.7,
-    "seasons": 4,
+    "seasons": 5,
     "summary": "1980'ler Hawkins kasabasında gizli deneylerle açılan Baş Aşağı Dünya'ya karşı bir grup çocuğun mücadelesi.",
     "runtime": 60,
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 5,
+      "premiereDate": "2025-11-26",
+      "endDate": "2025-12-31",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/595/1489169.jpg"
   },
   {
     "id": "3-body-problem",
@@ -385,7 +489,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2024-03-21",
+      "endDate": "2024-03-21",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 2,
+      "premiereDate": "2027-01-14"
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/652/1631884.jpg"
   },
   {
     "id": "wednesday",
@@ -407,13 +522,24 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.1,
-    "seasons": 1,
+    "seasons": 2,
     "summary": "Nevermore Akademisi'ne gönderilen Wednesday Addams'ın keskin zekasıyla kasabadaki canavar cinayetlerini çözmesi.",
     "runtime": 48,
     "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2025-08-06",
+      "endDate": "2025-09-03",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 3,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/586/1466410.jpg"
   },
   {
     "id": "lost-in-space",
@@ -441,7 +567,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2021-12-01",
+      "endDate": "2021-12-01",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/372/930999.jpg"
   },
   {
     "id": "a-knight-of-the-seven-kingdoms",
@@ -469,7 +602,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2026-01-18",
+      "endDate": "2026-02-22",
+      "episodes": 6
+    },
+    "upcomingSeason": {
+      "number": 2,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/608/1521912.jpg"
   },
   {
     "id": "spartacus",
@@ -491,13 +635,20 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.5,
-    "seasons": 4,
+    "seasons": 3,
     "summary": "Köleleştirilip gladyatör arenasına atılan Trakyalı savaşçı Spartacus'ün Roma Cumhuriyeti'ni sarsan büyük isyanı.",
     "runtime": 54,
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2013-01-25",
+      "endDate": "2013-04-12",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/354/886339.jpg"
   },
   {
     "id": "the-mentalist",
@@ -525,7 +676,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 7,
+      "premiereDate": "2014-11-30",
+      "endDate": "2015-02-18",
+      "episodes": 13
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/0/1239.jpg"
   },
   {
     "id": "fallout",
@@ -547,13 +705,24 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.3,
-    "seasons": 1,
+    "seasons": 2,
     "summary": "Nükleer kıyametten 200 yıl sonra yeraltı sığınağından çıkan Lucy'nin vahşi ve tuhaf çorak topraklarla tanışması.",
     "runtime": 58,
     "ended": false,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2025-12-16",
+      "endDate": "2026-02-03",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 3,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/599/1499142.jpg"
   },
   {
     "id": "the-wheel-of-time",
@@ -580,7 +749,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2025-03-13",
+      "endDate": "2025-04-17",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/564/1411765.jpg"
   },
   {
     "id": "the-sandman",
@@ -606,7 +782,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2025-07-03",
+      "endDate": "2025-07-31",
+      "episodes": 11
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/423/1059631.jpg"
   },
   {
     "id": "the-witcher",
@@ -628,13 +811,24 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8,
-    "seasons": 3,
+    "seasons": 4,
     "summary": "Mutant canavar avcısı Rivyalı Geralt, büyücü Yennefer ve Prenses Ciri'nin Kıta'daki savaşlarla kesişen kaderi.",
     "runtime": 58,
     "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2025-10-30",
+      "endDate": "2025-10-30",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 5,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/594/1486674.jpg"
   },
   {
     "id": "ragnarok",
@@ -661,7 +855,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2023-08-24",
+      "endDate": "2023-08-24",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/365/913671.jpg"
   },
   {
     "id": "black-mirror",
@@ -682,13 +883,24 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.7,
-    "seasons": 6,
+    "seasons": 7,
     "summary": "Her bölümde yakın geleceğin teknolojilerini insan doğasının karanlık köşeleriyle çarpıştıran bağımsız hikayeler.",
     "runtime": 55,
     "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 7,
+      "premiereDate": "2025-04-10",
+      "endDate": "2025-04-10",
+      "episodes": 6
+    },
+    "upcomingSeason": {
+      "number": 8,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/564/1411764.jpg"
   },
   {
     "id": "marco-polo",
@@ -716,7 +928,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2016-07-01",
+      "endDate": "2016-07-01",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/61/153841.jpg"
   },
   {
     "id": "see",
@@ -744,7 +963,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Apple TV+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2022-08-26",
+      "endDate": "2022-10-14",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/416/1042167.jpg"
   },
   {
     "id": "love-death-and-robots",
@@ -765,13 +991,20 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.4,
-    "seasons": 3,
+    "seasons": 4,
     "summary": "Farklı animasyon stüdyolarından çıkan; robotlar, uzay korkusu ve kara mizah dolu kısa bilimkurgu seçkisi.",
     "runtime": 16,
     "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2025-05-15",
+      "endDate": "2025-05-15",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253559.jpg"
   },
   {
     "id": "narcos",
@@ -799,7 +1032,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2017-09-01",
+      "endDate": "2017-09-01",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/498/1246087.jpg"
   },
   {
     "id": "squid-game",
@@ -820,13 +1060,20 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8,
-    "seasons": 2,
+    "seasons": 3,
     "summary": "Ağır borç batağındaki yüzlerce insanın dev para ödülü uğruna ölümcül çocuk oyunlarına katılması.",
     "runtime": 56,
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2025-06-27",
+      "endDate": "2025-06-27",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/576/1440521.jpg"
   },
   {
     "id": "berlin",
@@ -851,10 +1098,17 @@ window.DIZI_DATA = {
     "seasons": 1,
     "summary": "La Casa de Papel öncesinde Berlin ve ekibinin Paris'te tek gecede 44 milyon avroluk mücevher çalma planı.",
     "runtime": 48,
-    "ended": false,
+    "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2023-12-29",
+      "endDate": "2023-12-29",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/497/1243972.jpg"
   },
   {
     "id": "la-casa-de-papel",
@@ -876,13 +1130,20 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.2,
-    "seasons": 5,
+    "seasons": 1,
     "summary": "Gizemli Profesör'ün topladığı sekiz kişilik ekibin İspanya Kraliyet Darphanesi'nde kurduğu kuşatma ve akıl oyunu.",
     "runtime": 50,
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2022-06-24",
+      "endDate": "2022-12-09",
+      "episodes": 12
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/430/1076004.jpg"
   },
   {
     "id": "moon-knight",
@@ -911,7 +1172,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Disney+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2022-03-30",
+      "endDate": "2022-05-04",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/407/1019370.jpg"
   },
   {
     "id": "parasyte-the-grey",
@@ -938,7 +1206,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2024-04-05",
+      "endDate": "2024-04-05",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/511/1279233.jpg"
   },
   {
     "id": "fleabag",
@@ -964,7 +1239,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2019-03-04",
+      "endDate": "2019-04-08",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/192/482341.jpg"
   },
   {
     "id": "loki",
@@ -992,7 +1274,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Disney+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2023-10-05",
+      "endDate": "2023-11-09",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/478/1195717.jpg"
   },
   {
     "id": "dexter-new-blood",
@@ -1021,7 +1310,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "TOD",
       "Paramount+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2021-11-07",
+      "endDate": "2022-01-09",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/498/1245284.jpg"
   },
   {
     "id": "true-detective",
@@ -1048,7 +1344,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2024-01-14",
+      "endDate": "2024-02-18",
+      "episodes": 6
+    },
+    "upcomingSeason": {
+      "number": 5,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/490/1226764.jpg"
   },
   {
     "id": "the-penguin",
@@ -1076,7 +1383,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2024-09-19",
+      "endDate": "2024-11-10",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/536/1340329.jpg"
   },
   {
     "id": "gibi",
@@ -1095,13 +1409,20 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 9,
-    "seasons": 5,
+    "seasons": 6,
     "summary": "Yılmaz, İlkkan ve Ersoy'un en sıradan gündelik pürüzleri bile geri dönülmez absürt felaketlere çevirmesi.",
     "runtime": 32,
-    "ended": false,
+    "ended": true,
     "trPlatforms": [
       "Exxen"
-    ]
+    ],
+    "latestSeason": {
+      "number": 6,
+      "premiereDate": "2025-03-14",
+      "endDate": "2025-06-06",
+      "episodes": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/291/729388.jpg"
   },
   {
     "id": "demon-slayer",
@@ -1126,11 +1447,18 @@ window.DIZI_DATA = {
     "seasons": 4,
     "summary": "Ailesi katledilen ve kız kardeşi iblise dönüşen Tanjiro'nun onu iyileştirmek için İblis Avcısı Birliği'ne katılması.",
     "runtime": 24,
-    "ended": false,
+    "ended": true,
     "trPlatforms": [
       "Netflix",
       "Crunchyroll"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2024-05-12",
+      "endDate": "2024-06-30",
+      "episodes": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/456/1140750.jpg"
   },
   {
     "id": "spider-noir",
@@ -1155,10 +1483,17 @@ window.DIZI_DATA = {
     "seasons": 1,
     "summary": "1930'lar Büyük Buhran New York'unda yaşlanan özel dedektifin şehrin tek süper kahramanı geçmişiyle yüzleşmesi.",
     "runtime": 48,
-    "ended": false,
+    "ended": true,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2026-05-25",
+      "endDate": "2026-05-25",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/626/1566111.jpg"
   },
   {
     "id": "rings-of-power",
@@ -1180,14 +1515,25 @@ window.DIZI_DATA = {
     ],
     "pace": "orta",
     "imdb": 6.9,
-    "seasons": 2,
+    "seasons": 3,
     "summary": "Orta Dünya'nın İkinci Çağı'nda Güç Yüzükleri'nin dövülüşü ve Sauron'un karanlığının yeniden yükselişi.",
     "userNote": "Listede iki ayrı puan vardı: ilk 4.0, son 3.5",
     "runtime": 62,
     "ended": false,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2026-11-11",
+      "endDate": "2026-11-24",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 4,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/650/1627263.jpg"
   },
   {
     "id": "reacher",
@@ -1208,13 +1554,24 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8,
-    "seasons": 3,
+    "seasons": 4,
     "summary": "Emekli askeri polis Jack Reacher'ın uğradığı küçük kasabadaki derin yolsuzluk ve cinayet ağını tek başına sökmesi.",
     "runtime": 49,
     "ended": false,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2026-08-12",
+      "endDate": "2026-09-16",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 5,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/636/1591350.jpg"
   },
   {
     "id": "breaking-bad",
@@ -1241,7 +1598,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 5,
+      "premiereDate": "2012-07-15",
+      "endDate": "2019-10-11",
+      "episodes": 16
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253519.jpg"
   },
   {
     "id": "the-walking-dead",
@@ -1269,7 +1633,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Disney+",
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 11,
+      "premiereDate": "2021-08-15",
+      "endDate": "2022-11-20",
+      "episodes": 24
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/424/1061900.jpg"
   },
   {
     "id": "skins",
@@ -1295,7 +1666,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 7,
+      "premiereDate": "2013-07-01",
+      "endDate": "2013-08-05",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/4/11516.jpg"
   },
   {
     "id": "bridgerton",
@@ -1315,13 +1693,24 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 7.4,
-    "seasons": 3,
+    "seasons": 4,
     "summary": "1800'ler Londra sosyetesinde güçlü Bridgerton ailesi kardeşlerinin aşk arayışı ve gizemli dedikodu yazarının skandalları.",
     "runtime": 58,
     "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2026-01-29",
+      "endDate": "2026-02-26",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 5,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/614/1535959.jpg"
   },
   {
     "id": "sex-education",
@@ -1347,7 +1736,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2023-09-21",
+      "endDate": "2023-09-21",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/483/1209495.jpg"
   },
   {
     "id": "you",
@@ -1368,13 +1764,20 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 7.7,
-    "seasons": 4,
+    "seasons": 5,
     "summary": "Zeki ve nazik görünen kitapçı müdürü Joe Goldberg'ün aşık olduğu kadınlara duyduğu ölümcül saplantı.",
     "runtime": 48,
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 5,
+      "premiereDate": "2025-04-24",
+      "endDate": "2025-04-24",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/564/1412472.jpg"
   },
   {
     "id": "one-piece",
@@ -1395,13 +1798,24 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.3,
-    "seasons": 1,
+    "seasons": 2,
     "summary": "Hasır şapkalı genç korsan Luffy'nin efsanevi hazineyi bulmak için topladığı tayfasıyla açık denizlere açılması.",
     "runtime": 55,
     "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2026-03-10",
+      "endDate": "2026-03-10",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 3,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/617/1543011.jpg"
   },
   {
     "id": "the-umbrella-academy",
@@ -1428,7 +1842,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2024-08-08",
+      "endDate": "2024-08-08",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/529/1324589.jpg"
   },
   {
     "id": "better-call-saul",
@@ -1454,7 +1875,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 6,
+      "premiereDate": "2022-04-18",
+      "endDate": "2022-08-15",
+      "episodes": 13
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253515.jpg"
   },
   {
     "id": "willow",
@@ -1480,7 +1908,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Disney+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2022-11-30",
+      "endDate": "2023-01-11",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/426/1067123.jpg"
   },
   {
     "id": "dune-prophecy",
@@ -1508,7 +1943,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2024-11-17",
+      "endDate": "2024-12-22",
+      "episodes": 6
+    },
+    "upcomingSeason": {
+      "number": 2,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/543/1358056.jpg"
   },
   {
     "id": "house-of-the-dragon",
@@ -1530,13 +1976,24 @@ window.DIZI_DATA = {
     ],
     "pace": "orta",
     "imdb": 8.3,
-    "seasons": 2,
+    "seasons": 3,
     "summary": "Targaryen hanedanını ikiye bölen ve ejderhaları birbirine düşüren kanlı veraset iç savaşı.",
     "runtime": 62,
     "ended": false,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2026-06-21",
+      "endDate": "2026-08-09",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 4,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/627/1568449.jpg"
   },
   {
     "id": "shadow-and-bone",
@@ -1562,7 +2019,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2023-03-16",
+      "endDate": "2023-03-16",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/447/1118982.jpg"
   },
   {
     "id": "avatar-the-last-airbender",
@@ -1583,13 +2047,24 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 7.2,
-    "seasons": 1,
+    "seasons": 2,
     "summary": "Ateş Ulusu'nun başlattığı savaşı durdurmak için dört elemente hükmetmeyi öğrenmesi gereken genç Avatar Aang.",
     "runtime": 52,
     "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2026-06-25",
+      "endDate": "2026-06-25",
+      "episodes": 7
+    },
+    "upcomingSeason": {
+      "number": 3,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/633/1582667.jpg"
   },
   {
     "id": "carnival-row",
@@ -1616,7 +2091,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2023-02-17",
+      "endDate": "2023-03-17",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/445/1114054.jpg"
   },
   {
     "id": "lost",
@@ -1644,7 +2126,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Disney+",
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 6,
+      "premiereDate": "2010-02-02",
+      "endDate": "2010-05-23",
+      "episodes": 18
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/0/1389.jpg"
   },
   {
     "id": "the-peripheral",
@@ -1669,7 +2158,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2022-10-21",
+      "endDate": "2022-12-02",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/445/1112626.jpg"
   },
   {
     "id": "young-sheldon",
@@ -1693,7 +2189,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 7,
+      "premiereDate": "2024-02-15",
+      "endDate": "2024-05-16",
+      "episodes": 14
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/513/1283060.jpg"
   },
   {
     "id": "elite",
@@ -1720,7 +2223,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 8,
+      "premiereDate": "2024-07-26",
+      "endDate": "2024-07-26",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/529/1324751.jpg"
   },
   {
     "id": "the-boys",
@@ -1741,13 +2251,20 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.7,
-    "seasons": 4,
+    "seasons": 5,
     "summary": "Şöhret ve güçle yozlaşmış süper kahraman şirketine karşı sıradan insanlardan kurulu intikam ekibinin savaşı.",
     "runtime": 58,
     "ended": true,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 5,
+      "premiereDate": "2026-04-08",
+      "endDate": "2026-05-20",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/619/1547768.jpg"
   },
   {
     "id": "house-md",
@@ -1774,7 +2291,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Prime Video",
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 8,
+      "premiereDate": "2011-10-03",
+      "endDate": "2012-05-21",
+      "episodes": 22
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/357/894990.jpg"
   },
   {
     "id": "house-of-cards",
@@ -1801,7 +2325,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 6,
+      "premiereDate": "2018-11-02",
+      "endDate": "2018-11-02",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/169/424482.jpg"
   },
   {
     "id": "the-rain",
@@ -1827,7 +2358,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2020-08-06",
+      "endDate": "2020-08-06",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/202/505919.jpg"
   },
   {
     "id": "obliterated",
@@ -1853,7 +2391,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2023-11-30",
+      "endDate": "2023-11-30",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/489/1224776.jpg"
   },
   {
     "id": "rise-of-empires-ottoman",
@@ -1880,7 +2425,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2022-12-29",
+      "endDate": "2022-12-29",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/434/1086936.jpg"
   },
   {
     "id": "prens",
@@ -1905,7 +2457,14 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2025-05-09",
+      "endDate": "2025-06-27",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/566/1415938.jpg"
   },
   {
     "id": "the-gentlemen",
@@ -1926,13 +2485,24 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8,
-    "seasons": 1,
+    "seasons": 2,
     "summary": "Babasından miras kalan malikanenin altında dev bir esrar imparatorluğu olduğunu öğrenen aristokrat Eddie'nin yeraltı sınavı.",
     "runtime": 50,
     "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2026-09-03",
+      "endDate": "2026-09-03",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 3,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/641/1603070.jpg"
   },
   {
     "id": "new-legends-of-monkey",
@@ -1959,7 +2529,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2020-08-07",
+      "endDate": "2020-08-07",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/268/671975.jpg"
   },
   {
     "id": "brooklyn-nine-nine",
@@ -1985,7 +2562,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 8,
+      "premiereDate": "2021-08-12",
+      "endDate": "2021-09-16",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/402/1007484.jpg"
   },
   {
     "id": "good-omens",
@@ -2004,13 +2588,20 @@ window.DIZI_DATA = {
     ],
     "pace": "orta-hizli",
     "imdb": 8,
-    "seasons": 2,
+    "seasons": 3,
     "summary": "Dünyadaki rahat düzenlerini kaybetmek istemeyen bir melek ile bir iblisin yaklaşan kıyameti durdurma ortaklığı.",
     "runtime": 52,
     "ended": true,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2026-05-13",
+      "endDate": "2026-05-13",
+      "episodes": 1
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/625/1563341.jpg"
   },
   {
     "id": "bodies",
@@ -2038,7 +2629,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2023-10-19",
+      "endDate": "2023-10-19",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/482/1205619.jpg"
   },
   {
     "id": "ask-101",
@@ -2065,7 +2663,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2021-09-30",
+      "endDate": "2021-09-30",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/361/904956.jpg"
   },
   {
     "id": "chernobyl",
@@ -2091,7 +2696,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2019-05-06",
+      "endDate": "2019-06-03",
+      "episodes": 5
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/193/482599.jpg"
   },
   {
     "id": "the-terminal-list",
@@ -2112,14 +2724,21 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 7.9,
-    "seasons": 1,
+    "seasons": 2,
     "summary": "Pusuya düşürülen birliğinden tek sağ çıkan Donanma Komandosu James Reece'in karanlık komploya karşı intikam listesi.",
     "userNote": "Listende puansız bekleyen tek dizi",
     "runtime": 54,
     "ended": false,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2026-10-21",
+      "endDate": "2026-10-21",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/646/1617453.jpg"
   }
 ],
   tasteAxes: [
@@ -2230,7 +2849,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 5,
+      "premiereDate": "2022-03-09",
+      "endDate": "2023-04-14",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/353/883061.jpg"
   },
   {
     "id": "death-note",
@@ -2265,7 +2891,18 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2006-10-03",
+      "endDate": "2007-06-26",
+      "episodes": 37
+    },
+    "upcomingSeason": {
+      "number": 2,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/499/1249019.jpg"
   },
   {
     "id": "severance",
@@ -2299,7 +2936,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Apple TV+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2025-01-17",
+      "endDate": "2025-03-21",
+      "episodes": 10
+    },
+    "upcomingSeason": {
+      "number": 3,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/548/1371406.jpg"
   },
   {
     "id": "hannibal",
@@ -2333,7 +2981,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2015-06-04",
+      "endDate": "2015-08-29",
+      "episodes": 13
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/498/1246088.jpg"
   },
   {
     "id": "blue-eye-samurai",
@@ -2368,7 +3023,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2023-11-03",
+      "endDate": "2023-11-03",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 2,
+      "premiereDate": "2027-01-19"
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/488/1220768.jpg"
   },
   {
     "id": "black-sails",
@@ -2404,7 +3070,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Max",
       "Apple TV+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2017-01-29",
+      "endDate": "2017-04-02",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253514.jpg"
   },
   {
     "id": "rome",
@@ -2439,7 +3112,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2007-01-14",
+      "endDate": "2007-03-25",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253509.jpg"
   },
   {
     "id": "silo",
@@ -2460,7 +3140,7 @@ window.DIZI_DATA = {
     ],
     "pace": "orta-hizli",
     "imdb": 8.1,
-    "seasons": 2,
+    "seasons": 3,
     "summary": "Zehirli dış dünyadan korunduğu söylenen dev yeraltı silosunda genç bir mühendisin silonun gerçek amacını kurcalaması.",
     "becauseOf": [
       "Dark",
@@ -2473,7 +3153,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Apple TV+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2026-07-03",
+      "endDate": "2026-09-04",
+      "episodes": 10
+    },
+    "upcomingSeason": {
+      "number": 4,
+      "premiereDate": "2027-07-09"
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/631/1577677.jpg"
   },
   {
     "id": "sahsiyet",
@@ -2508,7 +3199,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "GAİN"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2023-11-15",
+      "endDate": "2024-01-07",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/486/1217294.jpg"
   },
   {
     "id": "prison-break",
@@ -2543,7 +3241,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Disney+",
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 5,
+      "premiereDate": "2017-04-04",
+      "endDate": "2017-05-30",
+      "episodes": 9
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/104/261034.jpg"
   },
   {
     "id": "vinland-saga",
@@ -2579,7 +3284,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Netflix",
       "Crunchyroll"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2023-01-09",
+      "endDate": "2023-06-19",
+      "episodes": 24
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/508/1270295.jpg"
   },
   {
     "id": "person-of-interest",
@@ -2615,7 +3327,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Max",
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 5,
+      "premiereDate": "2016-05-03",
+      "endDate": "2016-06-21",
+      "episodes": 13
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/163/407679.jpg"
   },
   {
     "id": "mindhunter",
@@ -2648,7 +3367,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2019-08-16",
+      "endDate": "2019-08-16",
+      "episodes": 9
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253490.jpg"
   },
   {
     "id": "luther",
@@ -2679,11 +3405,18 @@ window.DIZI_DATA = {
     "whyMatch": "Sherlock ile aynı BBC dönem ruhunu taşıyan gri ahlaklı dedektif ve zeki sosyopat dinamiği",
     "category": "zeka-gizem",
     "runtime": 58,
-    "ended": true,
+    "ended": false,
     "trPlatforms": [
       "Prime Video",
       "BBC"
-    ]
+    ],
+    "latestSeason": {
+      "number": 5,
+      "premiereDate": "2019-01-01",
+      "endDate": "2023-03-10",
+      "episodes": 4
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/179/448007.jpg"
   },
   {
     "id": "white-collar",
@@ -2718,7 +3451,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Disney+",
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 6,
+      "premiereDate": "2014-11-06",
+      "endDate": "2014-12-18",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/2/5238.jpg"
   },
   {
     "id": "lie-to-me",
@@ -2749,7 +3489,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Disney+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2010-10-04",
+      "endDate": "2011-01-31",
+      "episodes": 13
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/4/11275.jpg"
   },
   {
     "id": "the-day-of-the-jackal",
@@ -2782,7 +3529,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "TOD"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2024-11-07",
+      "endDate": "2024-12-12",
+      "episodes": 10
+    },
+    "upcomingSeason": {
+      "number": 2,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/541/1352923.jpg"
   },
   {
     "id": "lupin",
@@ -2803,7 +3561,7 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 7.5,
-    "seasons": 3,
+    "seasons": 4,
     "summary": "Babasının uğradığı haksızlığın intikamını almak için kılık değiştirme ustalığını kullanan centilmen hırsız Assane Diop.",
     "becauseOf": [
       "Berlin",
@@ -2816,7 +3574,14 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2026-10-23",
+      "endDate": "2026-10-23",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/646/1617244.jpg"
   },
   {
     "id": "slow-horses",
@@ -2837,7 +3602,7 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.3,
-    "seasons": 4,
+    "seasons": 6,
     "summary": "MI5'ın gözden düşmüş ajanlarının sürgün edildiği birimin başındaki pasaklı ama dahi casus Jackson Lamb'in operasyonları.",
     "becauseOf": [
       "Sherlock",
@@ -2850,7 +3615,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Apple TV+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 6,
+      "premiereDate": "2026-09-16",
+      "endDate": "2026-10-21",
+      "episodes": 6
+    },
+    "upcomingSeason": {
+      "number": 7,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/641/1604425.jpg"
   },
   {
     "id": "mr-robot",
@@ -2884,7 +3660,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2019-10-06",
+      "endDate": "2019-12-22",
+      "episodes": 13
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/211/528026.jpg"
   },
   {
     "id": "the-night-manager",
@@ -2905,7 +3688,7 @@ window.DIZI_DATA = {
     ],
     "pace": "orta-hizli",
     "imdb": 8,
-    "seasons": 1,
+    "seasons": 2,
     "summary": "Eski bir İngiliz askeri olan otel gece müdürünün acımasız bir silah tüccarının yakın çevresine sızması.",
     "becauseOf": [
       "Loki",
@@ -2918,7 +3701,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2026-01-01",
+      "endDate": "2026-02-01",
+      "episodes": 6
+    },
+    "upcomingSeason": {
+      "number": 3,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/606/1515144.jpg"
   },
   {
     "id": "mouse",
@@ -2953,7 +3747,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2021-03-03",
+      "endDate": "2021-05-20",
+      "episodes": 20
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/296/741376.jpg"
   },
   {
     "id": "masum",
@@ -2986,7 +3787,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Max",
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2017-01-26",
+      "endDate": "2017-02-16",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/129/322789.jpg"
   },
   {
     "id": "peaky-blinders",
@@ -3018,10 +3826,21 @@ window.DIZI_DATA = {
     "whyMatch": "The Gentlemen'daki cıvık komedinin aksine Ragnar Lothbrok ağırlığında keskin bir stratejist lider sunuyor",
     "category": "destan-dunya",
     "runtime": 58,
-    "ended": true,
+    "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 6,
+      "premiereDate": "2022-02-27",
+      "endDate": "2026-03-20",
+      "episodes": null
+    },
+    "upcomingSeason": {
+      "number": 7,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/48/122213.jpg"
   },
   {
     "id": "attack-on-titan",
@@ -3057,7 +3876,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Crunchyroll",
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2020-12-06",
+      "endDate": "2023-11-05",
+      "episodes": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/632/1582290.jpg"
   },
   {
     "id": "warrior",
@@ -3092,7 +3918,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Netflix",
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2023-06-29",
+      "endDate": "2023-08-17",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/486/1216758.jpg"
   },
   {
     "id": "kingdom",
@@ -3114,7 +3947,7 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.3,
-    "seasons": 2,
+    "seasons": 3,
     "summary": "Ortaçağ Kore'sinde taht entrikaları sürerken krallığı saran gizemli salgına karşı veliaht prensin savaşı.",
     "becauseOf": [
       "Game of Thrones",
@@ -3127,7 +3960,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2017-05-31",
+      "endDate": "2017-08-02",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/116/291395.jpg"
   },
   {
     "id": "fullmetal-alchemist-brotherhood",
@@ -3163,7 +4003,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Netflix",
       "Crunchyroll"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2009-04-05",
+      "endDate": "2010-07-04",
+      "episodes": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/485/1214095.jpg"
   },
   {
     "id": "castlevania",
@@ -3198,7 +4045,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2021-05-13",
+      "endDate": "2021-05-13",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/316/790637.jpg"
   },
   {
     "id": "taboo",
@@ -3230,11 +4084,22 @@ window.DIZI_DATA = {
     "whyMatch": "Tom Hardy'nin tekinsiz anti-kahraman karizması ve dev imparatorluğa kafa tutan strateji",
     "category": "destan-dunya",
     "runtime": 58,
-    "ended": true,
+    "ended": false,
     "trPlatforms": [
       "Max",
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2017-01-07",
+      "endDate": "2017-02-25",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 2,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/137/343264.jpg"
   },
   {
     "id": "medici",
@@ -3269,7 +4134,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Netflix",
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2019-12-02",
+      "endDate": "2019-12-11",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/231/578528.jpg"
   },
   {
     "id": "banshee",
@@ -3303,7 +4175,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2016-04-01",
+      "endDate": "2016-05-20",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/504/1260183.jpg"
   },
   {
     "id": "fringe",
@@ -3338,7 +4217,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 5,
+      "premiereDate": "2012-09-28",
+      "endDate": "2013-01-18",
+      "episodes": 13
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/0/2245.jpg"
   },
   {
     "id": "the-expanse",
@@ -3373,7 +4259,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 6,
+      "premiereDate": "2021-12-10",
+      "endDate": "2022-01-14",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/445/1114081.jpg"
   },
   {
     "id": "westworld",
@@ -3407,7 +4300,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2022-06-26",
+      "endDate": "2022-08-14",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/445/1113927.jpg"
   },
   {
     "id": "andor",
@@ -3442,7 +4342,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Disney+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2025-04-22",
+      "endDate": "2025-05-13",
+      "episodes": 12
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/564/1411766.jpg"
   },
   {
     "id": "travelers",
@@ -3476,7 +4383,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2018-12-14",
+      "endDate": "2018-12-14",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/176/441314.jpg"
   },
   {
     "id": "dark-matter",
@@ -3496,7 +4410,7 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 7.7,
-    "seasons": 1,
+    "seasons": 2,
     "summary": "Kaçırılıp hayatının alternatif versiyonuna bırakılan fizikçinin gerçek ailesine dönmek için kuantum koridorlarındaki savaşı.",
     "becauseOf": [
       "Dark",
@@ -3509,7 +4423,14 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Apple TV+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2026-08-28",
+      "endDate": "2026-10-30",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/633/1584721.jpg"
   },
   {
     "id": "cyberpunk-edgerunners",
@@ -3530,7 +4451,7 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.3,
-    "seasons": 1,
+    "seasons": 2,
     "summary": "Teknoloji saplantılı Night City'de her şeyini kaybeden sokak çocuğu David'in paralı asker ekibine katılması.",
     "becauseOf": [
       "Arcane",
@@ -3540,10 +4461,17 @@ window.DIZI_DATA = {
     "whyMatch": "Arcane'den sonra en yüksek duygusal darbe ve görsel adrenalin veren 10 bölümlük siberpunk hikayesi",
     "category": "bilimkurgu-kurgusal",
     "runtime": 25,
-    "ended": true,
+    "ended": false,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2026-10-20",
+      "endDate": "2026-10-20",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/498/1246519.jpg"
   },
   {
     "id": "daredevil",
@@ -3577,7 +4505,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Disney+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2018-10-19",
+      "endDate": "2018-10-19",
+      "episodes": 13
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/171/429391.jpg"
   },
   {
     "id": "1899",
@@ -3610,7 +4545,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2022-11-17",
+      "endDate": "2022-11-17",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/422/1055108.jpg"
   },
   {
     "id": "foundation",
@@ -3643,7 +4585,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Apple TV+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2025-07-11",
+      "endDate": "2025-09-12",
+      "episodes": 10
+    },
+    "upcomingSeason": {
+      "number": 4,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/573/1433544.jpg"
   },
   {
     "id": "coupling",
@@ -3675,7 +4628,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "BBC"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2004-05-10",
+      "endDate": "2004-06-14",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/6/17197.jpg"
   },
   {
     "id": "modern-family",
@@ -3705,7 +4665,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Disney+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 11,
+      "premiereDate": "2019-09-25",
+      "endDate": "2020-04-08",
+      "episodes": 18
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/359/898320.jpg"
   },
   {
     "id": "ted-lasso",
@@ -3724,7 +4691,7 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.8,
-    "seasons": 3,
+    "seasons": 4,
     "summary": "Futboldan anlamayan iyimser koç Ted Lasso'nun bir İngiliz Premier Lig kulübünü kenetlenmiş bir aileye dönüştürmesi.",
     "becauseOf": [
       "Friends",
@@ -3736,7 +4703,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Apple TV+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2026-08-05",
+      "endDate": "2026-10-07",
+      "episodes": 10
+    },
+    "upcomingSeason": {
+      "number": 5,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/634/1585930.jpg"
   },
   {
     "id": "scrubs",
@@ -3766,7 +4744,8 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Disney+"
-    ]
+    ],
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/643/1609354.jpg"
   },
   {
     "id": "shrinking",
@@ -3785,7 +4764,7 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.1,
-    "seasons": 2,
+    "seasons": 3,
     "summary": "Yas sürecindeki bir terapistin kuralları yıkıp danışanlarına düşündüğü her şeyi açıkça söylemeye başlaması.",
     "becauseOf": [
       "How I Met Your Mother",
@@ -3798,7 +4777,14 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Apple TV+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2026-01-28",
+      "endDate": "2026-04-08",
+      "episodes": 12
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/610/1527402.jpg"
   },
   {
     "id": "seinfeld",
@@ -3829,7 +4815,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 9,
+      "premiereDate": "1997-09-25",
+      "endDate": "1998-05-14",
+      "episodes": 24
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/83/207960.jpg"
   },
   {
     "id": "ayak-isleri",
@@ -3857,10 +4850,17 @@ window.DIZI_DATA = {
     "whyMatch": "Prens tarzı kostümlü parodi yerine Gibi sevenlerin bayıldığı kuru ve zeki ikili komedisi",
     "category": "sicak-mola",
     "runtime": 26,
-    "ended": false,
+    "ended": true,
     "trPlatforms": [
       "GAİN"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2024-09-13",
+      "endDate": "2024-10-25",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/322/805814.jpg"
   },
   {
     "id": "fargo",
@@ -3891,11 +4891,18 @@ window.DIZI_DATA = {
     "whyMatch": "Lorne Malvo karakteri Dexter ve Sherlock tarzı unutulmaz bir avcı; her sezon taze hikaye",
     "category": "gundem-kesfet",
     "runtime": 53,
-    "ended": true,
+    "ended": false,
     "trPlatforms": [
       "Max",
       "MGM+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 5,
+      "premiereDate": "2023-11-21",
+      "endDate": "2024-01-16",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/487/1219631.jpg"
   },
   {
     "id": "ozark",
@@ -3929,7 +4936,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2022-01-21",
+      "endDate": "2022-04-29",
+      "episodes": 14
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/398/996611.jpg"
   },
   {
     "id": "invincible",
@@ -3950,7 +4964,7 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.7,
-    "seasons": 3,
+    "seasons": 4,
     "summary": "Dünyanın en güçlü süper kahramanı Omni-Man'in oğlu Mark'ın güçlerini kazanmasıyla ortaya çıkan kanlı aile gerçeği.",
     "becauseOf": [
       "Arcane",
@@ -3963,7 +4977,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Prime Video"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2026-03-18",
+      "endDate": "2026-04-22",
+      "episodes": 8
+    },
+    "upcomingSeason": {
+      "number": 5,
+      "premiereDate": "2027-02-17"
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/618/1545777.jpg"
   },
   {
     "id": "alice-in-borderland",
@@ -3985,7 +5010,7 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 7.7,
-    "seasons": 2,
+    "seasons": 3,
     "summary": "Aniden boşalan paralel Tokyo'da hayatta kalmak için ölümcül zeka ve strateji oyunlarını geçmek zorunda kalan gençler.",
     "becauseOf": [
       "Squid Game",
@@ -3995,10 +5020,17 @@ window.DIZI_DATA = {
     "whyMatch": "Squid Game'den çok daha fazla zeka bulmacası ve paralel dünya gizemi barındıran hayatta kalma serisi",
     "category": "gundem-kesfet",
     "runtime": 50,
-    "ended": false,
+    "ended": true,
     "trPlatforms": [
       "Netflix"
-    ]
+    ],
+    "latestSeason": {
+      "number": 3,
+      "premiereDate": "2025-09-25",
+      "endDate": "2025-09-25",
+      "episodes": 6
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/589/1473249.jpg"
   },
   {
     "id": "the-bear",
@@ -4016,7 +5048,7 @@ window.DIZI_DATA = {
     ],
     "pace": "hizli",
     "imdb": 8.6,
-    "seasons": 3,
+    "seasons": 5,
     "summary": "Dünyanın en iyi restoranında yetişen genç şef Carmy'nin ağabeyinden kalan kaotik sandviç dükkanını ayağa kaldırma savaşı.",
     "becauseOf": [
       "The Queen's Gambit",
@@ -4025,10 +5057,17 @@ window.DIZI_DATA = {
     "whyMatch": "Queen's Gambit'teki ustalık takıntısı ve nefes kesmeyen mutfak temposuyla farklı bir keşif",
     "category": "gundem-kesfet",
     "runtime": 31,
-    "ended": false,
+    "ended": true,
     "trPlatforms": [
       "Disney+"
-    ]
+    ],
+    "latestSeason": {
+      "number": 5,
+      "premiereDate": "2026-05-05",
+      "endDate": "2026-06-25",
+      "episodes": 8
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/629/1574642.jpg"
   },
   {
     "id": "succession",
@@ -4060,7 +5099,14 @@ window.DIZI_DATA = {
     "ended": true,
     "trPlatforms": [
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 4,
+      "premiereDate": "2023-03-26",
+      "endDate": "2023-05-28",
+      "episodes": 10
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/453/1134275.jpg"
   },
   {
     "id": "scavengers-reign",
@@ -4095,7 +5141,14 @@ window.DIZI_DATA = {
     "trPlatforms": [
       "Netflix",
       "Max"
-    ]
+    ],
+    "latestSeason": {
+      "number": 1,
+      "premiereDate": "2023-10-19",
+      "endDate": "2023-11-09",
+      "episodes": 12
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/482/1205705.jpg"
   },
   {
     "id": "solo-leveling",
@@ -4129,7 +5182,18 @@ window.DIZI_DATA = {
     "ended": false,
     "trPlatforms": [
       "Crunchyroll"
-    ]
+    ],
+    "latestSeason": {
+      "number": 2,
+      "premiereDate": "2025-01-04",
+      "endDate": "2025-03-29",
+      "episodes": null
+    },
+    "upcomingSeason": {
+      "number": 3,
+      "premiereDate": null
+    },
+    "posterUrl": "https://static.tvmaze.com/uploads/images/medium_portrait/497/1244908.jpg"
   }
 ]
 };

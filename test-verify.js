@@ -38,3 +38,12 @@ assert(appCode.includes('TR_PLATFORMS'), 'Türkiye platform radarı eksik');
 assert(appCode.includes('parseNoteLines'), 'Akıllı not ayrıştırıcı eksik');
 
 console.log('OK: Outlier V2 (135 dizi + 5 farklılaştırıcı modül) doğrulandı.');
+
+// 4. Yeni Sezon Radarı kontrolü
+assert(html.includes('data-tab="seasons"'), 'Alt barda Yeni Sezon sekmesi olmalı');
+assert(appCode.includes('function renderNewSeasonsTab'), 'renderNewSeasonsTab olmalı');
+assert(appCode.includes('function toggleSeenSeason'), 'toggleSeenSeason olmalı');
+assert(appCode.includes('function refreshLiveSeasonsFromTVMaze'), 'Canlı takvim kontrolü olmalı');
+const withLatest = [...watchedShows, ...discoverShows].filter(s => s.latestSeason && s.latestSeason.premiereDate);
+assert(withLatest.length >= 120, 'En az 120 dizide gerçek sezon tarihi olmalı, bulunan: ' + withLatest.length);
+console.log('OK: Yeni Sezon Radarı doğrulandı (' + withLatest.length + ' dizide gerçek sezon tarihi).');
