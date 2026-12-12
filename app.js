@@ -1060,7 +1060,8 @@
 
     const archiveShows = allShows.filter((s) => s.inArchive);
     const rated = archiveShows.filter((s) => s.rating !== null);
-    const waiting = archiveShows.filter((s) => s.rating === null);
+    const waiting = archiveShows.filter((s) => s.rating === null && s.status === 'watchlist');
+    const dnfList = archiveShows.filter((s) => s.status === 'dnf');
     const avg = rated.length
       ? (rated.reduce((acc, s) => acc + s.rating, 0) / rated.length).toFixed(2)
       : '0.00';

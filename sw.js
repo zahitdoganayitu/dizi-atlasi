@@ -1,4 +1,4 @@
-const CACHE_NAME = 'outlier-shell-v5';
+const CACHE_NAME = 'outlier-shell-v6';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -32,33 +32,32 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // TVMaze API ve dış görseller için ağ-öncelikli + sessiz önbellek
-  if (url.origin !== self.location.origin) {
+  // Kendi uygulama dosyalarımızda ağ-öncelikli (güncellemeler anında yansır), çevrimdışında önbellek
+  if (url.origin === self.location.origin) {
     event.respondWith(
       fetch(req)
-        .then((res) => {
-          if (res && res.ok && (url.hostname.includes('tvmaze.com') || url.hostname.includes('fonts.'))) {
-            const copy = res.clone();
+        .then((fresh) => {
+          if (fresh && fresh.ok) {
+            const copy = fresh.clone();
             caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
           }
-          return res;
+          return fresh;
         })
-        .catch(() => caches.match(req))
+        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
     );
     return;
   }
 
-  // Uygulama kabuğu: Stale-While-Revalidate (hızlı açılır, arka planda güncellenir)
+  // Dış afiş / API istekleri: ağ + önbellek yedeği
   event.respondWith(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(req);
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.ok) cache.put(req, res.clone());
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(req))
   );
 });
